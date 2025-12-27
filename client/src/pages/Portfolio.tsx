@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Clock, Video, Globe, Bot, User, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import eliteStitchezImg from "@assets/stock_images/embroidery_custom_ap_90be73e6.jpg";
 
 export default function Portfolio() {
   const businessCategories = [
@@ -14,8 +15,9 @@ export default function Portfolio() {
     {
       title: "Elite Stitchez",
       url: "https://elitestitchez.ca",
-      desc: "Custom embroidery and apparel business website",
-      tags: ["Web Development", "E-Commerce"]
+      desc: "A personal project - built this website for a custom embroidery business from the ground up",
+      tags: ["Web Design", "Personal Project"],
+      image: eliteStitchezImg
     }
   ];
 
@@ -23,8 +25,9 @@ export default function Portfolio() {
     {
       title: "Elite Stitchez",
       url: "https://elitestitchez.ca",
-      desc: "Custom embroidery and apparel business website with modern design",
-      tags: ["Web Development", "Business"]
+      desc: "Full website development for a custom embroidery and apparel company",
+      tags: ["Web Development", "Client Work"],
+      image: eliteStitchezImg
     }
   ];
 
@@ -60,19 +63,26 @@ export default function Portfolio() {
                 className="block group"
                 data-testid={`card-zarar-project-${i}`}
               >
-                <Card className="h-full bg-card border-primary/20 hover:border-primary/50 transition-all p-6 hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="p-3 rounded-xl bg-primary/10 text-primary">
-                      <Globe className="w-6 h-6" />
-                    </div>
-                    <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <Card className="h-full bg-card border-primary/20 hover:border-primary/50 transition-all overflow-hidden hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]">
+                  <div className="h-48 overflow-hidden relative">
+                    <img 
+                      src={project.image} 
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
                   </div>
-                  <h3 className="text-xl font-display font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
-                  <p className="text-muted-foreground text-sm mb-4">{project.desc}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map(tag => (
-                      <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
-                    ))}
+                  <div className="p-6">
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="text-xl font-display font-bold group-hover:text-primary transition-colors">{project.title}</h3>
+                      <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-4">{project.desc}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags.map(tag => (
+                        <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                      ))}
+                    </div>
                   </div>
                 </Card>
               </motion.a>
@@ -124,19 +134,26 @@ export default function Portfolio() {
                 className="block group"
                 data-testid={`card-business-project-${i}`}
               >
-                <Card className="h-full bg-card border-white/10 hover:border-primary/50 transition-all p-6 hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="p-3 rounded-xl bg-primary/10 text-primary">
-                      <Globe className="w-6 h-6" />
-                    </div>
-                    <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <Card className="h-full bg-card border-white/10 hover:border-primary/50 transition-all overflow-hidden hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]">
+                  <div className="h-48 overflow-hidden relative">
+                    <img 
+                      src={project.image} 
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
                   </div>
-                  <h3 className="text-xl font-display font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
-                  <p className="text-muted-foreground text-sm mb-4">{project.desc}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map(tag => (
-                      <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
-                    ))}
+                  <div className="p-6">
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="text-xl font-display font-bold group-hover:text-primary transition-colors">{project.title}</h3>
+                      <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-4">{project.desc}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags.map(tag => (
+                        <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                      ))}
+                    </div>
                   </div>
                 </Card>
               </motion.a>
