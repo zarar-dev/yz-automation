@@ -69,8 +69,19 @@ export default function Quote() {
     return true;
   };
 
+  const nextStep = () => {
+    setStep(step + 1);
+    window.scrollTo(0, 0);
+  };
+
+  const prevStep = () => {
+    setStep(step - 1);
+    window.scrollTo(0, 0);
+  };
+
   const handleSubmit = () => {
     sendQuote.mutate(form);
+    window.scrollTo(0, 0);
   };
 
   if (submitted) {
@@ -326,7 +337,7 @@ export default function Quote() {
 
         <div className="flex justify-between mt-8">
           {step > 1 ? (
-            <Button variant="outline" onClick={() => setStep(step - 1)}>
+            <Button variant="outline" onClick={prevStep}>
               Back
             </Button>
           ) : (
@@ -335,7 +346,7 @@ export default function Quote() {
           
           {step < 5 ? (
             <Button
-              onClick={() => setStep(step + 1)}
+              onClick={nextStep}
               disabled={!canProceed()}
               data-testid="button-next-step"
             >

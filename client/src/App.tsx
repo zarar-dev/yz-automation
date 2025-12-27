@@ -11,8 +11,17 @@ import Admin from "@/pages/Admin";
 import Services from "@/pages/Services";
 import Contact from "@/pages/Contact";
 import Quote from "@/pages/Quote";
+import { Link, useLocation } from "wouter";
+import { useEffect } from "react";
 import { Navbar, Footer } from "@/components/Layout";
-import { useLocation } from "wouter";
+
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+  return null;
+}
 
 function Router() {
   const [location] = useLocation();
@@ -20,6 +29,7 @@ function Router() {
 
   return (
     <>
+      <ScrollToTop />
       {!isAdmin && <Navbar />}
       <Switch>
         <Route path="/" component={Home} />
