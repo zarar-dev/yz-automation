@@ -85,7 +85,7 @@ export default function Home() {
 
               <h1 className="text-5xl md:text-8xl font-display font-bold leading-tight mb-8 tracking-tighter">
                 Your 24/7 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">AI Sales Team.</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent drop-shadow-[0_0_20px_rgba(0,255,255,0.3)]">AI Sales Team.</span>
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-2xl leading-relaxed">
                 Never miss a lead again. Our AI voice agents answer calls, qualify prospects, and book appointments while you focus on closing deals.

@@ -50,7 +50,7 @@ export default function Services() {
               <span className="text-sm font-medium text-primary">Modern Automation for Elite Businesses</span>
             </div>
             <h1 className="text-5xl md:text-8xl font-display font-bold mb-6 tracking-tight">
-              Scale With <span className="text-primary">Intelligence</span>
+              Scale With <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent drop-shadow-[0_0_20px_rgba(0,255,255,0.3)]">Intelligence</span>
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed max-w-2xl mx-auto">
               We build the systems that work while you sleep. From AI voice agents to cinematic SaaS videos, we provide everything you need to dominate your market.

@@ -114,7 +114,7 @@ export default function Quote() {
             Get Your Custom Quote
           </div>
           <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">
-            Let's Build Something <span className="text-primary">Amazing</span>
+            Let's Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent drop-shadow-[0_0_15px_rgba(0,255,255,0.3)]">Amazing</span>
           </h1>
           <p className="text-lg text-muted-foreground">
             Tell us about your project and we'll create a custom quote for you.

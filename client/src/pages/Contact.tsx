@@ -74,7 +74,7 @@ export default function Contact() {
             Get in Touch
           </div>
           <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">
-            Contact <span className="text-primary">Us</span>
+            Contact <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent drop-shadow-[0_0_15px_rgba(0,255,255,0.3)]">Us</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto">
             Have a project in mind? Let's discuss how we can help automate your business.
