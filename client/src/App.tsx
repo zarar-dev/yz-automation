@@ -12,9 +12,12 @@ import Services from "@/pages/Services";
 import Contact from "@/pages/Contact";
 import Quote from "@/pages/Quote";
 import { Link, useLocation } from "wouter";
-import { useEffect } from "react";
+import { useEffect, createContext, useContext } from "react";
 import { Navbar, Footer } from "@/components/Layout";
 import { useVisitorTracking } from "@/hooks/useVisitorTracking";
+import { isInstagramBrowser } from "@/lib/instagramCompat";
+
+export const InstagramContext = createContext(false);
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -49,14 +52,17 @@ function Router() {
 
 function App() {
   useVisitorTracking();
+  const isInsta = isInstagramBrowser();
   
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <InstagramContext.Provider value={isInsta}>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </InstagramContext.Provider>
   );
 }
 

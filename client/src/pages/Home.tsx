@@ -1,7 +1,16 @@
 import { motion, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot, Cpu, MessageSquare, Zap, Rocket, LayoutDashboard, Play } from "lucide-react";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useContext } from "react";
+import { InstagramContext } from "@/App";
+
+const noAnimation = {
+  initial: { opacity: 1, y: 0, x: 0, scale: 1 },
+  animate: { opacity: 1, y: 0, x: 0, scale: 1 },
+  whileInView: { opacity: 1, y: 0, x: 0, scale: 1 },
+  transition: { duration: 0 },
+  viewport: { once: true },
+};
 
 function AnimatedCounter({ end, duration = 2, suffix = "" }: { end: number; duration?: number; suffix?: string }) {
   const [count, setCount] = useState(0);
@@ -59,32 +68,32 @@ function ConversationCard({ intent, action, score, delay }: { intent: string; ac
 }
 
 export default function Home() {
+  const isInstagram = useContext(InstagramContext);
+  const anim = isInstagram ? noAnimation : null;
+  
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-secondary/5" />
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-2xl opacity-50" style={{ willChange: 'opacity' }} />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-2xl opacity-50" style={{ willChange: 'opacity' }} />
+          {!isInstagram && (
+            <>
+              <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-2xl opacity-50" />
+              <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-2xl opacity-50" />
+            </>
+          )}
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
+              {...(anim || { initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease: "easeOut" } })}
             >
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 mb-8"
-              >
-                <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 mb-8">
+                <div className="w-2 h-2 rounded-full bg-primary" />
                 <span className="text-sm font-medium text-primary">AI-Powered Automation Agency</span>
-              </motion.div>
+              </div>
 
               <h1 className="text-5xl md:text-8xl font-display font-bold leading-tight mb-8 tracking-tighter">
                 Your 24/7 <br />
