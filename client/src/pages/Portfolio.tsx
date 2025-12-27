@@ -50,8 +50,8 @@ export default function Portfolio() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ delay: 0.1 + i * 0.1, duration: 0.6 }}
-                whileHover={{ y: -5, scale: 1.02 }}
+                transition={{ delay: 0.1 + i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.2 } }}
               >
                 <Card className="h-full bg-card border-primary/10 hover:border-primary/30 transition-colors text-center p-8">
                   <div className="mb-6 p-4 rounded-xl bg-primary/10 w-fit mx-auto text-primary">

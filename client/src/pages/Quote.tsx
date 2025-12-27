@@ -184,6 +184,7 @@ export default function Quote() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
               <h2 className="text-2xl font-display font-bold mb-6 text-center">What services are you interested in?</h2>
               <div className="grid md:grid-cols-2 gap-4 mb-8">

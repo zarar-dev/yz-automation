@@ -30,11 +30,11 @@ function AnimatedCounter({ end, duration = 2, suffix = "" }: { end: number; dura
 function ConversationCard({ intent, action, score, delay }: { intent: string; action: string; score: string; delay: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ delay, duration: 0.5 }}
-      whileHover={{ y: -5, scale: 1.02 }}
+      transition={{ delay, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.2 } }}
       className="p-6 rounded-2xl bg-card border border-primary/20 hover:border-primary/50 transition-all hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]"
     >
       <div className="flex items-start gap-4 mb-4">
@@ -156,7 +156,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="grid grid-cols-2 md:grid-cols-4 gap-8"
           >
             {[
