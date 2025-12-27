@@ -14,6 +14,7 @@ import Quote from "@/pages/Quote";
 import { Link, useLocation } from "wouter";
 import { useEffect } from "react";
 import { Navbar, Footer } from "@/components/Layout";
+import { useVisitorTracking } from "@/hooks/useVisitorTracking";
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -47,6 +48,8 @@ function Router() {
 }
 
 function App() {
+  useVisitorTracking();
+  
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>

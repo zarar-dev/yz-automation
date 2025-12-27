@@ -3,6 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertLeadSchema } from "../shared/schema";
 import { getUncachableResendClient } from "./resend";
+import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
+import { visitorTracker } from "./visitorTracking";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -40,7 +42,6 @@ export async function registerRoutes(
     }
   });
 
-  // Proxy route for Retell AI
   app.get("/api/retell/calls", async (_req, res) => {
     if (!process.env.RETELL_API_KEY) {
       console.warn("RETELL_API_KEY is not set");
@@ -65,7 +66,6 @@ export async function registerRoutes(
       }
 
       const data = await response.json();
-      // Retell returns { data: [...] } so we unwrap it
       const calls = Array.isArray(data) ? data : (data.data || []);
       console.log(`Successfully fetched ${calls.length} calls from Retell.`);
       res.json(calls);
@@ -75,7 +75,6 @@ export async function registerRoutes(
     }
   });
 
-  // Contact form - sends email to both Zarar and Yusuf
   app.post("/api/contact", async (req, res) => {
     try {
       const { name, email, service, businessName, message } = req.body;
@@ -111,7 +110,6 @@ export async function registerRoutes(
     }
   });
 
-  // Quote request - sends email to both Zarar and Yusuf
   app.post("/api/quote", async (req, res) => {
     try {
       const { name, email, businessName, services, budget, timeline, details } = req.body;
@@ -161,6 +159,98 @@ export async function registerRoutes(
     } catch (error: any) {
       console.error("Quote request error:", error);
       res.status(500).json({ message: error.message || "Failed to send quote request" });
+    }
+  });
+
+  app.get("/api/visitors/stats", async (_req, res) => {
+    try {
+      const stats = visitorTracker.getHttpStats();
+      res.json(stats);
+    } catch (error: any) {
+      res.status(500).json({ message: "Failed to fetch visitor stats" });
+    }
+  });
+
+  app.get("/api/stripe/publishable-key", async (_req, res) => {
+    try {
+      const key = await getStripePublishableKey();
+      res.json({ publishableKey: key });
+    } catch (error: any) {
+      console.error("Failed to get Stripe publishable key:", error);
+      res.status(500).json({ message: "Failed to get Stripe key" });
+    }
+  });
+
+  app.post("/api/stripe/create-invoice", async (req, res) => {
+    try {
+      const { customerEmail, customerName, items, dueDate, memo } = req.body;
+      
+      if (!customerEmail || !items?.length) {
+        return res.status(400).json({ message: "Customer email and items are required" });
+      }
+
+      const stripe = await getUncachableStripeClient();
+
+      let customer = (await stripe.customers.list({ email: customerEmail, limit: 1 })).data[0];
+      
+      if (!customer) {
+        customer = await stripe.customers.create({
+          email: customerEmail,
+          name: customerName || undefined,
+        });
+      }
+
+      const invoice = await stripe.invoices.create({
+        customer: customer.id,
+        collection_method: 'send_invoice',
+        days_until_due: dueDate ? Math.ceil((new Date(dueDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)) : 30,
+        description: memo || undefined,
+      });
+
+      for (const item of items) {
+        await stripe.invoiceItems.create({
+          customer: customer.id,
+          invoice: invoice.id,
+          amount: Math.round(item.amount * 100),
+          currency: 'usd',
+          description: item.description,
+        });
+      }
+
+      const finalizedInvoice = await stripe.invoices.finalizeInvoice(invoice.id);
+      await stripe.invoices.sendInvoice(invoice.id);
+
+      res.json({ 
+        success: true, 
+        invoiceId: finalizedInvoice.id,
+        invoiceUrl: finalizedInvoice.hosted_invoice_url,
+        invoicePdf: finalizedInvoice.invoice_pdf,
+      });
+    } catch (error: any) {
+      console.error("Invoice creation error:", error);
+      res.status(500).json({ message: error.message || "Failed to create invoice" });
+    }
+  });
+
+  app.get("/api/stripe/invoices", async (_req, res) => {
+    try {
+      const stripe = await getUncachableStripeClient();
+      const invoices = await stripe.invoices.list({ limit: 50 });
+      
+      res.json(invoices.data.map(inv => ({
+        id: inv.id,
+        customerEmail: inv.customer_email,
+        customerName: inv.customer_name,
+        amount: inv.amount_due / 100,
+        status: inv.status,
+        dueDate: inv.due_date ? new Date(inv.due_date * 1000).toISOString() : null,
+        createdAt: new Date(inv.created * 1000).toISOString(),
+        hostedUrl: inv.hosted_invoice_url,
+        pdfUrl: inv.invoice_pdf,
+      })));
+    } catch (error: any) {
+      console.error("Failed to fetch invoices:", error);
+      res.status(500).json({ message: error.message || "Failed to fetch invoices" });
     }
   });
 
