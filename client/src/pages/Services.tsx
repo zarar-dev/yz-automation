@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Code, Video, Globe, LayoutDashboard, Rocket, Zap } from "lucide-react";
-import studioImg from "@assets/generated_images/cinematic_workspace_with_glowing_screens_and_3d_ui_elements.png";
+import studioImg from "@assets/stock_images/modern_technology_wo_14675e45.jpg";
 
 export default function Services() {
   const services = [
