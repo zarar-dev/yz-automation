@@ -3,6 +3,17 @@ import Stripe from 'stripe';
 let connectionSettings: any;
 
 async function getCredentials() {
+  // First check for user-provided STRIPE_SECRET_KEY
+  if (process.env.STRIPE_SECRET_KEY) {
+    // Trim whitespace and newlines that might have been accidentally pasted
+    const cleanKey = process.env.STRIPE_SECRET_KEY.trim().replace(/[\r\n]/g, '');
+    return {
+      publishableKey: '', // Not needed for server-side operations
+      secretKey: cleanKey,
+    };
+  }
+
+  // Fall back to Replit connector
   const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
   const xReplitToken = process.env.REPL_IDENTITY
     ? 'repl ' + process.env.REPL_IDENTITY
@@ -10,8 +21,8 @@ async function getCredentials() {
       ? 'depl ' + process.env.WEB_REPL_RENEWAL
       : null;
 
-  if (!xReplitToken) {
-    throw new Error('X_REPLIT_TOKEN not found for repl/depl');
+  if (!xReplitToken || !hostname) {
+    throw new Error('No Stripe credentials found. Please set STRIPE_SECRET_KEY.');
   }
 
   const connectorName = 'stripe';
@@ -35,7 +46,7 @@ async function getCredentials() {
   connectionSettings = data.items?.[0];
 
   if (!connectionSettings || (!connectionSettings.settings.publishable || !connectionSettings.settings.secret)) {
-    throw new Error(`Stripe ${targetEnvironment} connection not found`);
+    throw new Error(`Stripe ${targetEnvironment} connection not found. Please set STRIPE_SECRET_KEY.`);
   }
 
   return {
