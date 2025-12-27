@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
-import { Clock, Rocket, Video, Globe, Bot } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Clock, Video, Globe, Bot, User } from "lucide-react";
 
 export default function Portfolio() {
-  const categories = [
+  const businessCategories = [
     { icon: <Video className="w-8 h-8" />, title: "Video Production", desc: "SaaS promos, product demos, and cinematic trailers" },
     { icon: <Globe className="w-8 h-8" />, title: "Web Development", desc: "Custom websites and web applications" },
     { icon: <Bot className="w-8 h-8" />, title: "AI Automation", desc: "Voice agents, chatbots, and workflow automation" },
@@ -12,49 +12,66 @@ export default function Portfolio() {
   return (
     <div className="min-h-screen pt-24 pb-20">
       <div className="container mx-auto px-4">
+        {/* Zarar's Personal Portfolio */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="mb-24"
         >
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">Portfolio</h1>
-          <p className="text-xl text-muted-foreground">
-            A showcase of our work across video production, web development, and AI automation.
-          </p>
+          <div className="flex items-center gap-4 mb-8">
+            <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center">
+              <User className="w-8 h-8 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-4xl md:text-5xl font-display font-bold">Zarar's Portfolio</h1>
+              <p className="text-muted-foreground">Personal projects & creative work</p>
+            </div>
+          </div>
+          
+          <div className="rounded-2xl border border-primary/10 bg-card/50 p-12 text-center">
+            <Clock className="w-12 h-12 text-primary mx-auto mb-4" />
+            <h3 className="text-2xl font-display font-bold mb-2">Coming Soon</h3>
+            <p className="text-muted-foreground max-w-md mx-auto">
+              Personal projects will be added here soon. Stay tuned!
+            </p>
+          </div>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8 mb-20">
-          {categories.map((cat, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-            >
-              <Card className="h-full bg-card border-primary/10 hover:border-primary/30 transition-colors text-center p-8">
-                <div className="mb-6 p-4 rounded-xl bg-primary/10 w-fit mx-auto text-primary">
-                  {cat.icon}
-                </div>
-                <h3 className="text-xl font-display font-bold mb-2">{cat.title}</h3>
-                <p className="text-muted-foreground text-sm">{cat.desc}</p>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-
+        {/* Business Portfolio */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="text-center py-20"
+          transition={{ delay: 0.2 }}
         >
-          <div className="max-w-md mx-auto">
-            <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
-              <Clock className="w-10 h-10 text-primary" />
-            </div>
-            <h2 className="text-3xl font-display font-bold mb-4">Coming Soon</h2>
-            <p className="text-muted-foreground mb-8">
-              We're currently curating our best work to showcase here. Check back soon to see our latest projects.
+          <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">YZ Automation Portfolio</h2>
+          <p className="text-xl text-muted-foreground mb-12">
+            A showcase of our work across video production, web development, and AI automation.
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            {businessCategories.map((cat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 + i * 0.1 }}
+              >
+                <Card className="h-full bg-card border-primary/10 hover:border-primary/30 transition-colors text-center p-8">
+                  <div className="mb-6 p-4 rounded-xl bg-primary/10 w-fit mx-auto text-primary">
+                    {cat.icon}
+                  </div>
+                  <h3 className="text-xl font-display font-bold mb-2">{cat.title}</h3>
+                  <p className="text-muted-foreground text-sm">{cat.desc}</p>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="rounded-2xl border border-white/5 bg-card/30 p-12 text-center">
+            <Clock className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+            <h3 className="text-2xl font-display font-bold mb-2">Projects Coming Soon</h3>
+            <p className="text-muted-foreground max-w-md mx-auto mb-6">
+              We're currently curating our best work to showcase here.
             </p>
             <a 
               href="https://www.instagram.com/yz_automation" 
