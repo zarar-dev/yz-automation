@@ -144,18 +144,21 @@ export default function Contact() {
                         type="button"
                         onClick={() => setIsServiceOpen(!isServiceOpen)}
                         data-testid="select-contact-service"
-                        className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 text-left hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-transparent backdrop-blur-md border border-white/20 text-left hover:border-white/40 transition-all focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        style={{ background: 'rgba(255, 255, 255, 0.03)' }}
                       >
                         <span className={form.service ? "text-foreground" : "text-muted-foreground"}>
                           {form.service || "Select a service"}
                         </span>
-                        <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${isServiceOpen ? "rotate-180" : ""}`} />
+                        <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${isServiceOpen ? "rotate-180" : ""}`} />
                       </button>
                       {isServiceOpen && (
                         <motion.div
-                          initial={{ opacity: 0, y: -10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="absolute z-50 mt-2 w-full rounded-xl bg-background/95 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden"
+                          initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          transition={{ duration: 0.15 }}
+                          className="absolute z-50 mt-2 w-full rounded-xl border border-white/20 shadow-2xl overflow-hidden"
+                          style={{ background: 'rgba(20, 20, 25, 0.85)', backdropFilter: 'blur(20px)' }}
                         >
                           {services.map((service) => (
                             <button
@@ -166,7 +169,7 @@ export default function Contact() {
                                 setIsServiceOpen(false);
                               }}
                               data-testid={`option-service-${service.toLowerCase().replace(/\s+/g, '-')}`}
-                              className={`w-full px-4 py-3 text-left hover:bg-white/10 transition-colors ${form.service === service ? "bg-primary/20 text-primary" : ""}`}
+                              className={`w-full px-4 py-3 text-left transition-all ${form.service === service ? "bg-primary/20 text-primary" : "hover:bg-white/5"}`}
                             >
                               {service}
                             </button>
