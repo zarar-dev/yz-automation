@@ -183,13 +183,17 @@ export async function registerRoutes(
 
   app.post("/api/stripe/create-invoice", async (req, res) => {
     try {
+      console.log("Creating invoice with data:", JSON.stringify(req.body));
       const { customerEmail, customerName, items, dueDate, memo } = req.body;
       
       if (!customerEmail || !items?.length) {
+        console.log("Invoice validation failed - missing email or items");
         return res.status(400).json({ message: "Customer email and items are required" });
       }
 
+      console.log("Getting Stripe client...");
       const stripe = await getUncachableStripeClient();
+      console.log("Stripe client obtained successfully");
 
       let customer = (await stripe.customers.list({ email: customerEmail, limit: 1 })).data[0];
       
