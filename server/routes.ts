@@ -39,15 +39,31 @@ export async function registerRoutes(
     }
   });
 
-  // Proxy route for Retell AI (stubbed for now, will use process.env.RETELL_API_KEY)
+  // Proxy route for Retell AI
   app.get("/api/retell/calls", async (_req, res) => {
-    // This would typically fetch from Retell API and potentially sync to our DB
-    // For now, returning stored transcripts
+    if (!process.env.RETELL_API_KEY) {
+      return res.status(500).json({ message: "Retell API key not configured" });
+    }
+
     try {
-      const transcripts = await storage.getTranscripts();
-      res.json(transcripts);
-    } catch (error) {
-      res.status(500).json({ message: "Failed to fetch Retell data" });
+      const response = await fetch("https://api.retellai.com/v2/list-calls", {
+        headers: {
+          Authorization: `Bearer ${process.env.RETELL_API_KEY}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`Retell API error: ${response.statusText}`);
+      }
+
+      const data = await response.json();
+      
+      // Sync logic could go here: for now, we just proxy the real data
+      // and map it to our internal transcript format if needed
+      res.json(data);
+    } catch (error: any) {
+      console.error("Retell Proxy Error:", error);
+      res.status(500).json({ message: error.message || "Failed to fetch Retell data" });
     }
   });
 
