@@ -26,7 +26,7 @@ export default function ZararPortfolio() {
         >
           <div className="relative rounded-3xl border border-primary/20 bg-card/50 overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5" />
-            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-primary/10 rounded-full blur-3xl" />
+            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-primary/10 rounded-full blur-2xl" />
             
             <div className="relative z-10 py-16 px-8 text-center">
               {/* Logo/Avatar */}
