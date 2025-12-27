@@ -94,20 +94,20 @@ export function Footer() {
         <div>
           <h3 className="font-display font-bold mb-4">Services</h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a href="#" className="hover:text-primary">AI Agents</a></li>
-            <li><a href="#" className="hover:text-primary">Lead Automation</a></li>
-            <li><a href="#" className="hover:text-primary">CRM Integration</a></li>
-            <li><a href="#" className="hover:text-primary">Voice Synthesis</a></li>
+            <li><a href="/services" className="hover:text-primary">AI Agents</a></li>
+            <li><a href="/services" className="hover:text-primary">Lead Automation</a></li>
+            <li><a href="/services" className="hover:text-primary">CRM Integration</a></li>
+            <li><a href="/services" className="hover:text-primary">Voice Synthesis</a></li>
           </ul>
         </div>
 
         <div>
           <h3 className="font-display font-bold mb-4">Company</h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a href="#" className="hover:text-primary">About Us</a></li>
-            <li><a href="#" className="hover:text-primary">Portfolio</a></li>
-            <li><a href="#" className="hover:text-primary">Contact</a></li>
-            <li><a href="#" className="hover:text-primary">Privacy Policy</a></li>
+            <li><a href="/" className="hover:text-primary">Home</a></li>
+            <li><a href="/portfolio" className="hover:text-primary">Portfolio</a></li>
+            <li><a href="/zarar" className="hover:text-primary">Zarar</a></li>
+            <li><a href="mailto:zarar@yzautomation.com" className="hover:text-primary">Contact</a></li>
           </ul>
         </div>
 
