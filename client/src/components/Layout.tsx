@@ -1,8 +1,9 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Rocket, Shield, BarChart3, Lock } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import logoImg from "@assets/IMG_0219_1766816072503.png";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,10 +22,12 @@ export function Navbar() {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
           <div className="flex items-center gap-2 font-display font-bold text-xl tracking-tight cursor-pointer">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <Rocket className="w-5 h-5 text-primary-foreground" />
-            </div>
-            YZ Automation
+            <img 
+              src={logoImg} 
+              alt="YZ Automation" 
+              className="h-10 w-auto"
+              style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
+            />
           </div>
         </Link>
 
@@ -81,11 +84,13 @@ export function Footer() {
     <footer className="border-t border-white/5 bg-background py-12 mt-20">
       <div className="container mx-auto px-4 grid md:grid-cols-4 gap-8">
         <div className="space-y-4">
-          <div className="flex items-center gap-2 font-display font-bold text-xl">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <Rocket className="w-5 h-5 text-primary-foreground" />
-            </div>
-            YZ Automation
+          <div className="flex items-center gap-2">
+            <img 
+              src={logoImg} 
+              alt="YZ Automation" 
+              className="h-12 w-auto"
+              style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
+            />
           </div>
           <p className="text-sm text-muted-foreground">
             Building the future of business with intelligent automation and AI agents.
