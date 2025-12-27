@@ -93,17 +93,17 @@ export function Footer() {
     <footer className="border-t border-white/5 bg-background py-12 mt-20">
       <div className="container mx-auto px-4 grid md:grid-cols-4 gap-8">
         <div className="space-y-4">
-          <div className="flex items-center gap-3">
+          <a href="/" className="flex items-center gap-3">
             <img 
               src={logoImg} 
               alt="YZ Automation" 
-              className="h-14 w-auto drop-shadow-[0_0_8px_rgba(0,255,255,0.5)]"
+              className="h-10 w-10 object-contain drop-shadow-[0_0_8px_rgba(0,255,255,0.5)]"
             />
-            <span className="font-display font-bold text-xl tracking-wide uppercase">
+            <span className="font-display font-bold text-lg tracking-wide uppercase whitespace-nowrap">
               <span className="text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.5)]">YZ</span>
               <span className="text-white/90 ml-1">Automation</span>
             </span>
-          </div>
+          </a>
           <p className="text-sm text-muted-foreground">
             Building the future of business with intelligent automation and AI agents.
           </p>
