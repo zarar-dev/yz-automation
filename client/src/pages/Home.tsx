@@ -1,88 +1,114 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Bot, Cpu, MessageSquare, Zap, Rocket, LayoutDashboard } from "lucide-react";
-import heroBg from "@assets/generated_images/dark_futuristic_network_background_with_glowing_nodes.png";
+import { ArrowRight, Bot, Cpu, MessageSquare, Zap, Rocket, LayoutDashboard, ArrowUpRight } from "lucide-react";
+import heroBg from "@assets/generated_images/minimalist_glassmorphic_hero_background_with_glowing_edges.png";
 import aiAvatar from "@assets/generated_images/futuristic_ai_assistant_avatar_icon.png";
 
 export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
+      <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
         {/* Background Image with Overlay */}
         <div 
-          className="absolute inset-0 z-0 opacity-40"
+          className="absolute inset-0 z-0 opacity-20"
           style={{
             backgroundImage: `url(${heroBg})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
           }}
         />
-        <div className="absolute inset-0 z-0 bg-gradient-to-b from-background/50 via-background/80 to-background" />
+        <div className="absolute inset-0 z-0 bg-gradient-to-b from-background via-background/90 to-background" />
 
-        <div className="container mx-auto px-4 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6">
-              Your Competitor Has a Receptionist. <br />
-              <span className="text-primary">You Have AI.</span>
-            </h1>
-            <p className="text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
-              Never miss an opportunity. Our AI agents handle calls, texts, and emails 24/7, qualifying leads and booking appointments automatically.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="text-lg px-8 h-14 font-display">
-                Start Automating <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-              <Button size="lg" variant="outline" className="text-lg px-8 h-14 font-display">
-                View Demo
-              </Button>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative hidden lg:block"
-          >
-            <div className="relative z-10 glass-panel rounded-2xl p-6 border border-primary/20 shadow-2xl shadow-primary/10">
-              <div className="flex items-center gap-4 mb-6 border-b border-white/5 pb-4">
-                <img src={aiAvatar} alt="AI Assistant" className="w-12 h-12 rounded-full ring-2 ring-primary/50" />
-                <div>
-                  <h3 className="font-bold text-lg">YZ Agent</h3>
-                  <div className="flex items-center gap-2 text-xs text-primary">
-                    <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                    Active & Listening
-                  </div>
-                </div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-4xl">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
+              <h1 className="text-5xl md:text-8xl font-display font-bold leading-tight mb-8 tracking-tighter">
+                Building Digital <br />
+                <span className="text-white/40">Excellence.</span>
+              </h1>
+              <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-2xl leading-relaxed">
+                We craft exceptional digital experiences that drive results. YZ Automation combines cutting-edge AI with stunning design to elevate your online presence.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-6">
+                <Button size="lg" className="text-lg px-10 h-16 font-display rounded-full bg-white text-black hover:bg-white/90">
+                  View Our Work <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+                <Button size="lg" variant="outline" className="text-lg px-10 h-16 font-display rounded-full border-white/20 hover:bg-white/5">
+                  Get a Quote
+                </Button>
               </div>
-              
-              <div className="space-y-4">
-                <div className="bg-white/5 rounded-lg p-3 rounded-tl-none ml-4">
-                  <p className="text-sm text-muted-foreground">Lead #4928 calling...</p>
-                  <p className="font-medium">"Hi, I'm looking for a quote on your enterprise plan."</p>
-                </div>
-                <div className="bg-primary/10 border border-primary/20 rounded-lg p-3 rounded-tr-none mr-4 text-right">
-                  <p className="text-sm text-primary/80">Thinking (0.1s)...</p>
-                  <p className="font-medium">"I can certainly help with that. Based on your team size of 50, our Enterprise tier would be the best fit. Shall I schedule a demo?"</p>
-                </div>
-                <div className="flex justify-center py-2">
-                  <span className="text-xs text-muted-foreground bg-black/20 px-3 py-1 rounded-full">Lead Qualified & Booked ✅</span>
-                </div>
-              </div>
-            </div>
-            
-            {/* Decorative elements behind */}
-            <div className="absolute -top-10 -right-10 w-64 h-64 bg-primary/20 rounded-full blur-3xl z-0" />
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Features Grid */}
+      {/* Featured Work Preview */}
+      <section className="py-32 bg-background border-t border-white/5">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-between items-end mb-16">
+            <div>
+              <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">Featured Projects</h2>
+              <p className="text-muted-foreground">Recent work that defines our standard.</p>
+            </div>
+            <Button variant="link" className="text-primary hover:no-underline p-0 flex items-center gap-2">
+              View all work <ArrowUpRight className="w-4 h-4" />
+            </Button>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12">
+            {[
+              {
+                title: "Simba's Hot Chicken",
+                category: "Restaurant Website",
+                image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200",
+                tags: ["React", "Tailwind", "POS Integration"]
+              },
+              {
+                title: "Mu'mini Market",
+                category: "Vendor Registration",
+                image: "https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&q=80&w=1200",
+                tags: ["TypeScript", "Full-Stack", "Stripe"]
+              }
+            ].map((project, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="group cursor-pointer"
+              >
+                <div className="aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-white/5">
+                  <img 
+                    src={project.image} 
+                    alt={project.title}
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  />
+                </div>
+                <div className="flex justify-between items-start">
+                  <div>
+                    <h3 className="text-2xl font-display font-bold mb-1">{project.title}</h3>
+                    <p className="text-muted-foreground">{project.category}</p>
+                  </div>
+                  <div className="flex gap-2">
+                    {project.tags.slice(0, 2).map(tag => (
+                      <span key={tag} className="text-[10px] uppercase tracking-widest font-bold px-2 py-1 rounded border border-white/10 text-white/40">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services Grid */}
       <section className="py-24 bg-background relative z-10">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
