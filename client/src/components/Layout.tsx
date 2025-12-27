@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import logoImg from "@assets/IMG_0219_1766816072503.png";
+import logoImg from "@assets/image_1766816657278.png";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,14 +22,12 @@ export function Navbar() {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
           <div className="flex items-center gap-3 cursor-pointer group">
-            <div className="h-10 w-10 overflow-hidden rounded-lg bg-primary/10 p-1 group-hover:bg-primary/20 transition-colors">
-              <img 
-                src={logoImg} 
-                alt="YZ Automation" 
-                className="h-14 w-auto object-cover object-top"
-                style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
-              />
-            </div>
+            <img 
+              src={logoImg} 
+              alt="YZ Automation" 
+              className="h-10 w-auto"
+              style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
+            />
             <span className="font-display font-bold text-xl tracking-tight">
               <span className="text-primary">YZ</span> Automation
             </span>
@@ -90,14 +88,12 @@ export function Footer() {
       <div className="container mx-auto px-4 grid md:grid-cols-4 gap-8">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 overflow-hidden rounded-lg bg-primary/10 p-1">
-              <img 
-                src={logoImg} 
-                alt="YZ Automation" 
-                className="h-16 w-auto object-cover object-top"
-                style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
-              />
-            </div>
+            <img 
+              src={logoImg} 
+              alt="YZ Automation" 
+              className="h-12 w-auto"
+              style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
+            />
             <span className="font-display font-bold text-xl">
               <span className="text-primary">YZ</span> Automation
             </span>
