@@ -84,27 +84,61 @@ export default function Quote() {
     window.scrollTo(0, 0);
   };
 
+  const getEstimate = () => {
+    let min = 0;
+    let max = 0;
+
+    form.services.forEach(s => {
+      const service = services.find(sv => sv.id === s);
+      if (service) {
+        if (s === 'voice-agents') { min += 500; max += 1500; }
+        if (s === 'lead-automation') { min += 300; max += 800; }
+        if (s === 'web-development') { min += 2000; max += 5000; }
+        if (s === 'video-production') { min += 1500; max += 3500; }
+        if (s === 'custom-automation') { min += 1000; max += 3000; }
+      }
+    });
+
+    // Timeline adjustment
+    if (form.timeline === 'asap') { min *= 1.2; max *= 1.3; }
+    if (form.timeline === '1-month') { min *= 1.1; max *= 1.1; }
+
+    return { min: Math.round(min), max: Math.round(max) };
+  };
+
   if (submitted) {
+    const estimate = getEstimate();
     return (
       <div className="min-h-screen pt-24 pb-16 flex items-center justify-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="text-center max-w-md mx-auto px-4"
+          className="text-center max-w-xl mx-auto px-4"
         >
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", delay: 0.1 }}
-            className="w-24 h-24 rounded-full bg-gradient-to-br from-primary to-secondary mx-auto mb-8 flex items-center justify-center shadow-lg shadow-primary/25"
+            className="w-24 h-24 rounded-full bg-gradient-to-br from-primary via-secondary to-accent mx-auto mb-8 flex items-center justify-center shadow-lg shadow-primary/25"
           >
             <Sparkles className="w-12 h-12 text-white" />
           </motion.div>
           <h2 className="text-3xl font-display font-bold mb-4">Quote Request Received!</h2>
+          
+          <div className="p-8 rounded-3xl bg-primary/10 border border-primary/20 mb-8">
+            <p className="text-sm uppercase tracking-widest text-primary font-bold mb-2">Estimated Investment Range</p>
+            <div className="text-4xl md:text-5xl font-display font-bold mb-4">
+              ${estimate.min.toLocaleString()} - ${estimate.max.toLocaleString()}
+            </div>
+            <p className="text-muted-foreground text-sm max-w-sm mx-auto">
+              *This is an automated estimate based on your selections. We'll follow up within 24 hours with a precise proposal.
+            </p>
+          </div>
+
           <p className="text-muted-foreground mb-8">
-            Thank you for your interest! We'll review your requirements and get back to you within 24 hours with a custom quote.
+            Thank you for your interest! We've received your details and our team is already reviewing them.
           </p>
-          <Button onClick={() => window.location.href = "/"}>
+          <Button size="lg" className="rounded-full px-12" onClick={() => window.location.href = "/"}>
             Back to Home
           </Button>
         </motion.div>
