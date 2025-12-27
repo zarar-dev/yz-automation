@@ -25,7 +25,7 @@ export function Navbar() {
             <img 
               src={logoImg} 
               alt="YZ Automation" 
-              className="h-12 w-auto"
+              className="h-14 w-auto"
               style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
             />
           </div>
@@ -88,7 +88,7 @@ export function Footer() {
             <img 
               src={logoImg} 
               alt="YZ Automation" 
-              className="h-16 w-auto"
+              className="h-20 w-auto"
               style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
             />
           </div>
