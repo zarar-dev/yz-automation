@@ -244,12 +244,16 @@ export default function Admin() {
                   transcripts.map((call: any) => (
                     <div key={call.call_id} className="flex items-center justify-between p-4 rounded-lg bg-white/5 border border-white/5">
                       <div>
-                        <p className="font-bold">Call #{call.call_id.slice(-4)}</p>
+                        <p className="font-bold">Call #{call.call_id?.slice(-6)}</p>
                         <p className="text-sm text-muted-foreground">{new Date(call.start_timestamp).toLocaleString()}</p>
                       </div>
                       <div className="flex items-center gap-4">
-                        <span className="text-xs text-muted-foreground">{call.duration_ms ? (call.duration_ms / 1000).toFixed(0) : 0}s</span>
-                        <Button variant="outline" size="sm">Listen</Button>
+                        <span className="text-xs text-muted-foreground">{call.call_cost?.total_duration_seconds ? Math.round(call.call_cost.total_duration_seconds / 60) : 0} min</span>
+                        {call.recording_url && (
+                          <a href={call.recording_url} target="_blank" rel="noopener noreferrer">
+                            <Button variant="outline" size="sm">Listen</Button>
+                          </a>
+                        )}
                       </div>
                     </div>
                   ))
@@ -283,11 +287,29 @@ export default function Admin() {
                 ) : (
                   transcripts.map((call: any) => (
                     <div key={call.call_id} className="p-4 rounded-lg bg-white/5 border border-white/5">
-                      <div className="flex justify-between mb-2">
-                        <p className="font-bold">Call ID: {call.call_id}</p>
-                        <span className="text-xs bg-primary/20 text-primary px-2 py-1 rounded">{call.call_analysis?.sentiment || 'Neutral'}</span>
+                      <div className="flex justify-between items-start mb-3">
+                        <div>
+                          <p className="font-bold">Call #{call.call_id?.slice(-6)}</p>
+                          <p className="text-xs text-muted-foreground">{new Date(call.start_timestamp).toLocaleString()}</p>
+                        </div>
+                        <span className={cn(
+                          "text-xs px-2 py-1 rounded",
+                          call.call_analysis?.user_sentiment === "Positive" ? "bg-green-500/10 text-green-500" :
+                          call.call_analysis?.user_sentiment === "Negative" ? "bg-red-500/10 text-red-500" : "bg-primary/20 text-primary"
+                        )}>
+                          {call.call_analysis?.user_sentiment || 'Neutral'}
+                        </span>
                       </div>
-                      <p className="text-sm text-muted-foreground line-clamp-2">{call.transcript || 'No transcript available'}</p>
+                      <p className="text-sm text-muted-foreground mb-3">{call.call_analysis?.call_summary || 'No summary available'}</p>
+                      <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                        <span>Duration: {call.call_cost?.total_duration_seconds ? Math.round(call.call_cost.total_duration_seconds / 60) : 0} min</span>
+                        <span>Direction: {call.direction || 'N/A'}</span>
+                        {call.call_analysis?.call_successful !== undefined && (
+                          <span className={call.call_analysis.call_successful ? "text-green-500" : "text-yellow-500"}>
+                            {call.call_analysis.call_successful ? "Successful" : "Incomplete"}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   ))
                 )}

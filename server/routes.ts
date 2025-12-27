@@ -49,9 +49,12 @@ export async function registerRoutes(
     try {
       console.log("Fetching calls from Retell AI...");
       const response = await fetch("https://api.retellai.com/v2/list-calls", {
+        method: "POST",
         headers: {
           Authorization: `Bearer ${process.env.RETELL_API_KEY}`,
+          "Content-Type": "application/json",
         },
+        body: JSON.stringify({}),
       });
 
       if (!response.ok) {
@@ -61,8 +64,10 @@ export async function registerRoutes(
       }
 
       const data = await response.json();
-      console.log(`Successfully fetched ${data.length || 0} calls from Retell.`);
-      res.json(data);
+      // Retell returns { data: [...] } so we unwrap it
+      const calls = Array.isArray(data) ? data : (data.data || []);
+      console.log(`Successfully fetched ${calls.length} calls from Retell.`);
+      res.json(calls);
     } catch (error: any) {
       console.error("Retell Proxy Error:", error);
       res.status(500).json({ message: error.message || "Failed to fetch Retell data" });
