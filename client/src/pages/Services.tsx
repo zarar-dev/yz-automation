@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Code, Video, Globe, LayoutDashboard, Rocket, Zap } from "lucide-react";
-import studioImg from "@assets/stock_images/professional_busines_10cbb7d4.jpg";
 
 export default function Services() {
   const services = [
@@ -28,17 +27,18 @@ export default function Services() {
   return (
     <div className="min-h-screen pt-24">
       <section className="py-20 bg-background overflow-hidden">
-        <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-16 items-center">
+        <div className="container mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            className="text-center max-w-3xl mx-auto"
           >
             <h1 className="text-5xl md:text-7xl font-display font-bold mb-6">Our Capabilities</h1>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
               We combine elite web engineering with cinematic production to help SaaS companies and businesses scale with authority.
             </p>
-            <div className="grid gap-4">
+            <div className="flex flex-wrap justify-center gap-6">
               {["Visual Excellence", "Technical Precision", "Operational Efficiency"].map((item) => (
                 <div key={item} className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center">
@@ -49,14 +49,6 @@ export default function Services() {
               ))}
             </div>
           </motion.div>
-          <div className="relative">
-            <div className="absolute -inset-4 bg-primary/20 blur-3xl rounded-full" />
-            <img 
-              src={studioImg} 
-              alt="Studio" 
-              className="relative z-10 rounded-2xl border border-white/5 shadow-2xl"
-            />
-          </div>
         </div>
       </section>
 
