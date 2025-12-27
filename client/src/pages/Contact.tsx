@@ -96,18 +96,48 @@ export default function Contact() {
             <CardContent>
               {submitted ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="text-center py-8"
+                  transition={{ type: "spring", duration: 0.5 }}
+                  className="text-center py-12"
                 >
-                  <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-                  <h3 className="text-xl font-display font-bold mb-2">Message Sent!</h3>
-                  <p className="text-muted-foreground mb-6">
-                    Thank you for reaching out. We'll get back to you shortly.
-                  </p>
-                  <Button onClick={() => setSubmitted(false)} variant="outline">
-                    Send Another Message
-                  </Button>
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", delay: 0.1, stiffness: 200 }}
+                    className="w-20 h-20 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 mx-auto mb-6 flex items-center justify-center shadow-lg shadow-green-500/25"
+                  >
+                    <CheckCircle className="w-10 h-10 text-white" />
+                  </motion.div>
+                  <motion.h3 
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="text-2xl font-display font-bold mb-3 bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent"
+                  >
+                    Message Sent Successfully!
+                  </motion.h3>
+                  <motion.p 
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="text-muted-foreground mb-8 max-w-sm mx-auto"
+                  >
+                    Thank you for reaching out! Our team will review your message and get back to you within 24 hours.
+                  </motion.p>
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 }}
+                  >
+                    <Button 
+                      onClick={() => setSubmitted(false)} 
+                      variant="outline"
+                      className="border-primary/30 hover:bg-primary/10"
+                    >
+                      Send Another Message
+                    </Button>
+                  </motion.div>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
