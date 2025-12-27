@@ -91,8 +91,8 @@ export default function Admin() {
     queryKey: ["/api/leads"],
   });
 
-  const { data: transcripts = [] } = useQuery<any[]>({
-    queryKey: ["/api/transcripts"],
+  const { data: transcripts = [], isLoading, error: queryError } = useQuery<any[]>({
+    queryKey: ["/api/retell/calls"],
   });
 
   const handleLogin = () => {
@@ -227,20 +227,28 @@ export default function Admin() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {transcripts.length === 0 ? (
+                {isLoading ? (
+                  <div className="text-center py-12">
+                    <p className="animate-pulse text-muted-foreground">Loading calls...</p>
+                  </div>
+                ) : queryError ? (
+                  <div className="text-center py-12 text-destructive">
+                    <p>Error loading calls: {(queryError as any).message}</p>
+                  </div>
+                ) : transcripts.length === 0 ? (
                   <div className="text-center py-12 text-muted-foreground">
                     <Phone className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                    <p>Detailed call logs will appear here once agents start processing.</p>
+                    <p>No call logs found in your Retell account.</p>
                   </div>
                 ) : (
                   transcripts.map((call: any) => (
-                    <div key={call.id} className="flex items-center justify-between p-4 rounded-lg bg-white/5 border border-white/5">
+                    <div key={call.call_id} className="flex items-center justify-between p-4 rounded-lg bg-white/5 border border-white/5">
                       <div>
-                        <p className="font-bold">Call #{call.callId.slice(-4)}</p>
-                        <p className="text-sm text-muted-foreground">{new Date(call.timestamp).toLocaleString()}</p>
+                        <p className="font-bold">Call #{call.call_id.slice(-4)}</p>
+                        <p className="text-sm text-muted-foreground">{new Date(call.start_timestamp).toLocaleString()}</p>
                       </div>
                       <div className="flex items-center gap-4">
-                        <span className="text-xs text-muted-foreground">{call.duration}s</span>
+                        <span className="text-xs text-muted-foreground">{call.duration_ms ? (call.duration_ms / 1000).toFixed(0) : 0}s</span>
                         <Button variant="outline" size="sm">Listen</Button>
                       </div>
                     </div>
@@ -259,19 +267,27 @@ export default function Admin() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {transcripts.length === 0 ? (
+                {isLoading ? (
+                  <div className="text-center py-12">
+                    <p className="animate-pulse text-muted-foreground">Loading transcripts...</p>
+                  </div>
+                ) : queryError ? (
+                  <div className="text-center py-12 text-destructive">
+                    <p>Error loading transcripts: {(queryError as any).message}</p>
+                  </div>
+                ) : transcripts.length === 0 ? (
                   <div className="text-center py-12 text-muted-foreground">
                     <MessageSquare className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                    <p>Transcripts are generated automatically after every successful interaction.</p>
+                    <p>No transcripts available in your Retell account.</p>
                   </div>
                 ) : (
                   transcripts.map((call: any) => (
-                    <div key={call.id} className="p-4 rounded-lg bg-white/5 border border-white/5">
+                    <div key={call.call_id} className="p-4 rounded-lg bg-white/5 border border-white/5">
                       <div className="flex justify-between mb-2">
-                        <p className="font-bold">Call ID: {call.callId}</p>
-                        <span className="text-xs bg-primary/20 text-primary px-2 py-1 rounded">{call.sentiment || 'Neutral'}</span>
+                        <p className="font-bold">Call ID: {call.call_id}</p>
+                        <span className="text-xs bg-primary/20 text-primary px-2 py-1 rounded">{call.call_analysis?.sentiment || 'Neutral'}</span>
                       </div>
-                      <p className="text-sm text-muted-foreground line-clamp-2">{call.transcript}</p>
+                      <p className="text-sm text-muted-foreground line-clamp-2">{call.transcript || 'No transcript available'}</p>
                     </div>
                   ))
                 )}

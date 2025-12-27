@@ -19,26 +19,26 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
-          <a className="flex items-center gap-2 font-display font-bold text-xl tracking-tight">
+          <div className="flex items-center gap-2 font-display font-bold text-xl tracking-tight cursor-pointer">
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
               <Rocket className="w-5 h-5 text-primary-foreground" />
             </div>
             YZ Automation
-          </a>
+          </div>
         </Link>
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           {links.map((link) => (
             <Link key={link.href} href={link.href}>
-              <a
+              <div
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary",
+                  "text-sm font-medium transition-colors hover:text-primary cursor-pointer",
                   location === link.href ? "text-primary" : "text-muted-foreground"
                 )}
               >
                 {link.label}
-              </a>
+              </div>
             </Link>
           ))}
           <Button variant="default" size="sm" className="font-display">
@@ -60,12 +60,12 @@ export function Navbar() {
         <div className="md:hidden absolute top-16 left-0 right-0 bg-background border-b border-white/5 p-4 flex flex-col gap-4 animate-in slide-in-from-top-2">
           {links.map((link) => (
             <Link key={link.href} href={link.href}>
-              <a
-                className="block text-sm font-medium p-2 hover:bg-white/5 rounded-md"
+              <div
+                className="block text-sm font-medium p-2 hover:bg-white/5 rounded-md cursor-pointer"
                 onClick={() => setIsOpen(false)}
               >
                 {link.label}
-              </a>
+              </div>
             </Link>
           ))}
           <Button className="w-full">Get Started</Button>
