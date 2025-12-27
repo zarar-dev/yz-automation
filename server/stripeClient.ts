@@ -5,8 +5,16 @@ let connectionSettings: any;
 async function getCredentials() {
   // First check for user-provided STRIPE_SECRET_KEY
   if (process.env.STRIPE_SECRET_KEY) {
-    // Trim whitespace and newlines that might have been accidentally pasted
-    const cleanKey = process.env.STRIPE_SECRET_KEY.trim().replace(/[\r\n]/g, '');
+    // Aggressively clean the key - remove all whitespace and control characters
+    // Stripe keys are alphanumeric with underscores only
+    const rawKey = process.env.STRIPE_SECRET_KEY;
+    const cleanKey = rawKey.replace(/[^a-zA-Z0-9_]/g, '');
+    console.log(`[Stripe] Using user-provided STRIPE_SECRET_KEY (raw length: ${rawKey.length}, clean length: ${cleanKey.length})`);
+    
+    if (!cleanKey.startsWith('sk_')) {
+      console.error('[Stripe] Warning: Key does not start with sk_ - it may be invalid');
+    }
+    
     return {
       publishableKey: '', // Not needed for server-side operations
       secretKey: cleanKey,
