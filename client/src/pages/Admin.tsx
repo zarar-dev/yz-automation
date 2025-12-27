@@ -87,11 +87,11 @@ export default function Admin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const { data: leads = [] as any[] } = useQuery({
+  const { data: leads = [] } = useQuery<any[]>({
     queryKey: ["/api/leads"],
   });
 
-  const { data: transcripts = [] as any[] } = useQuery({
+  const { data: transcripts = [] } = useQuery<any[]>({
     queryKey: ["/api/transcripts"],
   });
 
