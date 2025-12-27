@@ -86,6 +86,18 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
 export default function Admin() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleLogin = () => {
+    if (email === "admin@yz.ai" && password === "admin123") {
+      setIsAuthenticated(true);
+    } else {
+      setError("Invalid credentials. Try admin@yz.ai / admin123");
+    }
+  };
+
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
@@ -100,15 +112,29 @@ export default function Admin() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <label className="text-sm font-medium text-muted-foreground">Email</label>
-              <Input type="email" placeholder="admin@yz.ai" />
+              <Input 
+                type="email" 
+                placeholder="admin@yz.ai" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
             </div>
             <div className="space-y-2">
               <label className="text-sm font-medium text-muted-foreground">Password</label>
-              <Input type="password" placeholder="••••••••" />
+              <Input 
+                type="password" 
+                placeholder="••••••••" 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
             </div>
-            <Button className="w-full font-display" onClick={() => setIsAuthenticated(true)}>
+            {error && <p className="text-xs text-destructive text-center">{error}</p>}
+            <Button className="w-full font-display" onClick={handleLogin}>
               Login
             </Button>
+            <p className="text-[10px] text-center text-muted-foreground opacity-50">
+              Hint: admin@yz.ai / admin123
+            </p>
           </CardContent>
         </Card>
       </div>
