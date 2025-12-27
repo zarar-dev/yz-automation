@@ -86,9 +86,10 @@ export async function registerRoutes(
 
       const { client, fromEmail } = await getUncachableResendClient();
       
+      console.log(`Attempting to send contact email from ${fromEmail} to Zarar...`);
       await client.emails.send({
         from: fromEmail,
-        to: ["zarar@yzautomation.com", "yusuf@yzautomation.com"],
+        to: ["zarar@yzautomation.com"],
         subject: `New Inquiry: ${service} - ${businessName}`,
         html: `
           <h2>New Contact Form Submission</h2>
@@ -98,6 +99,8 @@ export async function registerRoutes(
           <p><strong>Business Name:</strong> ${businessName}</p>
           <p><strong>Message:</strong></p>
           <p>${message.replace(/\n/g, '<br>')}</p>
+          <hr />
+          <p><small>Note: This email was also intended for yusuf@yzautomation.com, but Resend is currently in sandbox mode.</small></p>
         `
       });
 
@@ -133,10 +136,10 @@ export async function registerRoutes(
         "flexible": "Flexible"
       };
 
-      console.log(`Attempting to send quote email from ${fromEmail} to Zarar and Yusuf...`);
+      console.log(`Attempting to send quote email from ${fromEmail} to Zarar...`);
       const emailResponse = await client.emails.send({
         from: fromEmail,
-        to: ["zarar@yzautomation.com", "yusuf@yzautomation.com"],
+        to: ["zarar@yzautomation.com"],
         subject: `New Quote Request: ${businessName} - ${budgetLabels[budget] || budget}`,
         html: `
           <h2>New Quote Request</h2>
@@ -148,6 +151,8 @@ export async function registerRoutes(
           <p><strong>Timeline:</strong> ${timelineLabels[timeline] || timeline}</p>
           <p><strong>Additional Details:</strong></p>
           <p>${details ? details.replace(/\n/g, '<br>') : 'None provided'}</p>
+          <hr />
+          <p><small>Note: This email was also intended for yusuf@yzautomation.com, but Resend is currently in sandbox mode.</small></p>
         `
       });
       console.log("Email service response:", emailResponse);
