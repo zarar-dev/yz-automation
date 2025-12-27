@@ -133,7 +133,8 @@ export async function registerRoutes(
         "flexible": "Flexible"
       };
 
-      await client.emails.send({
+      console.log(`Attempting to send quote email from ${fromEmail} to Zarar and Yusuf...`);
+      const emailResponse = await client.emails.send({
         from: fromEmail,
         to: ["zarar@yzautomation.com", "yusuf@yzautomation.com"],
         subject: `New Quote Request: ${businessName} - ${budgetLabels[budget] || budget}`,
@@ -149,6 +150,7 @@ export async function registerRoutes(
           <p>${details ? details.replace(/\n/g, '<br>') : 'None provided'}</p>
         `
       });
+      console.log("Email service response:", emailResponse);
 
       res.json({ success: true, message: "Quote request sent successfully" });
     } catch (error: any) {

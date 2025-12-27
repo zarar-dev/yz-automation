@@ -33,8 +33,10 @@ async function getCredentials() {
 
 export async function getUncachableResendClient() {
   const { apiKey, fromEmail } = await getCredentials();
+  if (!apiKey) throw new Error("Resend API Key is missing");
+  console.log("Creating Resend client with fromEmail:", fromEmail);
   return {
     client: new Resend(apiKey),
-    fromEmail
+    fromEmail: fromEmail || "onboarding@resend.dev"
   };
 }
