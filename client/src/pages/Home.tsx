@@ -95,12 +95,56 @@ export default function Home() {
                   Get Started <ArrowRight className="ml-2 w-5 h-5" />
                 </a>
               </Button>
-                <Button size="lg" variant="outline" className="text-lg px-10 h-16 font-display rounded-full border-primary/30 hover:bg-primary/10 hover:border-primary">
-                  <Play className="mr-2 w-5 h-5" /> Watch Demo
+                <Button size="lg" variant="outline" className="text-lg px-10 h-16 font-display rounded-full border-primary/30 hover:bg-primary/10 hover:border-primary" asChild>
+                  <a href="#demo">
+                    <Play className="mr-2 w-5 h-5" /> Watch Demo
+                  </a>
                 </Button>
               </div>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* Demo Video Section */}
+      <section id="demo" className="py-24 border-t border-primary/10">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-5xl font-display font-bold mb-4"
+            >
+              Watch the <span className="text-primary">Demo</span>
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-muted-foreground text-lg"
+            >
+              See how our AI handles real customer calls in real-time.
+            </motion.p>
+          </div>
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="max-w-4xl mx-auto"
+          >
+            <div className="aspect-video rounded-2xl bg-card border border-primary/20 flex items-center justify-center relative overflow-hidden group cursor-pointer hover:border-primary/50 transition-all">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5" />
+              <div className="relative z-10 text-center">
+                <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/30 group-hover:scale-110 transition-all">
+                  <Play className="w-8 h-8 text-primary ml-1" />
+                </div>
+                <p className="text-muted-foreground">Click to play demo video</p>
+                <p className="text-xs text-muted-foreground/60 mt-2">Video coming soon</p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
