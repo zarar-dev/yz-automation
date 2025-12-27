@@ -21,15 +21,17 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
-          <div className="flex items-center gap-3 cursor-pointer group">
-            <img 
-              src={logoImg} 
-              alt="YZ Automation" 
-              className="h-10 w-auto"
-              style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
-            />
-            <span className="font-display font-bold text-xl tracking-tight">
-              <span className="text-primary">YZ</span> Automation
+          <div className="flex items-center gap-3 cursor-pointer group transition-all duration-300 hover:opacity-90">
+            <div className="relative">
+              <img 
+                src={logoImg} 
+                alt="YZ Automation" 
+                className="h-11 w-auto drop-shadow-[0_0_8px_rgba(0,255,255,0.5)] group-hover:drop-shadow-[0_0_12px_rgba(0,255,255,0.7)] transition-all duration-300"
+              />
+            </div>
+            <span className="font-display font-bold text-xl tracking-wide uppercase">
+              <span className="text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.5)]">YZ</span>
+              <span className="text-white/90 ml-1">Automation</span>
             </span>
           </div>
         </Link>
@@ -91,11 +93,11 @@ export function Footer() {
             <img 
               src={logoImg} 
               alt="YZ Automation" 
-              className="h-12 w-auto"
-              style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
+              className="h-14 w-auto drop-shadow-[0_0_8px_rgba(0,255,255,0.5)]"
             />
-            <span className="font-display font-bold text-xl">
-              <span className="text-primary">YZ</span> Automation
+            <span className="font-display font-bold text-xl tracking-wide uppercase">
+              <span className="text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.5)]">YZ</span>
+              <span className="text-white/90 ml-1">Automation</span>
             </span>
           </div>
           <p className="text-sm text-muted-foreground">
