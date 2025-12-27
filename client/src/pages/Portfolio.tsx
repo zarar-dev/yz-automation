@@ -1,59 +1,12 @@
 import { motion } from "framer-motion";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { ExternalLink, ArrowUpRight } from "lucide-react";
-import heroBg from "@assets/generated_images/dark_futuristic_network_background_with_glowing_nodes.png";
+import { Card, CardContent } from "@/components/ui/card";
+import { Clock, Rocket, Video, Globe, Bot } from "lucide-react";
 
 export default function Portfolio() {
-  const projects = [
-    {
-      title: "SaaS Launch Trailer",
-      client: "FlowState App",
-      desc: "A cinematic 3D promo video featuring high-fidelity motion graphics and UI walkthrough for a productivity tool.",
-      tags: ["Video Production", "SaaS", "3D Motion"],
-      stats: "2M+ Views",
-      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      title: "FinTech Web Platform",
-      client: "NeoBank",
-      desc: "Designed and developed a complete neo-banking interface with real-time transaction tracking and global security compliance.",
-      tags: ["Web Design", "Development", "FinTech"],
-      stats: "50k Active Users",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      title: "Legal Firm Automation",
-      client: "Davis & Partners",
-      desc: "Implemented a 24/7 intake AI that qualifies personal injury leads and instantly books consultations for attorneys.",
-      tags: ["Voice AI", "Legal", "CRM Sync"],
-      stats: "+40% Conversion Rate",
-      image: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      title: "Real Estate Booking Bot",
-      client: "Skyline Properties",
-      desc: "SMS and Voice agent that handles property inquiries, qualifies buyers based on budget, and schedules viewings.",
-      tags: ["Real Estate", "Scheduling", "SMS"],
-      stats: "150+ Hours Saved/Mo",
-      image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      title: "MedSpa Client Retention",
-      client: "Glow Wellness",
-      desc: "Automated follow-up system that reactivates dormant clients and handles appointment reminders to reduce no-shows.",
-      tags: ["Healthcare", "Retention", "Email"],
-      stats: "$25k Revenue Recovered",
-      image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800"
-    },
-    {
-      title: "E-Commerce Support AI",
-      client: "TechGear Co.",
-      desc: "Customer support AI that handles order status queries, returns, and product questions, escalating only complex issues.",
-      tags: ["E-Commerce", "Support", "Chatbot"],
-      stats: "80% Ticket Deflection",
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?auto=format&fit=crop&q=80&w=800"
-    }
+  const categories = [
+    { icon: <Video className="w-8 h-8" />, title: "Video Production", desc: "SaaS promos, product demos, and cinematic trailers" },
+    { icon: <Globe className="w-8 h-8" />, title: "Web Development", desc: "Custom websites and web applications" },
+    { icon: <Bot className="w-8 h-8" />, title: "AI Automation", desc: "Voice agents, chatbots, and workflow automation" },
   ];
 
   return (
@@ -62,59 +15,59 @@ export default function Portfolio() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-3xl mb-16"
+          className="text-center max-w-3xl mx-auto mb-16"
         >
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">Our Work</h1>
+          <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">Portfolio</h1>
           <p className="text-xl text-muted-foreground">
-            Real results for real businesses. See how we've helped companies scale with automation.
+            A showcase of our work across video production, web development, and AI automation.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {projects.map((project, i) => (
+        <div className="grid md:grid-cols-3 gap-8 mb-20">
+          {categories.map((cat, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
             >
-              <Card className="h-full bg-card border-white/10 hover:border-primary/50 transition-colors overflow-hidden group">
-                <div className="h-48 overflow-hidden relative">
-                  <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10" />
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                  />
-                  <div className="absolute bottom-4 left-4 z-20">
-                    <span className="text-xs font-bold bg-primary/20 text-primary px-2 py-1 rounded border border-primary/20 backdrop-blur-sm">
-                      {project.stats}
-                    </span>
-                  </div>
+              <Card className="h-full bg-card border-primary/10 hover:border-primary/30 transition-colors text-center p-8">
+                <div className="mb-6 p-4 rounded-xl bg-primary/10 w-fit mx-auto text-primary">
+                  {cat.icon}
                 </div>
-                <CardHeader>
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <CardTitle className="text-2xl font-display mb-1">{project.title}</CardTitle>
-                      <p className="text-sm text-muted-foreground">Client: {project.client}</p>
-                    </div>
-                    <ArrowUpRight className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground mb-4">{project.desc}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map(tag => (
-                      <Badge key={tag} variant="secondary" className="rounded-md">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
+                <h3 className="text-xl font-display font-bold mb-2">{cat.title}</h3>
+                <p className="text-muted-foreground text-sm">{cat.desc}</p>
               </Card>
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="text-center py-20"
+        >
+          <div className="max-w-md mx-auto">
+            <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+              <Clock className="w-10 h-10 text-primary" />
+            </div>
+            <h2 className="text-3xl font-display font-bold mb-4">Coming Soon</h2>
+            <p className="text-muted-foreground mb-8">
+              We're currently curating our best work to showcase here. Check back soon to see our latest projects.
+            </p>
+            <a 
+              href="https://www.instagram.com/yz_automation" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-primary hover:underline"
+              data-testid="link-portfolio-instagram"
+            >
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772 4.902 4.902 0 011.772-1.153c.636-.247 1.363-.416 2.427-.465C9.673 2.013 10.03 2 12.48 2h-.165zm-5.27 4.993c0 1.002.82 1.815 1.822 1.815.996 0 1.815-.813 1.815-1.815 0-.996-.819-1.815-1.815-1.815-.996 0-1.822.813-1.822 1.815zm5.1 11.085c-2.82 0-5.115-2.295-5.115-5.115 0-2.82 2.295-5.115 5.115-5.115 2.82 0 5.115 2.295 5.115 5.115 0 2.82-2.295 5.115-5.115 5.115zm0-8.412c-1.823 0-3.298 1.475-3.298 3.297 0 1.823 1.475 3.298 3.298 3.298 1.823 0 3.298-1.475 3.298-3.298 0-1.822-1.475-3.297-3.298-3.297z" clipRule="evenodd" /></svg>
+              Follow us on Instagram for updates
+            </a>
+          </div>
+        </motion.div>
       </div>
     </div>
   );
