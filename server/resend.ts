@@ -34,9 +34,16 @@ async function getCredentials() {
 export async function getUncachableResendClient() {
   const { apiKey, fromEmail } = await getCredentials();
   if (!apiKey) throw new Error("Resend API Key is missing");
-  console.log("Creating Resend client with fromEmail:", fromEmail);
+  
+  // Resend requires verified domains. onboarding@resend.dev is the default for testing.
+  // If the fromEmail provided is not verified (like a gmail account), it will fail.
+  const verifiedFromEmail = (fromEmail && !fromEmail.includes('gmail.com')) 
+    ? fromEmail 
+    : "onboarding@resend.dev";
+
+  console.log("Creating Resend client with fromEmail:", verifiedFromEmail);
   return {
     client: new Resend(apiKey),
-    fromEmail: fromEmail || "onboarding@resend.dev"
+    fromEmail: verifiedFromEmail
   };
 }
