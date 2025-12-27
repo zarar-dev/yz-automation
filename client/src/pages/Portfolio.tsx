@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Clock, Video, Globe, Bot, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import eliteStitchezImg from "@assets/stock_images/embroidery_custom_ap_90be73e6.jpg";
+import eliteStitchezImg from "@assets/image_1766814737091.png";
 
 export default function Portfolio() {
   const businessCategories = [
