@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,18 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Lock, Rocket, LayoutDashboard, Users, MessageSquare, Phone, Settings, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from "recharts";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import aiAvatar from "@assets/generated_images/futuristic_ai_assistant_avatar_icon.png";
-
-const chartData = [
-  { name: "Mon", leads: 40, calls: 24 },
-  { name: "Tue", leads: 30, calls: 13 },
-  { name: "Wed", leads: 20, calls: 58 },
-  { name: "Thu", leads: 27, calls: 39 },
-  { name: "Fri", leads: 18, calls: 48 },
-  { name: "Sat", leads: 23, calls: 38 },
-  { name: "Sun", leads: 34, calls: 43 },
-];
 
 function AdminLayout({ children, activeTab, setActiveTab }: { children: React.ReactNode, activeTab: string, setActiveTab: (t: string) => void }) {
   const sidebarItems = [
@@ -89,11 +79,77 @@ export default function Admin() {
 
   const { data: leads = [] } = useQuery<any[]>({
     queryKey: ["/api/leads"],
+    refetchInterval: 30000,
   });
 
   const { data: transcripts = [], isLoading, error: queryError } = useQuery<any[]>({
     queryKey: ["/api/retell/calls"],
+    refetchInterval: 30000,
   });
+
+  const dashboardStats = useMemo(() => {
+    if (!transcripts || transcripts.length === 0) {
+      return {
+        totalCalls: 0,
+        successfulCalls: 0,
+        avgDuration: "0m 0s",
+        uniqueNumbers: 0,
+      };
+    }
+    const totalCalls = transcripts.length;
+    const successfulCalls = transcripts.filter((c: any) => c.call_analysis?.call_successful).length;
+    const totalDurationSec = transcripts.reduce((acc: number, c: any) => acc + (c.call_cost?.total_duration_seconds || 0), 0);
+    const avgDurationSec = totalCalls > 0 ? Math.round(totalDurationSec / totalCalls) : 0;
+    const avgMin = Math.floor(avgDurationSec / 60);
+    const avgSec = avgDurationSec % 60;
+    const uniqueNumbers = new Set(transcripts.map((c: any) => c.from_number || c.to_number)).size;
+    return {
+      totalCalls,
+      successfulCalls,
+      avgDuration: `${avgMin}m ${avgSec}s`,
+      uniqueNumbers,
+    };
+  }, [transcripts]);
+
+  const chartData = useMemo(() => {
+    if (!transcripts || transcripts.length === 0) return [];
+    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const callsByDay: Record<string, number> = {};
+    dayNames.forEach(d => callsByDay[d] = 0);
+    transcripts.forEach((call: any) => {
+      if (call.start_timestamp) {
+        const day = dayNames[new Date(call.start_timestamp).getDay()];
+        callsByDay[day]++;
+      }
+    });
+    return dayNames.map(name => ({ name, calls: callsByDay[name] }));
+  }, [transcripts]);
+
+  const recentActivity = useMemo(() => {
+    if (!transcripts || transcripts.length === 0) return [];
+    const sorted = [...transcripts].sort((a: any, b: any) => {
+      const aTime = a.start_timestamp ? new Date(a.start_timestamp).getTime() : 0;
+      const bTime = b.start_timestamp ? new Date(b.start_timestamp).getTime() : 0;
+      return bTime - aTime;
+    });
+    return sorted.slice(0, 5).map((call: any) => {
+      const timeAgo = call.start_timestamp ? getTimeAgo(new Date(call.start_timestamp)) : "Unknown";
+      const action = call.call_analysis?.call_successful ? "completed call" : "call ended";
+      const phone = call.from_number?.slice(-4) || "Unknown";
+      return { user: `Caller ...${phone}`, action, time: timeAgo };
+    });
+  }, [transcripts]);
+
+  function getTimeAgo(date: Date) {
+    const seconds = Math.floor((new Date().getTime() - date.getTime()) / 1000);
+    if (seconds < 60) return `${seconds}s ago`;
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `${minutes}m ago`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours}h ago`;
+    const days = Math.floor(hours / 24);
+    return `${days}d ago`;
+  }
 
   const handleLogin = () => {
     if (email === "admin@yz.ai" && password === "admin123") {
@@ -114,19 +170,16 @@ export default function Admin() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               {[
-                { label: "Total Leads", value: "1,284", change: "+12%", trend: "up" },
-                { label: "Calls Handled", value: "843", change: "+5%", trend: "up" },
-                { label: "Booked Appts", value: "126", change: "+24%", trend: "up" },
-                { label: "Avg. Duration", value: "4m 12s", change: "-2%", trend: "down" },
+                { label: "Total Leads", value: leads.length.toString() },
+                { label: "Calls Handled", value: dashboardStats.totalCalls.toString() },
+                { label: "Successful Calls", value: dashboardStats.successfulCalls.toString() },
+                { label: "Avg. Duration", value: dashboardStats.avgDuration },
               ].map((stat, i) => (
                 <Card key={i} className="bg-card border-white/10">
                   <CardContent className="p-6">
                     <p className="text-sm text-muted-foreground font-medium mb-1">{stat.label}</p>
                     <div className="flex items-end justify-between">
                       <h3 className="text-3xl font-bold font-display">{stat.value}</h3>
-                      <span className={cn("text-xs font-bold px-2 py-1 rounded bg-white/5", stat.trend === "up" ? "text-green-400" : "text-red-400")}>
-                        {stat.change}
-                      </span>
                     </div>
                   </CardContent>
                 </Card>
@@ -150,7 +203,7 @@ export default function Admin() {
                       <XAxis dataKey="name" stroke="rgba(255,255,255,0.3)" fontSize={12} tickLine={false} axisLine={false} />
                       <YAxis stroke="rgba(255,255,255,0.3)" fontSize={12} tickLine={false} axisLine={false} />
                       <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'rgba(255,255,255,0.1)' }} />
-                      <Area type="monotone" dataKey="leads" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorLeads)" />
+                      <Area type="monotone" dataKey="calls" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorLeads)" />
                     </AreaChart>
                   </ResponsiveContainer>
                 </CardContent>
@@ -161,11 +214,9 @@ export default function Admin() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {[
-                      { user: "New Lead", action: "filled form", time: "2 min ago" },
-                      { user: "AI Agent", action: "booked call", time: "15 min ago" },
-                      { user: "System", action: "synced CRM", time: "1 hr ago" },
-                    ].map((item, i) => (
+                    {recentActivity.length === 0 ? (
+                      <p className="text-sm text-muted-foreground">No recent activity</p>
+                    ) : recentActivity.map((item, i) => (
                       <div key={i} className="flex items-center gap-3 border-b border-white/5 last:border-0 pb-3 last:pb-0">
                         <div className="w-2 h-2 rounded-full bg-primary" />
                         <div className="text-sm">
