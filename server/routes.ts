@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertLeadSchema } from "../shared/schema";
+import { getUncachableResendClient } from "./resend";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -71,6 +72,38 @@ export async function registerRoutes(
     } catch (error: any) {
       console.error("Retell Proxy Error:", error);
       res.status(500).json({ message: error.message || "Failed to fetch Retell data" });
+    }
+  });
+
+  // Contact form - sends email to both Zarar and Yusuf
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const { name, email, subject, message } = req.body;
+      
+      if (!name || !email || !subject || !message) {
+        return res.status(400).json({ message: "All fields are required" });
+      }
+
+      const { client, fromEmail } = await getUncachableResendClient();
+      
+      await client.emails.send({
+        from: fromEmail,
+        to: ["zarar@yzautomation.com", "yusuf@yzautomation.com"],
+        subject: `New Contact: ${subject}`,
+        html: `
+          <h2>New Contact Form Submission</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Subject:</strong> ${subject}</p>
+          <p><strong>Message:</strong></p>
+          <p>${message.replace(/\n/g, '<br>')}</p>
+        `
+      });
+
+      res.json({ success: true, message: "Email sent successfully" });
+    } catch (error: any) {
+      console.error("Contact form error:", error);
+      res.status(500).json({ message: error.message || "Failed to send email" });
     }
   });
 

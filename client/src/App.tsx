@@ -9,6 +9,7 @@ import Portfolio from "@/pages/Portfolio";
 import ZararPortfolio from "@/pages/ZararPortfolio";
 import Admin from "@/pages/Admin";
 import Services from "@/pages/Services";
+import Contact from "@/pages/Contact";
 import { Navbar, Footer } from "@/components/Layout";
 import { useLocation } from "wouter";
 
@@ -24,6 +25,7 @@ function Router() {
         <Route path="/services" component={Services} />
         <Route path="/portfolio" component={Portfolio} />
         <Route path="/zarar" component={ZararPortfolio} />
+        <Route path="/contact" component={Contact} />
         <Route path="/admin" component={Admin} />
         <Route component={NotFound} />
       </Switch>

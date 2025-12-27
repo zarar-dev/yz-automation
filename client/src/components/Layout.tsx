@@ -12,6 +12,7 @@ export function Navbar() {
     { href: "/", label: "Home" },
     { href: "/services", label: "Services" },
     { href: "/portfolio", label: "Portfolio" },
+    { href: "/contact", label: "Contact" },
     { href: "/admin", label: "Admin Panel" },
   ];
 
@@ -107,7 +108,7 @@ export function Footer() {
             <li><a href="/" className="hover:text-primary">Home</a></li>
             <li><a href="/portfolio" className="hover:text-primary">Portfolio</a></li>
             <li><a href="/zarar" className="hover:text-primary">Zarar</a></li>
-            <li><a href="mailto:zarar@yzautomation.com" className="hover:text-primary">Contact</a></li>
+            <li><a href="/contact" className="hover:text-primary">Contact</a></li>
           </ul>
         </div>
 
