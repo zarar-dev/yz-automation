@@ -6,9 +6,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Lock, Rocket, LayoutDashboard, Users, MessageSquare, Phone, Settings, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from "recharts";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import aiAvatar from "@assets/generated_images/futuristic_ai_assistant_avatar_icon.png";
 
-const data = [
+const chartData = [
   { name: "Mon", leads: 40, calls: 24 },
   { name: "Tue", leads: 30, calls: 13 },
   { name: "Wed", leads: 20, calls: 58 },
@@ -86,11 +87,13 @@ export default function Admin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const leads = [
-    { id: 1, name: "John Doe", email: "john@example.com", status: "Qualified", date: "2025-12-27" },
-    { id: 2, name: "Sarah Smith", email: "sarah@example.com", status: "Pending", date: "2025-12-26" },
-    { id: 3, name: "Mike Ross", email: "mike@example.com", status: "Booked", date: "2025-12-26" },
-  ];
+  const { data: leads = [] as any[] } = useQuery({
+    queryKey: ["/api/leads"],
+  });
+
+  const { data: transcripts = [] as any[] } = useQuery({
+    queryKey: ["/api/transcripts"],
+  });
 
   const handleLogin = () => {
     if (email === "admin@yz.ai" && password === "admin123") {
@@ -136,7 +139,7 @@ export default function Admin() {
                 </CardHeader>
                 <CardContent className="h-[300px]">
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={data}>
+                    <AreaChart data={chartData}>
                       <defs>
                         <linearGradient id="colorLeads" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
@@ -186,24 +189,31 @@ export default function Admin() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {leads.map(lead => (
-                  <div key={lead.id} className="flex items-center justify-between p-4 rounded-lg bg-white/5 border border-white/5">
-                    <div>
-                      <p className="font-bold">{lead.name}</p>
-                      <p className="text-sm text-muted-foreground">{lead.email}</p>
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <span className={cn(
-                        "text-xs px-2 py-1 rounded",
-                        lead.status === "Qualified" ? "bg-green-500/10 text-green-500" : 
-                        lead.status === "Booked" ? "bg-blue-500/10 text-blue-500" : "bg-yellow-500/10 text-yellow-500"
-                      )}>
-                        {lead.status}
-                      </span>
-                      <Button variant="outline" size="sm">View</Button>
-                    </div>
+                {leads.length === 0 ? (
+                  <div className="text-center py-12 text-muted-foreground">
+                    <Users className="w-12 h-12 mx-auto mb-4 opacity-20" />
+                    <p>No leads found yet.</p>
                   </div>
-                ))}
+                ) : (
+                  leads.map((lead: any) => (
+                    <div key={lead.id} className="flex items-center justify-between p-4 rounded-lg bg-white/5 border border-white/5">
+                      <div>
+                        <p className="font-bold">{lead.name}</p>
+                        <p className="text-sm text-muted-foreground">{lead.email}</p>
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <span className={cn(
+                          "text-xs px-2 py-1 rounded",
+                          lead.status === "Qualified" ? "bg-green-500/10 text-green-500" : 
+                          lead.status === "Booked" ? "bg-blue-500/10 text-blue-500" : "bg-yellow-500/10 text-yellow-500"
+                        )}>
+                          {lead.status}
+                        </span>
+                        <Button variant="outline" size="sm">View</Button>
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
             </CardContent>
           </Card>
@@ -216,9 +226,26 @@ export default function Admin() {
               <CardDescription>Complete history of AI agent interactions.</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-center py-12 text-muted-foreground">
-                <Phone className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                <p>Detailed call logs will appear here once agents start processing.</p>
+              <div className="space-y-4">
+                {transcripts.length === 0 ? (
+                  <div className="text-center py-12 text-muted-foreground">
+                    <Phone className="w-12 h-12 mx-auto mb-4 opacity-20" />
+                    <p>Detailed call logs will appear here once agents start processing.</p>
+                  </div>
+                ) : (
+                  transcripts.map((call: any) => (
+                    <div key={call.id} className="flex items-center justify-between p-4 rounded-lg bg-white/5 border border-white/5">
+                      <div>
+                        <p className="font-bold">Call #{call.callId.slice(-4)}</p>
+                        <p className="text-sm text-muted-foreground">{new Date(call.timestamp).toLocaleString()}</p>
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <span className="text-xs text-muted-foreground">{call.duration}s</span>
+                        <Button variant="outline" size="sm">Listen</Button>
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
             </CardContent>
           </Card>
@@ -231,9 +258,23 @@ export default function Admin() {
               <CardDescription>Full AI conversation history and sentiment analysis.</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-center py-12 text-muted-foreground">
-                <MessageSquare className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                <p>Transcripts are generated automatically after every successful interaction.</p>
+              <div className="space-y-4">
+                {transcripts.length === 0 ? (
+                  <div className="text-center py-12 text-muted-foreground">
+                    <MessageSquare className="w-12 h-12 mx-auto mb-4 opacity-20" />
+                    <p>Transcripts are generated automatically after every successful interaction.</p>
+                  </div>
+                ) : (
+                  transcripts.map((call: any) => (
+                    <div key={call.id} className="p-4 rounded-lg bg-white/5 border border-white/5">
+                      <div className="flex justify-between mb-2">
+                        <p className="font-bold">Call ID: {call.callId}</p>
+                        <span className="text-xs bg-primary/20 text-primary px-2 py-1 rounded">{call.sentiment || 'Neutral'}</span>
+                      </div>
+                      <p className="text-sm text-muted-foreground line-clamp-2">{call.transcript}</p>
+                    </div>
+                  ))
+                )}
               </div>
             </CardContent>
           </Card>

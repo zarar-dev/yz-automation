@@ -1,4 +1,4 @@
-import { users, leads, transcripts, type User, type InsertUser, type Lead, type InsertLead, type Transcript, type InsertTranscript } from "@shared/schema";
+import { users, leads, transcripts, type User, type InsertUser, type Lead, type InsertLead, type Transcript, type InsertTranscript } from "../shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 import { randomUUID } from "crypto";
