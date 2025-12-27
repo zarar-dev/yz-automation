@@ -21,16 +21,18 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
-          <div className="flex items-center gap-2 cursor-pointer">
-            <div className="h-10 w-10 overflow-hidden">
+          <div className="flex items-center gap-3 cursor-pointer group">
+            <div className="h-10 w-10 overflow-hidden rounded-lg bg-primary/10 p-1 group-hover:bg-primary/20 transition-colors">
               <img 
                 src={logoImg} 
                 alt="YZ Automation" 
-                className="h-16 w-auto object-cover object-top"
+                className="h-14 w-auto object-cover object-top"
                 style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
               />
             </div>
-            <span className="font-display font-bold text-xl tracking-tight">YZ Automation</span>
+            <span className="font-display font-bold text-xl tracking-tight">
+              <span className="text-primary">YZ</span> Automation
+            </span>
           </div>
         </Link>
 
@@ -88,15 +90,17 @@ export function Footer() {
       <div className="container mx-auto px-4 grid md:grid-cols-4 gap-8">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 overflow-hidden">
+            <div className="h-12 w-12 overflow-hidden rounded-lg bg-primary/10 p-1">
               <img 
                 src={logoImg} 
                 alt="YZ Automation" 
-                className="h-20 w-auto object-cover object-top"
+                className="h-16 w-auto object-cover object-top"
                 style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
               />
             </div>
-            <span className="font-display font-bold text-xl">YZ Automation</span>
+            <span className="font-display font-bold text-xl">
+              <span className="text-primary">YZ</span> Automation
+            </span>
           </div>
           <p className="text-sm text-muted-foreground">
             Building the future of business with intelligent automation and AI agents.
