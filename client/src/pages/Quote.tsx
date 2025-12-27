@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
-import { ChevronDown, ChevronRight, Check, Sparkles, Zap, Globe, Video, Bot, Phone } from "lucide-react";
+import { ChevronDown, ChevronRight, Check, Sparkles, Zap, Globe, Video, Bot, Phone, Clock } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 
 const services = [
@@ -22,6 +22,7 @@ interface QuoteForm {
   businessName: string;
   services: string[];
   budget: string;
+  timeline: string;
   details: string;
 }
 
@@ -33,6 +34,7 @@ export default function Quote() {
     businessName: "",
     services: [],
     budget: "",
+    timeline: "",
     details: ""
   });
   const [submitted, setSubmitted] = useState(false);
@@ -63,6 +65,7 @@ export default function Quote() {
     if (step === 1) return form.services.length > 0;
     if (step === 2) return form.name && form.email && form.businessName;
     if (step === 3) return form.budget;
+    if (step === 4) return form.timeline;
     return true;
   };
 
@@ -119,11 +122,11 @@ export default function Quote() {
         </motion.div>
 
         <div className="flex justify-center gap-2 mb-8">
-          {[1, 2, 3, 4].map((s) => (
+          {[1, 2, 3, 4, 5].map((s) => (
             <div
               key={s}
               className={`h-2 rounded-full transition-all duration-300 ${
-                s <= step ? "bg-primary w-12" : "bg-white/10 w-8"
+                s <= step ? "bg-primary w-10" : "bg-white/10 w-6"
               }`}
             />
           ))}
@@ -263,13 +266,54 @@ export default function Quote() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
             >
+              <h2 className="text-2xl font-display font-bold mb-6 text-center">When do you need this completed?</h2>
+              <div className="grid md:grid-cols-2 gap-4 mb-8">
+                {[
+                  { id: "asap", label: "ASAP", desc: "Within 1-2 weeks", icon: "🚀" },
+                  { id: "1-month", label: "Within 1 Month", desc: "Standard timeline", icon: "📅" },
+                  { id: "2-3-months", label: "2-3 Months", desc: "Flexible timeline", icon: "⏳" },
+                  { id: "flexible", label: "Flexible", desc: "No rush, quality first", icon: "✨" },
+                ].map((timeline) => (
+                  <button
+                    key={timeline.id}
+                    onClick={() => setForm({ ...form, timeline: timeline.id })}
+                    data-testid={`timeline-${timeline.id}`}
+                    className={`text-left p-6 rounded-xl border transition-all ${
+                      form.timeline === timeline.id
+                        ? "border-primary bg-primary/10 shadow-[0_0_20px_rgba(0,255,255,0.15)]"
+                        : "border-white/10 bg-white/5 hover:border-white/20"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <span className="text-2xl">{timeline.icon}</span>
+                        <div>
+                          <h3 className="font-display font-bold">{timeline.label}</h3>
+                          <p className="text-sm text-muted-foreground">{timeline.desc}</p>
+                        </div>
+                      </div>
+                      {form.timeline === timeline.id && <Check className="w-5 h-5 text-primary" />}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {step === 5 && (
+            <motion.div
+              key="step5"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+            >
               <h2 className="text-2xl font-display font-bold mb-6 text-center">Any additional details?</h2>
               <Card className="p-6 bg-card border-white/10">
                 <div className="space-y-2">
                   <Label>Project Details (Optional)</Label>
                   <Textarea
                     data-testid="input-quote-details"
-                    placeholder="Tell us more about your project, timeline, specific requirements..."
+                    placeholder="Tell us more about your project, specific requirements, or anything else we should know..."
                     rows={6}
                     value={form.details}
                     onChange={(e) => setForm({ ...form, details: e.target.value })}
@@ -289,7 +333,7 @@ export default function Quote() {
             <div />
           )}
           
-          {step < 4 ? (
+          {step < 5 ? (
             <Button
               onClick={() => setStep(step + 1)}
               disabled={!canProceed()}

@@ -111,9 +111,9 @@ export async function registerRoutes(
   // Quote request - sends email to both Zarar and Yusuf
   app.post("/api/quote", async (req, res) => {
     try {
-      const { name, email, businessName, services, budget, details } = req.body;
+      const { name, email, businessName, services, budget, timeline, details } = req.body;
       
-      if (!name || !email || !businessName || !services?.length || !budget) {
+      if (!name || !email || !businessName || !services?.length || !budget || !timeline) {
         return res.status(400).json({ message: "Required fields are missing" });
       }
 
@@ -125,6 +125,12 @@ export async function registerRoutes(
         "1k-5k": "$1,000 - $5,000",
         "5k-15k": "$5,000 - $15,000",
         "15k-plus": "$15,000+"
+      };
+      const timelineLabels: Record<string, string> = {
+        "asap": "ASAP (1-2 weeks)",
+        "1-month": "Within 1 Month",
+        "2-3-months": "2-3 Months",
+        "flexible": "Flexible"
       };
 
       await client.emails.send({
@@ -138,6 +144,7 @@ export async function registerRoutes(
           <p><strong>Business Name:</strong> ${businessName}</p>
           <p><strong>Services Requested:</strong> ${serviceNames}</p>
           <p><strong>Budget Range:</strong> ${budgetLabels[budget] || budget}</p>
+          <p><strong>Timeline:</strong> ${timelineLabels[timeline] || timeline}</p>
           <p><strong>Additional Details:</strong></p>
           <p>${details ? details.replace(/\n/g, '<br>') : 'None provided'}</p>
         `
