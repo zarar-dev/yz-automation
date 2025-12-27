@@ -56,6 +56,11 @@ function AdminLayout({ children, activeTab, setActiveTab }: { children: React.Re
               <p className="text-muted-foreground">admin@yz.ai</p>
             </div>
           </div>
+          <Link href="/">
+            <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground mb-2">
+              <Rocket className="w-4 h-4 mr-2" /> View Website
+            </Button>
+          </Link>
           <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground" onClick={() => window.location.reload()}>
             <LogOut className="w-4 h-4 mr-2" /> Logout
           </Button>
