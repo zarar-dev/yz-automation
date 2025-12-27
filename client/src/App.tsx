@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Portfolio from "@/pages/Portfolio";
 import Admin from "@/pages/Admin";
+import Services from "@/pages/Services";
 import { Navbar, Footer } from "@/components/Layout";
 import { useLocation } from "wouter";
 
@@ -19,6 +20,7 @@ function Router() {
       {!isAdmin && <Navbar />}
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/services" component={Services} />
         <Route path="/portfolio" component={Portfolio} />
         <Route path="/admin" component={Admin} />
         <Route component={NotFound} />

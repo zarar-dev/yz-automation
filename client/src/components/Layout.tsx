@@ -10,6 +10,7 @@ export function Navbar() {
 
   const links = [
     { href: "/", label: "Home" },
+    { href: "/services", label: "Services" },
     { href: "/portfolio", label: "Portfolio" },
     { href: "/admin", label: "Admin Panel" },
   ];

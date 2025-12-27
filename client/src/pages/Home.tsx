@@ -98,6 +98,16 @@ export default function Home() {
                 desc: "Natural-sounding voice assistants that can handle complex conversations, objections, and bookings."
               },
               {
+                icon: <Rocket className="w-10 h-10 text-primary" />,
+                title: "SaaS Promos",
+                desc: "High-end cinematic trailers and walkthroughs that make your software look like a billion-dollar product."
+              },
+              {
+                icon: <LayoutDashboard className="w-10 h-10 text-primary" />,
+                title: "Custom Web Apps",
+                desc: "Bespoke, high-performance websites and platforms built for scale and conversion."
+              },
+              {
                 icon: <MessageSquare className="w-10 h-10 text-primary" />,
                 title: "Multi-Channel SMS",
                 desc: "Instant text follow-ups that nurture leads over weeks or months until they convert."
@@ -106,6 +116,11 @@ export default function Home() {
                 icon: <Cpu className="w-10 h-10 text-primary" />,
                 title: "CRM Integration",
                 desc: "Seamlessly syncs with your existing tools. Airtable, HubSpot, Salesforce, and more."
+              },
+              {
+                icon: <Zap className="w-10 h-10 text-primary" />,
+                title: "Workflow Automation",
+                desc: "Eliminate repetitive tasks and human error with robust, automated backend workflows."
               }
             ].map((feature, i) => (
               <motion.div

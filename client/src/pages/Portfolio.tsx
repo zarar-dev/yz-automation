@@ -7,6 +7,22 @@ import heroBg from "@assets/generated_images/dark_futuristic_network_background_
 export default function Portfolio() {
   const projects = [
     {
+      title: "SaaS Launch Trailer",
+      client: "FlowState App",
+      desc: "A cinematic 3D promo video featuring high-fidelity motion graphics and UI walkthrough for a productivity tool.",
+      tags: ["Video Production", "SaaS", "3D Motion"],
+      stats: "2M+ Views",
+      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      title: "FinTech Web Platform",
+      client: "NeoBank",
+      desc: "Designed and developed a complete neo-banking interface with real-time transaction tracking and global security compliance.",
+      tags: ["Web Design", "Development", "FinTech"],
+      stats: "50k Active Users",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"
+    },
+    {
       title: "Legal Firm Automation",
       client: "Davis & Partners",
       desc: "Implemented a 24/7 intake AI that qualifies personal injury leads and instantly books consultations for attorneys.",
