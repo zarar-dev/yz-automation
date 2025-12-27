@@ -21,13 +21,14 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/">
-          <div className="flex items-center gap-2 font-display font-bold text-xl tracking-tight cursor-pointer">
+          <div className="flex items-center gap-3 font-display font-bold text-xl tracking-tight cursor-pointer">
             <img 
               src={logoImg} 
               alt="YZ Automation" 
-              className="h-10 w-auto"
+              className="h-12 w-auto"
               style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
             />
+            <span className="hidden sm:inline">YZ Automation</span>
           </div>
         </Link>
 
@@ -84,13 +85,14 @@ export function Footer() {
     <footer className="border-t border-white/5 bg-background py-12 mt-20">
       <div className="container mx-auto px-4 grid md:grid-cols-4 gap-8">
         <div className="space-y-4">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <img 
               src={logoImg} 
               alt="YZ Automation" 
-              className="h-12 w-auto"
+              className="h-16 w-auto"
               style={{ filter: 'brightness(0) saturate(100%) invert(83%) sepia(64%) saturate(1395%) hue-rotate(127deg) brightness(101%) contrast(101%)' }}
             />
+            <span className="font-display font-bold text-xl">YZ Automation</span>
           </div>
           <p className="text-sm text-muted-foreground">
             Building the future of business with intelligent automation and AI agents.
