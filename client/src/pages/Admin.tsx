@@ -22,14 +22,12 @@ function AdminLayout({ children, activeTab, setActiveTab }: { children: React.Re
     <div className="min-h-screen bg-background flex">
       <aside className="w-64 border-r border-white/5 bg-card/50 hidden md:flex flex-col">
         <div className="p-6 border-b border-white/5">
-          <Link href="/">
-            <a className="flex items-center gap-2 font-display font-bold text-lg tracking-tight">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <Rocket className="w-5 h-5 text-primary-foreground" />
-              </div>
-              YZ Admin
-            </a>
-          </Link>
+          <a href="/" className="flex items-center gap-2 font-display font-bold text-lg tracking-tight">
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+              <Rocket className="w-5 h-5 text-primary-foreground" />
+            </div>
+            YZ Admin
+          </a>
         </div>
         <div className="flex-1 py-6 px-4 space-y-1">
           {sidebarItems.map((item) => (
@@ -56,11 +54,11 @@ function AdminLayout({ children, activeTab, setActiveTab }: { children: React.Re
               <p className="text-muted-foreground">admin@yz.ai</p>
             </div>
           </div>
-          <Link href="/">
-            <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground mb-2">
+          <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground mb-2" asChild>
+            <a href="/">
               <Rocket className="w-4 h-4 mr-2" /> View Website
-            </Button>
-          </Link>
+            </a>
+          </Button>
           <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground" onClick={() => window.location.reload()}>
             <LogOut className="w-4 h-4 mr-2" /> Logout
           </Button>
