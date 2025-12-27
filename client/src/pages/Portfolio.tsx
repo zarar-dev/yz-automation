@@ -74,13 +74,14 @@ export default function Portfolio() {
                 data-testid={`card-video-project-${i}`}
               >
                 <Card className="h-full bg-card border-white/10 hover:border-secondary/50 transition-all overflow-hidden hover:shadow-[0_0_30px_rgba(255,0,255,0.1)]">
-                  <div className="aspect-video overflow-hidden relative">
+                  <div className="aspect-video overflow-hidden relative bg-black">
                     <video 
                       src={project.video}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                       controls
                       playsInline
-                      preload="metadata"
+                      preload="auto"
+                      muted
                     />
                   </div>
                   <div className="p-6">
