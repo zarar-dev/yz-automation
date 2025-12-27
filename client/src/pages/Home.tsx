@@ -30,10 +30,11 @@ function AnimatedCounter({ end, duration = 2, suffix = "" }: { end: number; dura
 function ConversationCard({ intent, action, score, delay }: { intent: string; action: string; score: string; delay: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: -30 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: "-50px" }}
       transition={{ delay, duration: 0.5 }}
+      whileHover={{ y: -5, scale: 1.02 }}
       className="p-6 rounded-2xl bg-card border border-primary/20 hover:border-primary/50 transition-all hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]"
     >
       <div className="flex items-start gap-4 mb-4">
@@ -152,9 +153,10 @@ export default function Home() {
       <section className="py-20 border-t border-primary/10">
         <div className="container mx-auto px-4">
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8 }}
             className="grid grid-cols-2 md:grid-cols-4 gap-8"
           >
             {[
@@ -205,30 +207,40 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <ConversationCard
-              intent="Hi, I need pricing for your services..."
-              action="Qualified & Sent Quote"
-              score="Hot Lead → Sales Team"
-              delay={0}
-            />
-            <ConversationCard
-              intent="Can you compare your features to competitors?"
-              action="Sent Custom Comparison"
-              score="Meeting Booked"
-              delay={0.1}
-            />
-            <ConversationCard
-              intent="Quick question about AI automation..."
-              action="Instant Product Info"
-              score="Lead Captured at 2AM"
-              delay={0.2}
-            />
-            <ConversationCard
-              intent="Looking for a complete automation solution..."
-              action="Qualified Budget & Timeline"
-              score="Sales-Ready Lead"
-              delay={0.3}
-            />
+            {[
+              {
+                intent: "Hi, I need pricing for your services...",
+                action: "Qualified & Sent Quote",
+                score: "Hot Lead → Sales Team",
+                delay: 0
+              },
+              {
+                intent: "Can you compare your features to competitors?",
+                action: "Sent Custom Comparison",
+                score: "Meeting Booked",
+                delay: 0.1
+              },
+              {
+                intent: "Quick question about AI automation...",
+                action: "Instant Product Info",
+                score: "Lead Captured at 2AM",
+                delay: 0.2
+              },
+              {
+                intent: "Looking for a complete automation solution...",
+                action: "Qualified Budget & Timeline",
+                score: "Sales-Ready Lead",
+                delay: 0.3
+              }
+            ].map((card, i) => (
+              <ConversationCard
+                key={i}
+                intent={card.intent}
+                action={card.action}
+                score={card.score}
+                delay={card.delay}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -331,10 +343,10 @@ export default function Home() {
             ].map((item, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
+                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ delay: i * 0.15, duration: 0.6 }}
                 className="relative"
               >
                 <div className="text-8xl font-display font-bold text-primary/10 absolute -top-4 -left-4">{item.step}</div>

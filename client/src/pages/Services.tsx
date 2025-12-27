@@ -60,8 +60,9 @@ export default function Services() {
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+                whileHover={{ y: -8, scale: 1.02 }}
                 className="p-8 rounded-2xl border border-white/5 bg-background hover:border-primary/50 transition-all group"
               >
                 <div className="mb-6 p-4 rounded-xl bg-primary/10 w-fit group-hover:scale-110 transition-transform text-primary">
