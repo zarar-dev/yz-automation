@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import { Clock, Video, Globe, Bot, ExternalLink } from "lucide-react";
+import { Clock, Video, Globe, Bot, ExternalLink, Play } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import eliteStitchezImg from "@assets/image_1766814737091.png";
+import eliteStitchezVideo from "@assets/elite_stitchez_video_1_1766815865009.MP4";
 
 export default function Portfolio() {
   const businessCategories = [
@@ -18,6 +19,15 @@ export default function Portfolio() {
       desc: "Full website development for a custom embroidery and apparel company",
       tags: ["Web Development", "Client Work"],
       image: eliteStitchezImg
+    }
+  ];
+
+  const videoProjects = [
+    {
+      title: "Elite Stitchez Promo",
+      desc: "SaaS-style promotional video showcasing custom embroidery services",
+      tags: ["Video Production", "SaaS Promo"],
+      video: eliteStitchezVideo
     }
   ];
 
@@ -52,7 +62,45 @@ export default function Portfolio() {
             ))}
           </div>
 
-          <h2 className="text-2xl font-display font-bold mb-6">Our Projects</h2>
+          <h2 className="text-2xl font-display font-bold mb-6">Video Production</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            {videoProjects.map((project, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 + i * 0.1 }}
+                className="group"
+                data-testid={`card-video-project-${i}`}
+              >
+                <Card className="h-full bg-card border-white/10 hover:border-secondary/50 transition-all overflow-hidden hover:shadow-[0_0_30px_rgba(255,0,255,0.1)]">
+                  <div className="aspect-video overflow-hidden relative">
+                    <video 
+                      src={project.video}
+                      className="w-full h-full object-cover"
+                      controls
+                      playsInline
+                      preload="metadata"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="text-xl font-display font-bold group-hover:text-secondary transition-colors">{project.title}</h3>
+                      <Play className="w-5 h-5 text-muted-foreground group-hover:text-secondary transition-colors" />
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-4">{project.desc}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags.map(tag => (
+                        <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          <h2 className="text-2xl font-display font-bold mb-6">Web Development</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             {businessProjects.map((project, i) => (
               <motion.a
