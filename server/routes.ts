@@ -78,9 +78,9 @@ export async function registerRoutes(
   // Contact form - sends email to both Zarar and Yusuf
   app.post("/api/contact", async (req, res) => {
     try {
-      const { name, email, subject, message } = req.body;
+      const { name, email, service, businessName, message } = req.body;
       
-      if (!name || !email || !subject || !message) {
+      if (!name || !email || !service || !businessName || !message) {
         return res.status(400).json({ message: "All fields are required" });
       }
 
@@ -89,12 +89,13 @@ export async function registerRoutes(
       await client.emails.send({
         from: fromEmail,
         to: ["zarar@yzautomation.com", "yusuf@yzautomation.com"],
-        subject: `New Contact: ${subject}`,
+        subject: `New Inquiry: ${service} - ${businessName}`,
         html: `
           <h2>New Contact Form Submission</h2>
           <p><strong>Name:</strong> ${name}</p>
           <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Subject:</strong> ${subject}</p>
+          <p><strong>Service:</strong> ${service}</p>
+          <p><strong>Business Name:</strong> ${businessName}</p>
           <p><strong>Message:</strong></p>
           <p>${message.replace(/\n/g, '<br>')}</p>
         `

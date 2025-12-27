@@ -5,24 +5,37 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail, Send, CheckCircle, AlertCircle } from "lucide-react";
+import { Mail, Send, CheckCircle, AlertCircle, ChevronDown } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 
 interface ContactForm {
   name: string;
   email: string;
-  subject: string;
+  service: string;
+  businessName: string;
   message: string;
 }
+
+const services = [
+  "AI Voice Agents",
+  "Lead Automation",
+  "CRM Integration",
+  "Web Development",
+  "SaaS Promo Videos",
+  "Custom Automation",
+  "Other"
+];
 
 export default function Contact() {
   const [form, setForm] = useState<ContactForm>({
     name: "",
     email: "",
-    subject: "",
+    service: "",
+    businessName: "",
     message: ""
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isServiceOpen, setIsServiceOpen] = useState(false);
 
   const sendEmail = useMutation({
     mutationFn: async (data: ContactForm) => {
@@ -39,7 +52,7 @@ export default function Contact() {
     },
     onSuccess: () => {
       setSubmitted(true);
-      setForm({ name: "", email: "", subject: "", message: "" });
+      setForm({ name: "", email: "", service: "", businessName: "", message: "" });
     }
   });
 
@@ -125,13 +138,52 @@ export default function Contact() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="subject">Subject</Label>
+                    <Label htmlFor="service">Service</Label>
+                    <div className="relative">
+                      <button
+                        type="button"
+                        onClick={() => setIsServiceOpen(!isServiceOpen)}
+                        data-testid="select-contact-service"
+                        className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 text-left hover:bg-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50"
+                      >
+                        <span className={form.service ? "text-foreground" : "text-muted-foreground"}>
+                          {form.service || "Select a service"}
+                        </span>
+                        <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${isServiceOpen ? "rotate-180" : ""}`} />
+                      </button>
+                      {isServiceOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="absolute z-50 mt-2 w-full rounded-xl bg-background/95 backdrop-blur-xl border border-white/10 shadow-2xl overflow-hidden"
+                        >
+                          {services.map((service) => (
+                            <button
+                              key={service}
+                              type="button"
+                              onClick={() => {
+                                setForm({ ...form, service });
+                                setIsServiceOpen(false);
+                              }}
+                              data-testid={`option-service-${service.toLowerCase().replace(/\s+/g, '-')}`}
+                              className={`w-full px-4 py-3 text-left hover:bg-white/10 transition-colors ${form.service === service ? "bg-primary/20 text-primary" : ""}`}
+                            >
+                              {service}
+                            </button>
+                          ))}
+                        </motion.div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="businessName">Business Name</Label>
                     <Input
-                      id="subject"
-                      data-testid="input-contact-subject"
-                      placeholder="What's this about?"
-                      value={form.subject}
-                      onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                      id="businessName"
+                      data-testid="input-contact-business"
+                      placeholder="Your company or business name"
+                      value={form.businessName}
+                      onChange={(e) => setForm({ ...form, businessName: e.target.value })}
                       required
                     />
                   </div>
