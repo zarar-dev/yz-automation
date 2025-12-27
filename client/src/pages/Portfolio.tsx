@@ -1,12 +1,31 @@
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import { Clock, Video, Globe, Bot, User } from "lucide-react";
+import { Clock, Video, Globe, Bot, User, ExternalLink } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export default function Portfolio() {
   const businessCategories = [
     { icon: <Video className="w-8 h-8" />, title: "Video Production", desc: "SaaS promos, product demos, and cinematic trailers" },
     { icon: <Globe className="w-8 h-8" />, title: "Web Development", desc: "Custom websites and web applications" },
     { icon: <Bot className="w-8 h-8" />, title: "AI Automation", desc: "Voice agents, chatbots, and workflow automation" },
+  ];
+
+  const zararProjects = [
+    {
+      title: "Elite Stitchez",
+      url: "https://elitestitchez.ca",
+      desc: "Custom embroidery and apparel business website",
+      tags: ["Web Development", "E-Commerce"]
+    }
+  ];
+
+  const businessProjects = [
+    {
+      title: "Elite Stitchez",
+      url: "https://elitestitchez.ca",
+      desc: "Custom embroidery and apparel business website with modern design",
+      tags: ["Web Development", "Business"]
+    }
   ];
 
   return (
@@ -28,12 +47,36 @@ export default function Portfolio() {
             </div>
           </div>
           
-          <div className="rounded-2xl border border-primary/10 bg-card/50 p-12 text-center">
-            <Clock className="w-12 h-12 text-primary mx-auto mb-4" />
-            <h3 className="text-2xl font-display font-bold mb-2">Coming Soon</h3>
-            <p className="text-muted-foreground max-w-md mx-auto">
-              Personal projects will be added here soon. Stay tuned!
-            </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {zararProjects.map((project, i) => (
+              <motion.a
+                key={i}
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className="block group"
+                data-testid={`card-zarar-project-${i}`}
+              >
+                <Card className="h-full bg-card border-primary/20 hover:border-primary/50 transition-all p-6 hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="p-3 rounded-xl bg-primary/10 text-primary">
+                      <Globe className="w-6 h-6" />
+                    </div>
+                    <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </div>
+                  <h3 className="text-xl font-display font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
+                  <p className="text-muted-foreground text-sm mb-4">{project.desc}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map(tag => (
+                      <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                    ))}
+                  </div>
+                </Card>
+              </motion.a>
+            ))}
           </div>
         </motion.div>
 
@@ -67,11 +110,44 @@ export default function Portfolio() {
             ))}
           </div>
 
+          <h3 className="text-2xl font-display font-bold mb-6">Our Projects</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            {businessProjects.map((project, i) => (
+              <motion.a
+                key={i}
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 + i * 0.1 }}
+                className="block group"
+                data-testid={`card-business-project-${i}`}
+              >
+                <Card className="h-full bg-card border-white/10 hover:border-primary/50 transition-all p-6 hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="p-3 rounded-xl bg-primary/10 text-primary">
+                      <Globe className="w-6 h-6" />
+                    </div>
+                    <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </div>
+                  <h3 className="text-xl font-display font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
+                  <p className="text-muted-foreground text-sm mb-4">{project.desc}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map(tag => (
+                      <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                    ))}
+                  </div>
+                </Card>
+              </motion.a>
+            ))}
+          </div>
+
           <div className="rounded-2xl border border-white/5 bg-card/30 p-12 text-center">
             <Clock className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-2xl font-display font-bold mb-2">Projects Coming Soon</h3>
+            <h3 className="text-2xl font-display font-bold mb-2">More Projects Coming Soon</h3>
             <p className="text-muted-foreground max-w-md mx-auto mb-6">
-              We're currently curating our best work to showcase here.
+              We're currently curating more of our best work to showcase here.
             </p>
             <a 
               href="https://www.instagram.com/yz_automation" 
