@@ -3,13 +3,15 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Lock, Rocket, LayoutDashboard, Users, MessageSquare, Phone, Settings, LogOut } from "lucide-react";
+import { Lock, Rocket, LayoutDashboard, Users, MessageSquare, Phone, Settings, LogOut, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from "recharts";
 import { useQuery } from "@tanstack/react-query";
 import aiAvatar from "@assets/generated_images/futuristic_ai_assistant_avatar_icon.png";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 function AdminLayout({ children, activeTab, setActiveTab }: { children: React.ReactNode, activeTab: string, setActiveTab: (t: string) => void }) {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const sidebarItems = [
     { id: "dashboard", label: "Dashboard", icon: <LayoutDashboard className="w-4 h-4" /> },
     { id: "leads", label: "Leads", icon: <Users className="w-4 h-4" /> },
@@ -18,53 +20,85 @@ function AdminLayout({ children, activeTab, setActiveTab }: { children: React.Re
     { id: "settings", label: "Settings", icon: <Settings className="w-4 h-4" /> },
   ];
 
-  return (
-    <div className="min-h-screen bg-background flex">
-      <aside className="w-64 border-r border-white/5 bg-card/50 hidden md:flex flex-col">
-        <div className="p-6 border-b border-white/5">
-          <a href="/" className="flex items-center gap-2 font-display font-bold text-lg tracking-tight">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <Rocket className="w-5 h-5 text-primary-foreground" />
-            </div>
-            YZ Admin
-          </a>
-        </div>
-        <div className="flex-1 py-6 px-4 space-y-1">
-          {sidebarItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setActiveTab(item.id)}
-              className={cn(
-                "w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors text-left",
-                activeTab === item.id 
-                  ? "bg-primary/10 text-primary" 
-                  : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
-              )}
-            >
-              {item.icon}
-              {item.label}
-            </button>
-          ))}
-        </div>
-        <div className="p-4 border-t border-white/5">
-          <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-white/5 mb-4">
-            <img src={aiAvatar} alt="Admin" className="w-8 h-8 rounded-full" />
-            <div className="text-xs">
-              <p className="font-medium text-foreground">Admin User</p>
-              <p className="text-muted-foreground">admin@yz.ai</p>
-            </div>
+  const SidebarContent = () => (
+    <div className="flex flex-col h-full bg-card">
+      <div className="p-6 border-b border-white/5">
+        <a href="/" className="flex items-center gap-2 font-display font-bold text-lg tracking-tight">
+          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+            <Rocket className="w-5 h-5 text-primary-foreground" />
           </div>
-          <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground mb-2" asChild>
-            <a href="/">
-              <Rocket className="w-4 h-4 mr-2" /> View Website
-            </a>
-          </Button>
-          <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground" onClick={() => window.location.reload()}>
-            <LogOut className="w-4 h-4 mr-2" /> Logout
-          </Button>
+          YZ Admin
+        </a>
+      </div>
+      <div className="flex-1 py-6 px-4 space-y-1 overflow-y-auto">
+        {sidebarItems.map((item) => (
+          <button
+            key={item.id}
+            onClick={() => {
+              setActiveTab(item.id);
+              setIsMobileMenuOpen(false);
+            }}
+            className={cn(
+              "w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors text-left",
+              activeTab === item.id 
+                ? "bg-primary/10 text-primary" 
+                : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
+            )}
+          >
+            {item.icon}
+            {item.label}
+          </button>
+        ))}
+      </div>
+      <div className="p-4 border-t border-white/5">
+        <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-white/5 mb-4">
+          <img src={aiAvatar} alt="Admin" className="w-8 h-8 rounded-full" />
+          <div className="text-xs">
+            <p className="font-medium text-foreground">Admin User</p>
+            <p className="text-muted-foreground">admin@yz.ai</p>
+          </div>
         </div>
+        <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground mb-2" asChild>
+          <a href="/">
+            <Rocket className="w-4 h-4 mr-2" /> View Website
+          </a>
+        </Button>
+        <Button variant="ghost" size="sm" className="w-full justify-start text-muted-foreground" onClick={() => window.location.reload()}>
+          <LogOut className="w-4 h-4 mr-2" /> Logout
+        </Button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col md:flex-row">
+      {/* Mobile Header */}
+      <header className="md:hidden flex items-center justify-between p-4 border-b border-white/5 bg-card/50 sticky top-0 z-40 backdrop-blur-md">
+        <a href="/" className="flex items-center gap-2 font-display font-bold text-lg tracking-tight">
+          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+            <Rocket className="w-5 h-5 text-primary-foreground" />
+          </div>
+          YZ Admin
+        </a>
+        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="text-muted-foreground">
+              <Menu className="w-6 h-6" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="p-0 w-72 bg-card border-r border-white/5">
+            <SidebarContent />
+          </SheetContent>
+        </Sheet>
+      </header>
+
+      {/* Desktop Sidebar */}
+      <aside className="w-64 border-r border-white/5 bg-card/50 hidden md:flex flex-col sticky top-0 h-screen">
+        <SidebarContent />
       </aside>
-      <main className="flex-1 p-8 overflow-y-auto">
+
+      {/* Main Content */}
+      <main className="flex-1 p-4 md:p-8 overflow-y-auto">
         <div className="max-w-6xl mx-auto">
           {children}
         </div>
@@ -168,10 +202,10 @@ export default function Admin() {
         return (
           <div className="space-y-8">
             <div>
-              <h1 className="text-3xl font-display font-bold mb-2">Dashboard Overview</h1>
-              <p className="text-muted-foreground">Welcome back, here's what's happening today.</p>
+              <h1 className="text-2xl md:text-3xl font-display font-bold mb-2">Dashboard Overview</h1>
+              <p className="text-sm md:text-base text-muted-foreground">Welcome back, here's what's happening today.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
               {[
                 { label: "Total Leads", value: leads.length.toString() },
                 { label: "Calls Handled", value: dashboardStats.totalCalls.toString() },
@@ -179,21 +213,21 @@ export default function Admin() {
                 { label: "Avg. Duration", value: dashboardStats.avgDuration },
               ].map((stat, i) => (
                 <Card key={i} className="bg-card border-white/10">
-                  <CardContent className="p-6">
-                    <p className="text-sm text-muted-foreground font-medium mb-1">{stat.label}</p>
+                  <CardContent className="p-4 md:p-6">
+                    <p className="text-[10px] md:text-sm text-muted-foreground font-medium mb-1 truncate">{stat.label}</p>
                     <div className="flex items-end justify-between">
-                      <h3 className="text-3xl font-bold font-display">{stat.value}</h3>
+                      <h3 className="text-xl md:text-3xl font-bold font-display">{stat.value}</h3>
                     </div>
                   </CardContent>
                 </Card>
               ))}
             </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              <Card className="md:col-span-2 bg-card border-white/10">
-                <CardHeader>
-                  <CardTitle>Lead Generation & Call Volume</CardTitle>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+              <Card className="lg:col-span-2 bg-card border-white/10">
+                <CardHeader className="p-4 md:p-6">
+                  <CardTitle className="text-lg md:text-xl">Lead Generation & Call Volume</CardTitle>
                 </CardHeader>
-                <CardContent className="h-[300px]">
+                <CardContent className="h-[250px] md:h-[300px] p-2 md:p-6">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={chartData}>
                       <defs>
@@ -203,25 +237,25 @@ export default function Admin() {
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                      <XAxis dataKey="name" stroke="rgba(255,255,255,0.3)" fontSize={12} tickLine={false} axisLine={false} />
-                      <YAxis stroke="rgba(255,255,255,0.3)" fontSize={12} tickLine={false} axisLine={false} />
-                      <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'rgba(255,255,255,0.1)' }} />
+                      <XAxis dataKey="name" stroke="rgba(255,255,255,0.3)" fontSize={10} tickLine={false} axisLine={false} />
+                      <YAxis stroke="rgba(255,255,255,0.3)" fontSize={10} tickLine={false} axisLine={false} />
+                      <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'rgba(255,255,255,0.1)', fontSize: '12px' }} />
                       <Area type="monotone" dataKey="calls" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorLeads)" />
                     </AreaChart>
                   </ResponsiveContainer>
                 </CardContent>
               </Card>
               <Card className="bg-card border-white/10">
-                <CardHeader>
-                  <CardTitle>Recent Activity</CardTitle>
+                <CardHeader className="p-4 md:p-6">
+                  <CardTitle className="text-lg md:text-xl">Recent Activity</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-4 md:p-6">
                   <div className="space-y-4">
                     {recentActivity.length === 0 ? (
                       <p className="text-sm text-muted-foreground">No recent activity</p>
                     ) : recentActivity.map((item, i) => (
                       <div key={i} className="flex items-center gap-3 border-b border-white/5 last:border-0 pb-3 last:pb-0">
-                        <div className="w-2 h-2 rounded-full bg-primary" />
+                        <div className="w-2 h-2 rounded-full bg-primary shrink-0" />
                         <div className="text-sm">
                           <p className="font-medium">{item.user} <span className="text-muted-foreground font-normal">{item.action}</span></p>
                           <p className="text-xs text-muted-foreground">{item.time}</p>
@@ -237,12 +271,12 @@ export default function Admin() {
       case "leads":
         return (
           <Card className="bg-card border-white/10">
-            <CardHeader>
-              <CardTitle>Manage Leads</CardTitle>
-              <CardDescription>View and qualify your incoming business opportunities.</CardDescription>
+            <CardHeader className="p-4 md:p-6">
+              <CardTitle className="text-xl md:text-2xl">Manage Leads</CardTitle>
+              <CardDescription className="text-sm">View and qualify your incoming business opportunities.</CardDescription>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
+            <CardContent className="p-2 md:p-6">
+              <div className="space-y-3">
                 {leads.length === 0 ? (
                   <div className="text-center py-12 text-muted-foreground">
                     <Users className="w-12 h-12 mx-auto mb-4 opacity-20" />
@@ -250,20 +284,20 @@ export default function Admin() {
                   </div>
                 ) : (
                   leads.map((lead: any) => (
-                    <div key={lead.id} className="flex items-center justify-between p-4 rounded-lg bg-white/5 border border-white/5">
-                      <div>
-                        <p className="font-bold">{lead.name}</p>
-                        <p className="text-sm text-muted-foreground">{lead.email}</p>
+                    <div key={lead.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg bg-white/5 border border-white/5 gap-4">
+                      <div className="min-w-0">
+                        <p className="font-bold truncate">{lead.name}</p>
+                        <p className="text-sm text-muted-foreground truncate">{lead.email}</p>
                       </div>
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center justify-between sm:justify-end gap-4">
                         <span className={cn(
-                          "text-xs px-2 py-1 rounded",
+                          "text-xs px-2 py-1 rounded whitespace-nowrap",
                           lead.status === "Qualified" ? "bg-green-500/10 text-green-500" : 
                           lead.status === "Booked" ? "bg-blue-500/10 text-blue-500" : "bg-yellow-500/10 text-yellow-500"
                         )}>
                           {lead.status}
                         </span>
-                        <Button variant="outline" size="sm">View</Button>
+                        <Button variant="outline" size="sm" className="h-8">View</Button>
                       </div>
                     </div>
                   ))
@@ -275,12 +309,12 @@ export default function Admin() {
       case "calls":
         return (
           <Card className="bg-card border-white/10">
-            <CardHeader>
-              <CardTitle>Call Logs</CardTitle>
-              <CardDescription>Complete history of AI agent interactions.</CardDescription>
+            <CardHeader className="p-4 md:p-6">
+              <CardTitle className="text-xl md:text-2xl">Call Logs</CardTitle>
+              <CardDescription className="text-sm">Complete history of AI agent interactions.</CardDescription>
             </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
+            <CardContent className="p-2 md:p-6">
+              <div className="space-y-3">
                 {isLoading ? (
                   <div className="text-center py-12">
                     <p className="animate-pulse text-muted-foreground">Loading calls...</p>
@@ -296,16 +330,16 @@ export default function Admin() {
                   </div>
                 ) : (
                   transcripts.map((call: any) => (
-                    <div key={call.call_id} className="flex items-center justify-between p-4 rounded-lg bg-white/5 border border-white/5">
+                    <div key={call.call_id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg bg-white/5 border border-white/5 gap-4">
                       <div>
                         <p className="font-bold">Call #{call.call_id?.slice(-6)}</p>
-                        <p className="text-sm text-muted-foreground">{new Date(call.start_timestamp).toLocaleString()}</p>
+                        <p className="text-xs text-muted-foreground">{new Date(call.start_timestamp).toLocaleString()}</p>
                       </div>
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center justify-between sm:justify-end gap-4">
                         <span className="text-xs text-muted-foreground">{call.call_cost?.total_duration_seconds ? Math.round(call.call_cost.total_duration_seconds / 60) : 0} min</span>
                         {call.recording_url && (
                           <a href={call.recording_url} target="_blank" rel="noopener noreferrer">
-                            <Button variant="outline" size="sm">Listen</Button>
+                            <Button variant="outline" size="sm" className="h-8">Listen</Button>
                           </a>
                         )}
                       </div>
@@ -319,11 +353,11 @@ export default function Admin() {
       case "transcripts":
         return (
           <Card className="bg-card border-white/10">
-            <CardHeader>
-              <CardTitle>Transcripts</CardTitle>
-              <CardDescription>Full AI conversation history and sentiment analysis.</CardDescription>
+            <CardHeader className="p-4 md:p-6">
+              <CardTitle className="text-xl md:text-2xl">Transcripts</CardTitle>
+              <CardDescription className="text-sm">Full AI conversation history and sentiment analysis.</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-2 md:p-6">
               <div className="space-y-4">
                 {isLoading ? (
                   <div className="text-center py-12">
@@ -341,21 +375,21 @@ export default function Admin() {
                 ) : (
                   transcripts.map((call: any) => (
                     <div key={call.call_id} className="p-4 rounded-lg bg-white/5 border border-white/5">
-                      <div className="flex justify-between items-start mb-3">
-                        <div>
+                      <div className="flex justify-between items-start mb-3 gap-2">
+                        <div className="min-w-0">
                           <p className="font-bold">Call #{call.call_id?.slice(-6)}</p>
-                          <p className="text-xs text-muted-foreground">{new Date(call.start_timestamp).toLocaleString()}</p>
+                          <p className="text-[10px] md:text-xs text-muted-foreground">{new Date(call.start_timestamp).toLocaleString()}</p>
                         </div>
                         <span className={cn(
-                          "text-xs px-2 py-1 rounded",
+                          "text-[10px] px-2 py-1 rounded whitespace-nowrap",
                           call.call_analysis?.user_sentiment === "Positive" ? "bg-green-500/10 text-green-500" :
                           call.call_analysis?.user_sentiment === "Negative" ? "bg-red-500/10 text-red-500" : "bg-primary/20 text-primary"
                         )}>
                           {call.call_analysis?.user_sentiment || 'Neutral'}
                         </span>
                       </div>
-                      <p className="text-sm text-muted-foreground mb-3">{call.call_analysis?.call_summary || 'No summary available'}</p>
-                      <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground mb-3 line-clamp-3 sm:line-clamp-none">{call.call_analysis?.call_summary || 'No summary available'}</p>
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] md:text-xs text-muted-foreground">
                         <span>Duration: {call.call_cost?.total_duration_seconds ? Math.round(call.call_cost.total_duration_seconds / 60) : 0} min</span>
                         <span>Direction: {call.direction || 'N/A'}</span>
                         {call.call_analysis?.call_successful !== undefined && (
@@ -374,11 +408,11 @@ export default function Admin() {
       case "settings":
         return (
           <Card className="bg-card border-white/10">
-            <CardHeader>
-              <CardTitle>Account Settings</CardTitle>
-              <CardDescription>Configure your agency preferences and AI personality.</CardDescription>
+            <CardHeader className="p-4 md:p-6">
+              <CardTitle className="text-xl md:text-2xl">Account Settings</CardTitle>
+              <CardDescription className="text-sm">Configure your agency preferences and AI personality.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-6 p-4 md:p-6">
               <div className="space-y-2">
                 <label className="text-sm font-medium">Agency Name</label>
                 <Input defaultValue="YZ Automation" className="bg-white/5 border-white/10" />
@@ -387,7 +421,7 @@ export default function Admin() {
                 <label className="text-sm font-medium">AI Persona</label>
                 <Input defaultValue="Professional Assistant" className="bg-white/5 border-white/10" />
               </div>
-              <Button>Save Changes</Button>
+              <Button className="w-full sm:w-auto">Save Changes</Button>
             </CardContent>
           </Card>
         );
