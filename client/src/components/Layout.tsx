@@ -50,9 +50,11 @@ export function Navbar() {
               </div>
             </Link>
           ))}
-          <Button variant="default" size="sm" className="font-display">
-            Get Started
-          </Button>
+          <Link href="/quote">
+            <Button variant="default" size="sm" className="font-display">
+              Get Started
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile Nav Toggle */}
@@ -77,7 +79,9 @@ export function Navbar() {
               </div>
             </Link>
           ))}
-          <Button className="w-full">Get Started</Button>
+          <Link href="/quote">
+            <Button className="w-full" onClick={() => setIsOpen(false)}>Get Started</Button>
+          </Link>
         </div>
       )}
     </nav>

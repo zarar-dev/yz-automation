@@ -108,5 +108,47 @@ export async function registerRoutes(
     }
   });
 
+  // Quote request - sends email to both Zarar and Yusuf
+  app.post("/api/quote", async (req, res) => {
+    try {
+      const { name, email, businessName, services, budget, details } = req.body;
+      
+      if (!name || !email || !businessName || !services?.length || !budget) {
+        return res.status(400).json({ message: "Required fields are missing" });
+      }
+
+      const { client, fromEmail } = await getUncachableResendClient();
+      
+      const serviceNames = services.join(", ");
+      const budgetLabels: Record<string, string> = {
+        "under-1k": "Under $1,000",
+        "1k-5k": "$1,000 - $5,000",
+        "5k-15k": "$5,000 - $15,000",
+        "15k-plus": "$15,000+"
+      };
+
+      await client.emails.send({
+        from: fromEmail,
+        to: ["zarar@yzautomation.com", "yusuf@yzautomation.com"],
+        subject: `New Quote Request: ${businessName} - ${budgetLabels[budget] || budget}`,
+        html: `
+          <h2>New Quote Request</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Business Name:</strong> ${businessName}</p>
+          <p><strong>Services Requested:</strong> ${serviceNames}</p>
+          <p><strong>Budget Range:</strong> ${budgetLabels[budget] || budget}</p>
+          <p><strong>Additional Details:</strong></p>
+          <p>${details ? details.replace(/\n/g, '<br>') : 'None provided'}</p>
+        `
+      });
+
+      res.json({ success: true, message: "Quote request sent successfully" });
+    } catch (error: any) {
+      console.error("Quote request error:", error);
+      res.status(500).json({ message: error.message || "Failed to send quote request" });
+    }
+  });
+
   return httpServer;
 }
