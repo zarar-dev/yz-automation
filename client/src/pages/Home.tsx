@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Bot, Cpu, MessageSquare, Zap } from "lucide-react";
+import { ArrowRight, Bot, Cpu, MessageSquare, Zap, Rocket, LayoutDashboard } from "lucide-react";
 import heroBg from "@assets/generated_images/dark_futuristic_network_background_with_glowing_nodes.png";
 import aiAvatar from "@assets/generated_images/futuristic_ai_assistant_avatar_icon.png";
 
