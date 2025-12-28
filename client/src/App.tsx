@@ -15,9 +15,10 @@ import { Link, useLocation } from "wouter";
 import { useEffect, createContext, useContext } from "react";
 import { Navbar, Footer } from "@/components/Layout";
 import { useVisitorTracking } from "@/hooks/useVisitorTracking";
-import { isInstagramBrowser } from "@/lib/instagramCompat";
+import { isInstagramBrowser, shouldReduceMotion } from "@/lib/instagramCompat";
 
 export const InstagramContext = createContext(false);
+export const ReduceMotionContext = createContext(false);
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -53,15 +54,18 @@ function Router() {
 function App() {
   useVisitorTracking();
   const isInsta = isInstagramBrowser();
+  const reduceMotion = shouldReduceMotion();
   
   return (
     <InstagramContext.Provider value={isInsta}>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </QueryClientProvider>
+      <ReduceMotionContext.Provider value={reduceMotion}>
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+          </TooltipProvider>
+        </QueryClientProvider>
+      </ReduceMotionContext.Provider>
     </InstagramContext.Provider>
   );
 }

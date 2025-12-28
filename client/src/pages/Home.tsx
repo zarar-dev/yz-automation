@@ -2,13 +2,21 @@ import { motion, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot, Cpu, MessageSquare, Zap, Rocket, LayoutDashboard, Play } from "lucide-react";
 import { useRef, useEffect, useState, useContext } from "react";
-import { InstagramContext } from "@/App";
+import { InstagramContext, ReduceMotionContext } from "@/App";
 
 const noAnimation = {
   initial: { opacity: 1, y: 0, x: 0, scale: 1 },
   animate: { opacity: 1, y: 0, x: 0, scale: 1 },
   whileInView: { opacity: 1, y: 0, x: 0, scale: 1 },
   transition: { duration: 0 },
+  viewport: { once: true },
+};
+
+const lightAnimation = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  whileInView: { opacity: 1 },
+  transition: { duration: 0.3 },
   viewport: { once: true },
 };
 
@@ -39,15 +47,14 @@ function AnimatedCounter({ end, duration = 2, suffix = "" }: { end: number; dura
   return <span ref={ref}>{count.toLocaleString()}{suffix}</span>;
 }
 
-function ConversationCard({ intent, action, score, delay }: { intent: string; action: string; score: string; delay: number }) {
+function ConversationCard({ intent, action, score, delay, reduceMotion }: { intent: string; action: string; score: string; delay: number; reduceMotion?: boolean }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ delay, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.2 } }}
-      className="p-6 rounded-2xl bg-card border border-primary/20 hover:border-primary/50 transition-all hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ delay: reduceMotion ? 0 : delay * 0.5, duration: reduceMotion ? 0.2 : 0.4 }}
+      className="p-6 rounded-2xl bg-card border border-primary/20 hover:border-primary/50 transition-colors"
     >
       <div className="flex items-start gap-4 mb-4">
         <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
@@ -69,7 +76,8 @@ function ConversationCard({ intent, action, score, delay }: { intent: string; ac
 
 export default function Home() {
   const isInstagram = useContext(InstagramContext);
-  const anim = isInstagram ? noAnimation : null;
+  const reduceMotion = useContext(ReduceMotionContext);
+  const anim = isInstagram ? noAnimation : reduceMotion ? lightAnimation : null;
   
   return (
     <div className="min-h-screen">
@@ -77,10 +85,10 @@ export default function Home() {
       <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-secondary/5" />
-          {!isInstagram && (
+          {!reduceMotion && (
             <>
-              <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-2xl opacity-50" />
-              <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-2xl opacity-50" />
+              <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-xl opacity-30" />
+              <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-xl opacity-30" />
             </>
           )}
         </div>
@@ -88,7 +96,7 @@ export default function Home() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl">
             <motion.div
-              {...(anim || { initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease: "easeOut" } })}
+              {...(anim || { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, ease: "easeOut" } })}
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 mb-8">
                 <div className="w-2 h-2 rounded-full bg-primary" />
@@ -251,6 +259,7 @@ export default function Home() {
                 action={card.action}
                 score={card.score}
                 delay={card.delay}
+                reduceMotion={reduceMotion}
               />
             ))}
           </div>
