@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Instagram, Mail } from "lucide-react";
+import { Instagram, Mail } from "lucide-react";
 import { useState } from "react";
 import logoImg from "@assets/image_1766816657278.png";
 
@@ -58,12 +58,32 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile Nav Toggle */}
+        {/* Mobile Nav Toggle - Animated Hamburger */}
         <button
-          className="md:hidden p-2"
+          className="md:hidden relative w-10 h-10 flex items-center justify-center"
           onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle menu"
         >
-          {isOpen ? <X /> : <Menu />}
+          <div className="relative w-6 h-5 flex flex-col justify-between">
+            <span 
+              className={cn(
+                "block h-0.5 w-full bg-primary rounded-full transition-all duration-300 origin-center",
+                isOpen ? "rotate-45 translate-y-[9px]" : ""
+              )}
+            />
+            <span 
+              className={cn(
+                "block h-0.5 w-full bg-primary rounded-full transition-all duration-300",
+                isOpen ? "opacity-0 scale-x-0" : ""
+              )}
+            />
+            <span 
+              className={cn(
+                "block h-0.5 w-full bg-primary rounded-full transition-all duration-300 origin-center",
+                isOpen ? "-rotate-45 -translate-y-[9px]" : ""
+              )}
+            />
+          </div>
         </button>
       </div>
 
