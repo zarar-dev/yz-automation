@@ -6,7 +6,6 @@ import { useState, useRef, useEffect } from "react";
 import logoImg from "@assets/image_1766816657278.png";
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0 });
   const navRef = useRef<HTMLDivElement>(null);
@@ -54,15 +53,15 @@ export function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Nav - Pill Style */}
-        <div className="hidden md:flex items-center gap-4">
+        {/* Nav - Pill Style (all screen sizes) */}
+        <div className="flex items-center gap-2 md:gap-4">
           <div 
             ref={navRef}
-            className="relative flex items-center bg-white/5 rounded-full p-1 border border-white/10"
+            className="relative flex items-center bg-white/5 rounded-full p-0.5 md:p-1 border border-white/10 overflow-x-auto no-scrollbar"
           >
             {/* Sliding pill indicator */}
             <div
-              className="absolute h-[calc(100%-8px)] bg-primary/20 border border-primary/40 rounded-full transition-all duration-300 ease-out"
+              className="absolute h-[calc(100%-4px)] md:h-[calc(100%-8px)] bg-primary/20 border border-primary/40 rounded-full transition-all duration-300 ease-out"
               style={{
                 left: pillStyle.left,
                 width: pillStyle.width,
@@ -72,9 +71,9 @@ export function Navbar() {
             {links.map((link, i) => (
               <Link key={link.href} href={link.href}>
                 <div
-                  ref={el => linkRefs.current[i] = el}
+                  ref={el => { linkRefs.current[i] = el; }}
                   className={cn(
-                    "relative z-10 px-4 py-2 text-sm font-medium transition-colors cursor-pointer rounded-full",
+                    "relative z-10 px-2 md:px-4 py-1.5 md:py-2 text-[11px] md:text-sm font-medium transition-colors cursor-pointer rounded-full whitespace-nowrap",
                     location === link.href ? "text-primary" : "text-muted-foreground hover:text-white"
                   )}
                 >
@@ -85,61 +84,12 @@ export function Navbar() {
           </div>
           
           <Link href="/admin">
-            <div className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer px-3">
+            <div className="hidden md:block text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer px-3">
               Admin
             </div>
           </Link>
         </div>
-
-        {/* Mobile Nav Toggle - Animated Hamburger */}
-        <button
-          className="md:hidden relative w-10 h-10 flex items-center justify-center"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
-        >
-          <div className="relative w-6 h-5 flex flex-col justify-between">
-            <span 
-              className={cn(
-                "block h-0.5 w-full bg-primary rounded-full transition-all duration-300 origin-center",
-                isOpen ? "rotate-45 translate-y-[9px]" : ""
-              )}
-            />
-            <span 
-              className={cn(
-                "block h-0.5 w-full bg-primary rounded-full transition-all duration-300",
-                isOpen ? "opacity-0 scale-x-0" : ""
-              )}
-            />
-            <span 
-              className={cn(
-                "block h-0.5 w-full bg-primary rounded-full transition-all duration-300 origin-center",
-                isOpen ? "-rotate-45 -translate-y-[9px]" : ""
-              )}
-            />
-          </div>
-        </button>
       </div>
-
-      {/* Mobile Nav */}
-      {isOpen && (
-        <div className="md:hidden absolute top-16 left-0 right-0 bg-background border-b border-white/5 p-4 flex flex-col gap-2 animate-in slide-in-from-top-2">
-          {[...links, { href: "/admin", label: "Admin" }].map((link) => (
-            <Link key={link.href} href={link.href}>
-              <div
-                className={cn(
-                  "block text-sm font-medium p-3 rounded-lg cursor-pointer transition-colors",
-                  location === link.href 
-                    ? "bg-primary/20 text-primary border border-primary/30" 
-                    : "hover:bg-white/5"
-                )}
-                onClick={() => setIsOpen(false)}
-              >
-                {link.label}
-              </div>
-            </Link>
-          ))}
-        </div>
-      )}
     </nav>
   );
 }
