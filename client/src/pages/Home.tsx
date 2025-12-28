@@ -84,8 +84,8 @@ export default function Home() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   
-  const rotateX = useSpring(useTransform(mouseY, [-300, 300], [15, -15]), { stiffness: 100, damping: 20 });
-  const rotateY = useSpring(useTransform(mouseX, [-300, 300], [-15, 15]), { stiffness: 100, damping: 20 });
+  const rotateX = useSpring(useTransform(mouseY, [-200, 200], [35, -35]), { stiffness: 150, damping: 15 });
+  const rotateY = useSpring(useTransform(mouseX, [-200, 200], [-35, 35]), { stiffness: 150, damping: 15 });
   
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!orbRef.current || reduceMotion) return;
