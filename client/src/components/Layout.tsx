@@ -209,6 +209,15 @@ export function Footer() {
               </div>
               <span className="text-sm font-medium">zarar@yzautomation.com</span>
             </a>
+            <a 
+              href="mailto:yusuf@yzautomation.com" 
+              className="flex items-center gap-3 group text-muted-foreground hover:text-primary transition-colors"
+            >
+              <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <Mail className="w-5 h-5" />
+              </div>
+              <span className="text-sm font-medium">yusuf@yzautomation.com</span>
+            </a>
           </div>
         </div>
       </div>

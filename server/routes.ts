@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertLeadSchema } from "../shared/schema";
+import { insertLeadSchema, insertPortfolioItemSchema } from "../shared/schema";
 import { getUncachableResendClient } from "./resend";
 import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
 import { visitorTracker } from "./visitorTracking";
@@ -255,6 +255,55 @@ export async function registerRoutes(
     } catch (error: any) {
       console.error("Failed to fetch invoices:", error);
       res.status(500).json({ message: error.message || "Failed to fetch invoices" });
+    }
+  });
+
+  // Portfolio routes
+  app.get("/api/portfolio", async (_req, res) => {
+    try {
+      const items = await storage.getPortfolioItems();
+      res.json(items);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch portfolio items" });
+    }
+  });
+
+  app.post("/api/portfolio", async (req, res) => {
+    try {
+      const parsed = insertPortfolioItemSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "Invalid portfolio data", errors: parsed.error.errors });
+      }
+      const item = await storage.createPortfolioItem(parsed.data);
+      res.status(201).json(item);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to create portfolio item" });
+    }
+  });
+
+  app.put("/api/portfolio/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const updated = await storage.updatePortfolioItem(id, req.body);
+      if (!updated) {
+        return res.status(404).json({ message: "Portfolio item not found" });
+      }
+      res.json(updated);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update portfolio item" });
+    }
+  });
+
+  app.delete("/api/portfolio/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const deleted = await storage.deletePortfolioItem(id);
+      if (!deleted) {
+        return res.status(404).json({ message: "Portfolio item not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete portfolio item" });
     }
   });
 

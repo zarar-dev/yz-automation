@@ -27,6 +27,18 @@ export const transcripts = pgTable("transcripts", {
   timestamp: timestamp("timestamp").notNull().defaultNow(),
 });
 
+export const portfolioItems = pgTable("portfolio_items", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  type: text("type").notNull(), // "video" or "web"
+  url: text("url"), // for web projects
+  videoUrl: text("video_url"), // for video projects
+  imageUrl: text("image_url"),
+  tags: text("tags").array(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -34,6 +46,7 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export const insertLeadSchema = createInsertSchema(leads).omit({ id: true, date: true });
 export const insertTranscriptSchema = createInsertSchema(transcripts).omit({ id: true, timestamp: true });
+export const insertPortfolioItemSchema = createInsertSchema(portfolioItems).omit({ id: true, createdAt: true });
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -41,3 +54,5 @@ export type Lead = typeof leads.$inferSelect;
 export type InsertLead = z.infer<typeof insertLeadSchema>;
 export type Transcript = typeof transcripts.$inferSelect;
 export type InsertTranscript = z.infer<typeof insertTranscriptSchema>;
+export type PortfolioItem = typeof portfolioItems.$inferSelect;
+export type InsertPortfolioItem = z.infer<typeof insertPortfolioItemSchema>;
