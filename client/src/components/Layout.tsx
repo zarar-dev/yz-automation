@@ -1,9 +1,17 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Instagram, Mail } from "lucide-react";
+import { Instagram, Mail, Home, Briefcase, FileText, FolderOpen, MessageCircle } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import logoImg from "@assets/image_1766816657278.png";
+
+const navLinks = [
+  { href: "/", label: "Home", icon: Home },
+  { href: "/services", label: "Services", icon: Briefcase },
+  { href: "/quote", label: "Quote", icon: FileText },
+  { href: "/portfolio", label: "Portfolio", icon: FolderOpen },
+  { href: "/contact", label: "Contact", icon: MessageCircle },
+];
 
 export function Navbar() {
   const [location] = useLocation();
@@ -11,16 +19,8 @@ export function Navbar() {
   const navRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const links = [
-    { href: "/", label: "Home" },
-    { href: "/services", label: "Services" },
-    { href: "/quote", label: "Quote" },
-    { href: "/portfolio", label: "Portfolio" },
-    { href: "/contact", label: "Contact" },
-  ];
-
   useEffect(() => {
-    const activeIndex = links.findIndex(link => link.href === location);
+    const activeIndex = navLinks.findIndex(link => link.href === location);
     const activeLink = linkRefs.current[activeIndex];
     const nav = navRef.current;
     
@@ -35,62 +35,90 @@ export function Navbar() {
   }, [location]);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href="/">
-          <div className="flex items-center gap-3 cursor-pointer group transition-all duration-300 hover:opacity-90">
-            <div className="relative">
-              <img 
-                src={logoImg} 
-                alt="YZ Automation" 
-                className="h-11 w-auto drop-shadow-[0_0_8px_rgba(0,255,255,0.5)] group-hover:drop-shadow-[0_0_12px_rgba(0,255,255,0.7)] transition-all duration-300"
-              />
-            </div>
-            <span className="font-display font-bold text-xl tracking-wide uppercase">
-              <span className="text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.5)]">YZ</span>
-              <span className="text-white/90 ml-1">Automation</span>
-            </span>
-          </div>
-        </Link>
-
-        {/* Nav - Pill Style (all screen sizes) */}
-        <div className="flex items-center gap-2 md:gap-4">
-          <div 
-            ref={navRef}
-            className="relative flex items-center bg-white/5 rounded-full p-0.5 md:p-1 border border-white/10 overflow-x-auto no-scrollbar"
-          >
-            {/* Sliding pill indicator */}
-            <div
-              className="absolute h-[calc(100%-4px)] md:h-[calc(100%-8px)] bg-primary/20 border border-primary/40 rounded-full transition-all duration-300 ease-out"
-              style={{
-                left: pillStyle.left,
-                width: pillStyle.width,
-              }}
-            />
-            
-            {links.map((link, i) => (
-              <Link key={link.href} href={link.href}>
-                <div
-                  ref={el => { linkRefs.current[i] = el; }}
-                  className={cn(
-                    "relative z-10 px-2 md:px-4 py-1.5 md:py-2 text-[11px] md:text-sm font-medium transition-colors cursor-pointer rounded-full whitespace-nowrap",
-                    location === link.href ? "text-primary" : "text-muted-foreground hover:text-white"
-                  )}
-                >
-                  {link.label}
-                </div>
-              </Link>
-            ))}
-          </div>
-          
-          <Link href="/admin">
-            <div className="hidden md:block text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer px-3">
-              Admin
+    <>
+      {/* Top Header */}
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+          <Link href="/">
+            <div className="flex items-center gap-3 cursor-pointer group transition-all duration-300 hover:opacity-90">
+              <div className="relative">
+                <img 
+                  src={logoImg} 
+                  alt="YZ Automation" 
+                  className="h-11 w-auto drop-shadow-[0_0_8px_rgba(0,255,255,0.5)] group-hover:drop-shadow-[0_0_12px_rgba(0,255,255,0.7)] transition-all duration-300"
+                />
+              </div>
+              <span className="font-display font-bold text-xl tracking-wide uppercase">
+                <span className="text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.5)]">YZ</span>
+                <span className="text-white/90 ml-1">Automation</span>
+              </span>
             </div>
           </Link>
+
+          {/* Desktop Nav - Pill Style */}
+          <div className="hidden md:flex items-center gap-4">
+            <div 
+              ref={navRef}
+              className="relative flex items-center bg-white/5 rounded-full p-1 border border-white/10"
+            >
+              {/* Sliding pill indicator */}
+              <div
+                className="absolute h-[calc(100%-8px)] bg-primary/20 border border-primary/40 rounded-full transition-all duration-300 ease-out"
+                style={{
+                  left: pillStyle.left,
+                  width: pillStyle.width,
+                }}
+              />
+              
+              {navLinks.map((link, i) => (
+                <Link key={link.href} href={link.href}>
+                  <div
+                    ref={el => { linkRefs.current[i] = el; }}
+                    className={cn(
+                      "relative z-10 px-4 py-2 text-sm font-medium transition-colors cursor-pointer rounded-full",
+                      location === link.href ? "text-primary" : "text-muted-foreground hover:text-white"
+                    )}
+                  >
+                    {link.label}
+                  </div>
+                </Link>
+              ))}
+            </div>
+            
+            <Link href="/admin">
+              <div className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer px-3">
+                Admin
+              </div>
+            </Link>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Bottom Nav - Floating Pill */}
+      <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+        <div className="flex items-center gap-1 bg-background/90 backdrop-blur-xl rounded-full px-2 py-2 border border-white/10 shadow-[0_0_30px_rgba(0,255,255,0.15)]">
+          {navLinks.map((link) => {
+            const Icon = link.icon;
+            const isActive = location === link.href;
+            return (
+              <Link key={link.href} href={link.href}>
+                <div
+                  className={cn(
+                    "flex flex-col items-center justify-center w-14 h-12 rounded-full transition-all",
+                    isActive 
+                      ? "bg-primary/20 text-primary shadow-[0_0_15px_rgba(0,255,255,0.3)]" 
+                      : "text-muted-foreground"
+                  )}
+                >
+                  <Icon className="w-5 h-5" />
+                  <span className="text-[9px] mt-0.5 font-medium">{link.label}</span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
-    </nav>
+    </>
   );
 }
 
