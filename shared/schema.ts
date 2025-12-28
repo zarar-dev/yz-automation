@@ -29,6 +29,7 @@ export const transcripts = pgTable("transcripts", {
 
 export const portfolioItems = pgTable("portfolio_items", {
   id: serial("id").primaryKey(),
+  clientName: text("client_name").notNull().default("YZ Automation"), // whose portfolio this belongs to
   title: text("title").notNull(),
   description: text("description").notNull(),
   type: text("type").notNull(), // "video" or "web"

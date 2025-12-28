@@ -192,6 +192,7 @@ export default function Admin() {
   
   const [showPortfolioForm, setShowPortfolioForm] = useState(false);
   const [portfolioForm, setPortfolioForm] = useState({
+    clientName: 'YZ Automation',
     title: '',
     description: '',
     type: 'web' as 'web' | 'video',
@@ -222,6 +223,7 @@ export default function Admin() {
 
   interface PortfolioItem {
     id: number;
+    clientName: string;
     title: string;
     description: string;
     type: string;
@@ -249,7 +251,7 @@ export default function Admin() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/portfolio"] });
       setShowPortfolioForm(false);
-      setPortfolioForm({ title: '', description: '', type: 'web', url: '', videoUrl: '', imageUrl: '', tags: '' });
+      setPortfolioForm({ clientName: 'YZ Automation', title: '', description: '', type: 'web', url: '', videoUrl: '', imageUrl: '', tags: '' });
       setEditingPortfolioId(null);
     },
   });
@@ -267,7 +269,7 @@ export default function Admin() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/portfolio"] });
       setShowPortfolioForm(false);
-      setPortfolioForm({ title: '', description: '', type: 'web', url: '', videoUrl: '', imageUrl: '', tags: '' });
+      setPortfolioForm({ clientName: 'YZ Automation', title: '', description: '', type: 'web', url: '', videoUrl: '', imageUrl: '', tags: '' });
       setEditingPortfolioId(null);
     },
   });
@@ -840,6 +842,7 @@ export default function Admin() {
       case "portfolio":
         const handlePortfolioSubmit = () => {
           const data = {
+            clientName: portfolioForm.clientName,
             title: portfolioForm.title,
             description: portfolioForm.description,
             type: portfolioForm.type,
@@ -857,6 +860,7 @@ export default function Admin() {
         
         const handleEditPortfolio = (item: PortfolioItem) => {
           setPortfolioForm({
+            clientName: item.clientName || 'YZ Automation',
             title: item.title,
             description: item.description,
             type: item.type as 'web' | 'video',
@@ -876,7 +880,7 @@ export default function Admin() {
                 <h1 className="text-2xl md:text-3xl font-display font-bold mb-2">Portfolio Management</h1>
                 <p className="text-sm text-muted-foreground">Add and manage your portfolio items. These will display on the website.</p>
               </div>
-              <Button onClick={() => { setShowPortfolioForm(true); setEditingPortfolioId(null); setPortfolioForm({ title: '', description: '', type: 'web', url: '', videoUrl: '', imageUrl: '', tags: '' }); }}>
+              <Button onClick={() => { setShowPortfolioForm(true); setEditingPortfolioId(null); setPortfolioForm({ clientName: 'YZ Automation', title: '', description: '', type: 'web', url: '', videoUrl: '', imageUrl: '', tags: '' }); }}>
                 <Plus className="w-4 h-4 mr-2" /> Add Project
               </Button>
             </div>
@@ -887,6 +891,16 @@ export default function Admin() {
                   <CardTitle>{editingPortfolioId ? 'Edit Project' : 'Add New Project'}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4 p-4 md:p-6">
+                  <div className="space-y-2">
+                    <Label>Client / Owner Name</Label>
+                    <Input
+                      value={portfolioForm.clientName}
+                      onChange={e => setPortfolioForm({ ...portfolioForm, clientName: e.target.value })}
+                      placeholder="e.g. YZ Automation, Client Name, etc."
+                      className="bg-white/5 border-white/10"
+                    />
+                    <p className="text-xs text-muted-foreground">Whose portfolio is this? (e.g. your company or a client)</p>
+                  </div>
                   <div className="grid md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label>Title</Label>
@@ -1000,6 +1014,9 @@ export default function Admin() {
                           {item.type === 'video' ? <Video className="w-6 h-6 text-primary" /> : <Globe className="w-6 h-6 text-primary" />}
                         </div>
                         <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-[10px] px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-400 font-medium">{item.clientName}</span>
+                          </div>
                           <p className="font-bold truncate">{item.title}</p>
                           <p className="text-sm text-muted-foreground truncate">{item.description}</p>
                           <div className="flex gap-2 mt-1">

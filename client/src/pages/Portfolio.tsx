@@ -8,6 +8,7 @@ import eliteStitchezVideo from "@assets/elite_stitchez_video_1_1766815865009.MP4
 
 interface PortfolioItem {
   id: number;
+  clientName: string;
   title: string;
   description: string;
   type: string;
