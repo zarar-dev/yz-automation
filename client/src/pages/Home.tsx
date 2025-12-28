@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot, Cpu, MessageSquare, Zap, Rocket, LayoutDashboard, Play } from "lucide-react";
 import { useRef, useEffect, useState, useContext } from "react";
@@ -79,6 +79,23 @@ export default function Home() {
   const reduceMotion = useContext(ReduceMotionContext);
   const anim = isInstagram ? noAnimation : reduceMotion ? lightAnimation : null;
   
+  // Mouse tracking for interactive orb
+  const orbRef = useRef<HTMLDivElement>(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  
+  const rotateX = useSpring(useTransform(mouseY, [-300, 300], [15, -15]), { stiffness: 100, damping: 20 });
+  const rotateY = useSpring(useTransform(mouseX, [-300, 300], [-15, 15]), { stiffness: 100, damping: 20 });
+  
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!orbRef.current || reduceMotion) return;
+    const rect = orbRef.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    mouseX.set(e.clientX - centerX);
+    mouseY.set(e.clientY - centerY);
+  };
+  
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -128,13 +145,22 @@ export default function Home() {
             <motion.div
               {...(anim || { initial: { opacity: 0, scale: 0.9 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.7, delay: 0.2 } })}
               className="hidden lg:block relative"
+              onMouseMove={handleMouseMove}
+              onMouseLeave={() => { mouseX.set(0); mouseY.set(0); }}
             >
-              <div className="relative w-full aspect-square max-w-lg mx-auto">
+              <div ref={orbRef} className="relative w-full aspect-square max-w-lg mx-auto" style={{ perspective: 1000 }}>
                 {/* Outer glow ring */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 blur-2xl" />
+                <motion.div 
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 blur-2xl"
+                  style={{ rotateX, rotateY }}
+                />
                 
                 {/* Main orb */}
-                <div className="absolute inset-8 rounded-full bg-gradient-to-br from-primary/30 via-card to-secondary/30 border border-primary/30 backdrop-blur-sm">
+                <motion.div 
+                  className="absolute inset-8 rounded-full bg-gradient-to-br from-primary/30 via-card to-secondary/30 border border-primary/30 backdrop-blur-sm cursor-pointer"
+                  style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+                  whileHover={{ scale: 1.02 }}
+                >
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center">
                       <Bot className="w-20 h-20 text-primary mx-auto mb-4" />
@@ -142,7 +168,7 @@ export default function Home() {
                       <p className="text-sm text-muted-foreground">Always Online</p>
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Floating stats cards */}
                 <motion.div 
