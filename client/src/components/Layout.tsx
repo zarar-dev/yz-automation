@@ -168,19 +168,20 @@ export function Footer() {
         <div>
           <h3 className="font-display font-bold mb-4">Services</h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a href="/services" className="hover:text-primary">AI Agents</a></li>
-            <li><a href="/services" className="hover:text-primary">Lead Automation</a></li>
-            <li><a href="/services" className="hover:text-primary">CRM Integration</a></li>
-            <li><a href="/services" className="hover:text-primary">Voice Synthesis</a></li>
+            <li><a href="/services" className="hover:text-primary">AI Automation</a></li>
+            <li><a href="/services" className="hover:text-primary">Web Development</a></li>
+            <li><a href="/services" className="hover:text-primary">Video Production</a></li>
+            <li><a href="/quote" className="hover:text-primary">Get a Quote</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 className="font-display font-bold mb-4">Company</h3>
+          <h3 className="font-display font-bold mb-4">Team</h3>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li><a href="/" className="hover:text-primary">Home</a></li>
             <li><a href="/portfolio" className="hover:text-primary">Portfolio</a></li>
             <li><a href="/zarar" className="hover:text-primary">Zarar</a></li>
+            <li><a href="/yusuf" className="hover:text-primary">Yusuf</a></li>
             <li><a href="/contact" className="hover:text-primary">Contact</a></li>
           </ul>
         </div>
