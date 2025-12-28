@@ -992,9 +992,40 @@ export default function Admin() {
               </Card>
             )}
 
+            {/* Static items currently on website */}
+            <Card className="bg-card border-lime-500/20 mb-6">
+              <CardHeader className="p-4 md:p-6">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-lime-500 animate-pulse" />
+                  <CardTitle className="text-lg">Currently on Website (Hardcoded)</CardTitle>
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">These are static items built into the site. Contact developer to modify.</p>
+              </CardHeader>
+              <CardContent className="p-4 md:p-6 space-y-3">
+                <div className="flex items-center gap-4 p-3 rounded-lg bg-lime-500/5 border border-lime-500/10">
+                  <Globe className="w-8 h-8 text-lime-400" />
+                  <div className="flex-1">
+                    <p className="font-bold text-sm">Elite Stitchez Website</p>
+                    <p className="text-xs text-muted-foreground">Full website for custom embroidery company</p>
+                  </div>
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-lime-500/20 text-lime-400">Web</span>
+                </div>
+                <div className="flex items-center gap-4 p-3 rounded-lg bg-lime-500/5 border border-lime-500/10">
+                  <Video className="w-8 h-8 text-lime-400" />
+                  <div className="flex-1">
+                    <p className="font-bold text-sm">Elite Stitchez Promo Video</p>
+                    <p className="text-xs text-muted-foreground">SaaS-style promotional video</p>
+                  </div>
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-lime-500/20 text-lime-400">Video</span>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Portfolios grouped by person */}
             <Card className="bg-card border-white/10">
               <CardHeader className="p-4 md:p-6">
-                <CardTitle>Your Projects ({portfolioItems.length})</CardTitle>
+                <CardTitle>Personal Portfolios</CardTitle>
+                <p className="text-xs text-muted-foreground mt-1">Manage portfolio items by person. Add projects for Zarar, Yusuf, or anyone else.</p>
               </CardHeader>
               <CardContent className="p-4 md:p-6">
                 {portfolioLoading ? (
@@ -1004,47 +1035,69 @@ export default function Admin() {
                 ) : portfolioItems.length === 0 ? (
                   <div className="text-center py-8 text-muted-foreground">
                     <Image className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                    <p>No portfolio items yet. Add your first project!</p>
+                    <p>No personal portfolios yet. Add your first project above!</p>
                   </div>
                 ) : (
-                  <div className="space-y-4">
-                    {portfolioItems.map(item => (
-                      <div key={item.id} className="flex items-center gap-4 p-4 rounded-lg bg-white/5 border border-white/5">
-                        <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                          {item.type === 'video' ? <Video className="w-6 h-6 text-primary" /> : <Globe className="w-6 h-6 text-primary" />}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-1">
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-400 font-medium">{item.clientName}</span>
+                  <div className="space-y-6">
+                    {/* Group by clientName */}
+                    {Object.entries(
+                      portfolioItems.reduce((acc, item) => {
+                        const name = item.clientName || 'Unknown';
+                        if (!acc[name]) acc[name] = [];
+                        acc[name].push(item);
+                        return acc;
+                      }, {} as Record<string, typeof portfolioItems>)
+                    ).map(([personName, items]) => (
+                      <div key={personName} className="border border-white/10 rounded-lg overflow-hidden">
+                        <div className="bg-fuchsia-500/10 px-4 py-3 flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-full bg-fuchsia-500/20 flex items-center justify-center text-fuchsia-400 font-bold text-lg">
+                              {personName.charAt(0).toUpperCase()}
+                            </div>
+                            <div>
+                              <p className="font-bold text-fuchsia-400">{personName}</p>
+                              <p className="text-xs text-muted-foreground">{items.length} project{items.length !== 1 ? 's' : ''}</p>
+                            </div>
                           </div>
-                          <p className="font-bold truncate">{item.title}</p>
-                          <p className="text-sm text-muted-foreground truncate">{item.description}</p>
-                          <div className="flex gap-2 mt-1">
-                            {item.tags?.map((tag, i) => (
-                              <span key={i} className="text-[10px] px-2 py-0.5 rounded bg-primary/10 text-primary">{tag}</span>
-                            ))}
-                          </div>
                         </div>
-                        <div className="flex gap-2 shrink-0">
-                          {(item.url || item.videoUrl) && (
-                            <Button variant="ghost" size="icon" asChild>
-                              <a href={item.url || item.videoUrl || ''} target="_blank" rel="noopener noreferrer">
-                                <ExternalLink className="w-4 h-4" />
-                              </a>
-                            </Button>
-                          )}
-                          <Button variant="ghost" size="icon" onClick={() => handleEditPortfolio(item)}>
-                            <Edit className="w-4 h-4" />
-                          </Button>
-                          <Button 
-                            variant="ghost" 
-                            size="icon" 
-                            className="text-destructive hover:text-destructive"
-                            onClick={() => deletePortfolioMutation.mutate(item.id)}
-                            disabled={deletePortfolioMutation.isPending}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
+                        <div className="p-4 space-y-3">
+                          {items.map(item => (
+                            <div key={item.id} className="flex items-center gap-4 p-3 rounded-lg bg-white/5 border border-white/5">
+                              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                                {item.type === 'video' ? <Video className="w-5 h-5 text-primary" /> : <Globe className="w-5 h-5 text-primary" />}
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <p className="font-bold text-sm truncate">{item.title}</p>
+                                <p className="text-xs text-muted-foreground truncate">{item.description}</p>
+                                <div className="flex gap-1 mt-1">
+                                  {item.tags?.slice(0, 3).map((tag, i) => (
+                                    <span key={i} className="text-[9px] px-1.5 py-0.5 rounded bg-primary/10 text-primary">{tag}</span>
+                                  ))}
+                                </div>
+                              </div>
+                              <div className="flex gap-1 shrink-0">
+                                {(item.url || item.videoUrl) && (
+                                  <Button variant="ghost" size="icon" className="h-8 w-8" asChild>
+                                    <a href={item.url || item.videoUrl || ''} target="_blank" rel="noopener noreferrer">
+                                      <ExternalLink className="w-3.5 h-3.5" />
+                                    </a>
+                                  </Button>
+                                )}
+                                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEditPortfolio(item)}>
+                                  <Edit className="w-3.5 h-3.5" />
+                                </Button>
+                                <Button 
+                                  variant="ghost" 
+                                  size="icon" 
+                                  className="h-8 w-8 text-destructive hover:text-destructive"
+                                  onClick={() => deletePortfolioMutation.mutate(item.id)}
+                                  disabled={deletePortfolioMutation.isPending}
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     ))}
