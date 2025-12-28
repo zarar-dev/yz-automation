@@ -94,7 +94,7 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
               {...(anim || { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, ease: "easeOut" } })}
             >
@@ -103,7 +103,7 @@ export default function Home() {
                 <span className="text-sm font-medium text-primary">AI-Powered Automation Agency</span>
               </div>
 
-              <h1 className="text-5xl md:text-8xl font-display font-bold leading-tight mb-8 tracking-tighter">
+              <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight mb-8 tracking-tighter">
                 Your 24/7 <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent drop-shadow-[0_0_20px_rgba(0,255,255,0.3)]">AI Sales Team.</span>
               </h1>
@@ -121,6 +121,74 @@ export default function Home() {
                     <Play className="mr-2 w-5 h-5" /> Watch Demo
                   </a>
                 </Button>
+              </div>
+            </motion.div>
+
+            {/* Visual Element - AI Agent Visualization */}
+            <motion.div
+              {...(anim || { initial: { opacity: 0, scale: 0.9 }, animate: { opacity: 1, scale: 1 }, transition: { duration: 0.7, delay: 0.2 } })}
+              className="hidden lg:block relative"
+            >
+              <div className="relative w-full aspect-square max-w-lg mx-auto">
+                {/* Outer glow ring */}
+                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 blur-2xl" />
+                
+                {/* Main orb */}
+                <div className="absolute inset-8 rounded-full bg-gradient-to-br from-primary/30 via-card to-secondary/30 border border-primary/30 backdrop-blur-sm">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="text-center">
+                      <Bot className="w-20 h-20 text-primary mx-auto mb-4" />
+                      <p className="text-lg font-display font-bold text-primary">AI Agent</p>
+                      <p className="text-sm text-muted-foreground">Always Online</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating stats cards */}
+                <motion.div 
+                  {...(anim || { initial: { opacity: 0, x: -20 }, animate: { opacity: 1, x: 0 }, transition: { delay: 0.5 } })}
+                  className="absolute -left-4 top-1/4 bg-card/90 backdrop-blur border border-primary/30 rounded-xl p-4 shadow-lg"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                      <Zap className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-primary">98%</p>
+                      <p className="text-xs text-muted-foreground">Response Rate</p>
+                    </div>
+                  </div>
+                </motion.div>
+
+                <motion.div 
+                  {...(anim || { initial: { opacity: 0, x: 20 }, animate: { opacity: 1, x: 0 }, transition: { delay: 0.7 } })}
+                  className="absolute -right-4 top-1/2 bg-card/90 backdrop-blur border border-secondary/30 rounded-xl p-4 shadow-lg"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center">
+                      <MessageSquare className="w-5 h-5 text-secondary" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-secondary">24/7</p>
+                      <p className="text-xs text-muted-foreground">Availability</p>
+                    </div>
+                  </div>
+                </motion.div>
+
+                <motion.div 
+                  {...(anim || { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.9 } })}
+                  className="absolute left-1/4 -bottom-4 bg-card/90 backdrop-blur border border-accent/30 rounded-xl p-4 shadow-lg"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center">
+                      <Rocket className="w-5 h-5 text-accent" />
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-accent">3x</p>
+                      <p className="text-xs text-muted-foreground">More Leads</p>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
             </motion.div>
           </div>
