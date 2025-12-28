@@ -1,17 +1,40 @@
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import { ExternalLink, Instagram, Mail } from "lucide-react";
+import { ExternalLink, Instagram, Mail, Video, Globe } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useQuery } from "@tanstack/react-query";
 import eliteStitchezImg from "@assets/image_1766814737091.png";
 
+interface PortfolioItem {
+  id: number;
+  clientName: string;
+  title: string;
+  description: string;
+  type: string;
+  url: string | null;
+  videoUrl: string | null;
+  imageUrl: string | null;
+  tags: string[] | null;
+}
+
 export default function ZararPortfolio() {
-  const projects = [
+  // Fetch Zarar's projects from database
+  const { data: allItems = [] } = useQuery<PortfolioItem[]>({
+    queryKey: ["/api/portfolio"],
+  });
+  
+  const dbProjects = allItems.filter(item => 
+    item.clientName?.toLowerCase() === 'zarar'
+  );
+
+  const staticProjects = [
     {
       title: "Elite Stitchez",
       url: "https://elitestitchez.ca",
       desc: "A personal project - built this website for a custom embroidery business from the ground up",
       tags: ["Web Design", "Personal Project"],
-      image: eliteStitchezImg
+      image: eliteStitchezImg,
+      type: "web"
     }
   ];
 
@@ -109,9 +132,10 @@ export default function ZararPortfolio() {
         >
           <h2 className="text-3xl font-display font-bold mb-8">Selected Work</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project, i) => (
+            {/* Static projects */}
+            {staticProjects.map((project, i) => (
               <motion.a
-                key={i}
+                key={`static-${i}`}
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -138,6 +162,57 @@ export default function ZararPortfolio() {
                     <p className="text-muted-foreground text-sm mb-4">{project.desc}</p>
                     <div className="flex flex-wrap gap-2">
                       {project.tags.map(tag => (
+                        <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              </motion.a>
+            ))}
+            
+            {/* Database projects for Zarar */}
+            {dbProjects.map((project, i) => (
+              <motion.a
+                key={`db-${project.id}`}
+                href={project.url || project.videoUrl || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7 + (staticProjects.length + i) * 0.1 }}
+                className="block group"
+                data-testid={`card-zarar-db-project-${project.id}`}
+              >
+                <Card className="h-full bg-card border-primary/20 hover:border-primary/50 transition-all overflow-hidden hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]">
+                  <div className="h-48 overflow-hidden relative">
+                    {project.type === 'video' && project.videoUrl ? (
+                      <video 
+                        src={project.videoUrl}
+                        className="w-full h-full object-cover"
+                        muted
+                        playsInline
+                      />
+                    ) : project.imageUrl ? (
+                      <img 
+                        src={project.imageUrl} 
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-primary/10">
+                        {project.type === 'video' ? <Video className="w-12 h-12 text-primary/50" /> : <Globe className="w-12 h-12 text-primary/50" />}
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="text-xl font-display font-bold group-hover:text-primary transition-colors">{project.title}</h3>
+                      <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags?.map(tag => (
                         <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
                       ))}
                     </div>
