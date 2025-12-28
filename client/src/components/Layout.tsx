@@ -16,18 +16,34 @@ const navLinks = [
 export function Navbar() {
   const [location] = useLocation();
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0 });
+  const [mobilePillStyle, setMobilePillStyle] = useState({ left: 0, width: 0 });
   const navRef = useRef<HTMLDivElement>(null);
+  const mobileNavRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const mobileLinkRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const activeIndex = navLinks.findIndex(link => link.href === location);
+    
+    // Desktop pill
     const activeLink = linkRefs.current[activeIndex];
     const nav = navRef.current;
-    
     if (activeLink && nav) {
       const navRect = nav.getBoundingClientRect();
       const linkRect = activeLink.getBoundingClientRect();
       setPillStyle({
+        left: linkRect.left - navRect.left,
+        width: linkRect.width,
+      });
+    }
+    
+    // Mobile pill
+    const mobileActiveLink = mobileLinkRefs.current[activeIndex];
+    const mobileNav = mobileNavRef.current;
+    if (mobileActiveLink && mobileNav) {
+      const navRect = mobileNav.getBoundingClientRect();
+      const linkRect = mobileActiveLink.getBoundingClientRect();
+      setMobilePillStyle({
         left: linkRect.left - navRect.left,
         width: linkRect.width,
       });
@@ -94,20 +110,31 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Bottom Nav - Floating Pill */}
+      {/* Mobile Bottom Nav - Floating Pill with Slider */}
       <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
-        <div className="flex items-center gap-1 bg-background/90 backdrop-blur-xl rounded-full px-2 py-2 border border-white/10 shadow-[0_0_30px_rgba(0,255,255,0.15)]">
-          {navLinks.map((link) => {
+        <div 
+          ref={mobileNavRef}
+          className="relative flex items-center gap-1 bg-background/90 backdrop-blur-xl rounded-full px-2 py-2 border border-white/10 shadow-[0_0_30px_rgba(0,255,255,0.15)]"
+        >
+          {/* Sliding indicator */}
+          <div
+            className="absolute h-12 bg-primary/20 border border-primary/40 rounded-full transition-all duration-300 ease-out shadow-[0_0_15px_rgba(0,255,255,0.3)]"
+            style={{
+              left: mobilePillStyle.left,
+              width: mobilePillStyle.width,
+            }}
+          />
+          
+          {navLinks.map((link, i) => {
             const Icon = link.icon;
             const isActive = location === link.href;
             return (
               <Link key={link.href} href={link.href}>
                 <div
+                  ref={el => { mobileLinkRefs.current[i] = el; }}
                   className={cn(
-                    "flex flex-col items-center justify-center w-14 h-12 rounded-full transition-all",
-                    isActive 
-                      ? "bg-primary/20 text-primary shadow-[0_0_15px_rgba(0,255,255,0.3)]" 
-                      : "text-muted-foreground"
+                    "relative z-10 flex flex-col items-center justify-center w-14 h-12 rounded-full transition-colors",
+                    isActive ? "text-primary" : "text-muted-foreground"
                   )}
                 >
                   <Icon className="w-5 h-5" />
