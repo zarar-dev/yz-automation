@@ -33,35 +33,62 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen pt-24 pb-20">
+      {/* Hero Section */}
+      <section className="relative py-16 mb-16 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-secondary/10" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-3xl opacity-30" />
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center max-w-3xl mx-auto"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 mb-6">
+              <div className="w-2 h-2 rounded-full bg-primary" />
+              <span className="text-sm font-medium text-primary">Our Work</span>
+            </div>
+            <h1 className="text-5xl md:text-7xl font-display font-bold mb-6">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-lime-400">Portfolio</span>
+            </h1>
+            <p className="text-xl text-muted-foreground">
+              A showcase of our work across video production, web development, and AI automation.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <h1 className="text-4xl md:text-6xl font-display font-bold mb-4">YZ Automation Portfolio</h1>
-          <p className="text-xl text-muted-foreground mb-12">
-            A showcase of our work across video production, web development, and AI automation.
-          </p>
-
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            {businessCategories.map((cat, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ delay: 0.1 + i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.2 } }}
-              >
-                <Card className="h-full bg-card border-primary/10 hover:border-primary/30 transition-colors text-center p-8">
-                  <div className="mb-6 p-4 rounded-xl bg-primary/10 w-fit mx-auto text-primary">
-                    {cat.icon}
-                  </div>
-                  <h3 className="text-xl font-display font-bold mb-2">{cat.title}</h3>
-                  <p className="text-muted-foreground text-sm">{cat.desc}</p>
-                </Card>
-              </motion.div>
-            ))}
+          <div className="grid md:grid-cols-3 gap-8 mb-20">
+            {businessCategories.map((cat, i) => {
+              const colors = [
+                { border: "border-cyan-500/30 hover:border-cyan-400", bg: "bg-cyan-500/20", text: "text-cyan-400" },
+                { border: "border-fuchsia-500/30 hover:border-fuchsia-400", bg: "bg-fuchsia-500/20", text: "text-fuchsia-400" },
+                { border: "border-lime-500/30 hover:border-lime-400", bg: "bg-lime-500/20", text: "text-lime-400" },
+              ][i];
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: 0.1 + i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  whileHover={{ y: -5, scale: 1.02, transition: { duration: 0.2 } }}
+                >
+                  <Card className={`h-full bg-card border ${colors.border} transition-all text-center p-8 hover:shadow-lg`}>
+                    <div className={`mb-6 p-4 rounded-xl ${colors.bg} w-fit mx-auto ${colors.text}`}>
+                      {cat.icon}
+                    </div>
+                    <h3 className={`text-xl font-display font-bold mb-2 ${colors.text}`}>{cat.title}</h3>
+                    <p className="text-muted-foreground text-sm">{cat.desc}</p>
+                  </Card>
+                </motion.div>
+              );
+            })}
           </div>
 
           <h2 className="text-2xl font-display font-bold mb-6">Video Production</h2>
