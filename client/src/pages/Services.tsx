@@ -10,21 +10,30 @@ export default function Services() {
       icon: <Phone className="w-8 h-8" />,
       desc: "Natural-sounding AI agents that handle inbound support and outbound sales calls 24/7.",
       features: ["24/7 Availability", "Natural Voice Synthesis", "CRM Sync", "Instant Qualification"],
-      gradient: "from-cyan-500/20 to-blue-500/20"
+      gradient: "from-cyan-500/30 to-cyan-400/10",
+      color: "text-cyan-400",
+      borderColor: "border-cyan-500/30 hover:border-cyan-400/60",
+      iconBg: "bg-cyan-500/20"
     },
     {
       title: "SaaS Promo Videos",
       icon: <Video className="w-8 h-8" />,
       desc: "Cinematic product trailers and high-fidelity motion graphics that make your SaaS look elite.",
       features: ["3D Animation", "Professional Scripting", "Pro Voiceovers", "UI Walkthroughs"],
-      gradient: "from-magenta-500/20 to-purple-500/20"
+      gradient: "from-fuchsia-500/30 to-pink-500/10",
+      color: "text-fuchsia-400",
+      borderColor: "border-fuchsia-500/30 hover:border-fuchsia-400/60",
+      iconBg: "bg-fuchsia-500/20"
     },
     {
       title: "Custom Web Development",
       icon: <Globe className="w-8 h-8" />,
       desc: "High-performance websites and platforms built for speed, conversion, and global scale.",
       features: ["React/Next.js", "Full-stack Apps", "SEO Optimization", "Lightning Fast"],
-      gradient: "from-lime-500/20 to-emerald-500/20"
+      gradient: "from-lime-500/30 to-green-500/10",
+      color: "text-lime-400",
+      borderColor: "border-lime-500/30 hover:border-lime-400/60",
+      iconBg: "bg-lime-500/20"
     }
   ];
 
@@ -79,16 +88,16 @@ export default function Services() {
                 className="group relative"
               >
                 <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-                <div className="relative p-10 rounded-3xl border border-white/10 bg-card hover:border-primary/50 transition-all duration-300 h-full flex flex-col">
-                  <div className="mb-8 p-4 rounded-2xl bg-primary/10 w-fit text-primary group-hover:scale-110 transition-transform">
+                <div className={`relative p-10 rounded-3xl border ${service.borderColor} bg-card transition-all duration-300 h-full flex flex-col`}>
+                  <div className={`mb-8 p-4 rounded-2xl ${service.iconBg} w-fit ${service.color} group-hover:scale-110 transition-transform`}>
                     {service.icon}
                   </div>
-                  <h3 className="text-3xl font-display font-bold mb-4">{service.title}</h3>
+                  <h3 className={`text-3xl font-display font-bold mb-4 ${service.color}`}>{service.title}</h3>
                   <p className="text-muted-foreground text-lg mb-8 leading-relaxed flex-grow">{service.desc}</p>
                   <ul className="space-y-4 mb-10">
                     {service.features.map((f) => (
                       <li key={f} className="flex items-center gap-3 text-sm font-medium">
-                        <CheckCircle2 className="w-5 h-5 text-primary" />
+                        <CheckCircle2 className={`w-5 h-5 ${service.color}`} />
                         {f}
                       </li>
                     ))}
@@ -142,7 +151,7 @@ export default function Services() {
           <div className="rounded-3xl bg-primary/10 p-12 md:p-20 text-center relative overflow-hidden group border border-primary/20">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 opacity-50" />
             <div className="relative z-10 max-w-3xl mx-auto">
-              <h2 className="text-4xl md:text-6xl font-display font-bold mb-8">Ready to dominate your market?</h2>
+              <h2 className="text-4xl md:text-6xl font-display font-bold mb-8">Ready to dominate your <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-lime-400">market</span>?</h2>
               <p className="text-xl text-muted-foreground mb-10">Get a custom quote for your project in less than 2 minutes.</p>
               <Button size="lg" className="rounded-full h-16 px-10 text-lg shadow-xl shadow-primary/25" asChild>
                 <Link href="/quote">Get Started Today <Zap className="ml-2 w-5 h-5" /></Link>
