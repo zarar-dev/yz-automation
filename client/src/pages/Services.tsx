@@ -142,7 +142,7 @@ export default function Services() {
           <div className="rounded-3xl bg-primary/10 p-12 md:p-20 text-center relative overflow-hidden group border border-primary/20">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 opacity-50" />
             <div className="relative z-10 max-w-3xl mx-auto">
-              <h2 className="text-4xl md:text-6xl font-display font-bold mb-8">Ready to dominate your market?</h2>
+              <h2 className="text-4xl md:text-6xl font-display font-bold mb-8">Ready to dominate your <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-lime-400">market</span>?</h2>
               <p className="text-xl text-muted-foreground mb-10">Get a custom quote for your project in less than 2 minutes.</p>
               <Button size="lg" className="rounded-full h-16 px-10 text-lg shadow-xl shadow-primary/25" asChild>
                 <Link href="/quote">Get Started Today <Zap className="ml-2 w-5 h-5" /></Link>
