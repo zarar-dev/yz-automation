@@ -9,11 +9,11 @@ import { ChevronDown, ChevronRight, Check, Sparkles, Zap, Globe, Video, Bot, Pho
 import { useMutation } from "@tanstack/react-query";
 
 const services = [
-  { id: "voice-agents", name: "AI Voice Agents", icon: Phone, desc: "Automated phone calls & customer support", price: "Starting at $500/mo" },
-  { id: "lead-automation", name: "Lead Automation", icon: Zap, desc: "Capture & nurture leads automatically", price: "Starting at $300/mo" },
-  { id: "web-development", name: "Web Development", icon: Globe, desc: "Custom websites & web applications", price: "Starting at $2,000" },
-  { id: "video-production", name: "SaaS Promo Videos", icon: Video, desc: "Professional promotional videos", price: "Starting at $1,500" },
-  { id: "custom-automation", name: "Custom Automation", icon: Bot, desc: "Tailored automation solutions", price: "Custom pricing" },
+  { id: "voice-agents", name: "AI Voice Agents", icon: Phone, desc: "Automated phone calls & customer support", price: "Starting at $99/mo" },
+  { id: "lead-automation", name: "Lead Automation", icon: Zap, desc: "Capture & nurture leads automatically", price: "Starting at $49/mo" },
+  { id: "web-development", name: "Web Development", icon: Globe, desc: "Custom websites & web applications", price: "Starting at $299" },
+  { id: "video-production", name: "SaaS Promo Videos", icon: Video, desc: "Professional promotional videos", price: "Starting at $199" },
+  { id: "custom-automation", name: "Custom Automation", icon: Bot, desc: "Tailored automation solutions", price: "Starting at $99" },
 ];
 
 interface QuoteForm {
@@ -91,11 +91,11 @@ export default function Quote() {
     form.services.forEach(s => {
       const service = services.find(sv => sv.id === s);
       if (service) {
-        if (s === 'voice-agents') { min += 500; max += 1500; }
-        if (s === 'lead-automation') { min += 300; max += 800; }
-        if (s === 'web-development') { min += 2000; max += 5000; }
-        if (s === 'video-production') { min += 1500; max += 3500; }
-        if (s === 'custom-automation') { min += 1000; max += 3000; }
+        if (s === 'voice-agents') { min += 99; max += 299; }
+        if (s === 'lead-automation') { min += 49; max += 149; }
+        if (s === 'web-development') { min += 299; max += 999; }
+        if (s === 'video-production') { min += 199; max += 599; }
+        if (s === 'custom-automation') { min += 99; max += 499; }
       }
     });
 
