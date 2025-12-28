@@ -189,6 +189,18 @@ export default function Admin() {
     memo: '',
   });
   const [showInvoiceForm, setShowInvoiceForm] = useState(false);
+  
+  const [showPortfolioForm, setShowPortfolioForm] = useState(false);
+  const [portfolioForm, setPortfolioForm] = useState({
+    title: '',
+    description: '',
+    type: 'web' as 'web' | 'video',
+    url: '',
+    videoUrl: '',
+    imageUrl: '',
+    tags: '',
+  });
+  const [editingPortfolioId, setEditingPortfolioId] = useState<number | null>(null);
 
   const queryClient = useQueryClient();
   const visitorStats = useVisitorStats();
@@ -206,6 +218,69 @@ export default function Admin() {
   const { data: invoices = [], isLoading: invoicesLoading } = useQuery<Invoice[]>({
     queryKey: ["/api/stripe/invoices"],
     refetchInterval: 60000,
+  });
+
+  interface PortfolioItem {
+    id: number;
+    title: string;
+    description: string;
+    type: string;
+    url: string | null;
+    videoUrl: string | null;
+    imageUrl: string | null;
+    tags: string[] | null;
+    createdAt: string;
+  }
+
+  const { data: portfolioItems = [], isLoading: portfolioLoading } = useQuery<PortfolioItem[]>({
+    queryKey: ["/api/portfolio"],
+  });
+
+  const createPortfolioMutation = useMutation({
+    mutationFn: async (data: any) => {
+      const res = await fetch('/api/portfolio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error((await res.json()).message);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/portfolio"] });
+      setShowPortfolioForm(false);
+      setPortfolioForm({ title: '', description: '', type: 'web', url: '', videoUrl: '', imageUrl: '', tags: '' });
+      setEditingPortfolioId(null);
+    },
+  });
+
+  const updatePortfolioMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: number; data: any }) => {
+      const res = await fetch(`/api/portfolio/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error((await res.json()).message);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/portfolio"] });
+      setShowPortfolioForm(false);
+      setPortfolioForm({ title: '', description: '', type: 'web', url: '', videoUrl: '', imageUrl: '', tags: '' });
+      setEditingPortfolioId(null);
+    },
+  });
+
+  const deletePortfolioMutation = useMutation({
+    mutationFn: async (id: number) => {
+      const res = await fetch(`/api/portfolio/${id}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error((await res.json()).message);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/portfolio"] });
+    },
   });
 
   const createInvoiceMutation = useMutation({
@@ -761,6 +836,206 @@ export default function Admin() {
               </div>
             </CardContent>
           </Card>
+        );
+      case "portfolio":
+        const handlePortfolioSubmit = () => {
+          const data = {
+            title: portfolioForm.title,
+            description: portfolioForm.description,
+            type: portfolioForm.type,
+            url: portfolioForm.type === 'web' ? portfolioForm.url : null,
+            videoUrl: portfolioForm.type === 'video' ? portfolioForm.videoUrl : null,
+            imageUrl: portfolioForm.imageUrl || null,
+            tags: portfolioForm.tags ? portfolioForm.tags.split(',').map(t => t.trim()).filter(Boolean) : [],
+          };
+          if (editingPortfolioId) {
+            updatePortfolioMutation.mutate({ id: editingPortfolioId, data });
+          } else {
+            createPortfolioMutation.mutate(data);
+          }
+        };
+        
+        const handleEditPortfolio = (item: PortfolioItem) => {
+          setPortfolioForm({
+            title: item.title,
+            description: item.description,
+            type: item.type as 'web' | 'video',
+            url: item.url || '',
+            videoUrl: item.videoUrl || '',
+            imageUrl: item.imageUrl || '',
+            tags: item.tags?.join(', ') || '',
+          });
+          setEditingPortfolioId(item.id);
+          setShowPortfolioForm(true);
+        };
+
+        return (
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div>
+                <h1 className="text-2xl md:text-3xl font-display font-bold mb-2">Portfolio Management</h1>
+                <p className="text-sm text-muted-foreground">Add and manage your portfolio items. These will display on the website.</p>
+              </div>
+              <Button onClick={() => { setShowPortfolioForm(true); setEditingPortfolioId(null); setPortfolioForm({ title: '', description: '', type: 'web', url: '', videoUrl: '', imageUrl: '', tags: '' }); }}>
+                <Plus className="w-4 h-4 mr-2" /> Add Project
+              </Button>
+            </div>
+
+            {showPortfolioForm && (
+              <Card className="bg-card border-primary/20">
+                <CardHeader className="p-4 md:p-6">
+                  <CardTitle>{editingPortfolioId ? 'Edit Project' : 'Add New Project'}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 p-4 md:p-6">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label>Title</Label>
+                      <Input
+                        value={portfolioForm.title}
+                        onChange={e => setPortfolioForm({ ...portfolioForm, title: e.target.value })}
+                        placeholder="Project title"
+                        className="bg-white/5 border-white/10"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Type</Label>
+                      <div className="flex gap-2">
+                        <Button
+                          type="button"
+                          variant={portfolioForm.type === 'web' ? 'default' : 'outline'}
+                          onClick={() => setPortfolioForm({ ...portfolioForm, type: 'web' })}
+                          className="flex-1"
+                        >
+                          <Globe className="w-4 h-4 mr-2" /> Website
+                        </Button>
+                        <Button
+                          type="button"
+                          variant={portfolioForm.type === 'video' ? 'default' : 'outline'}
+                          onClick={() => setPortfolioForm({ ...portfolioForm, type: 'video' })}
+                          className="flex-1"
+                        >
+                          <Video className="w-4 h-4 mr-2" /> Video
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Description</Label>
+                    <Textarea
+                      value={portfolioForm.description}
+                      onChange={e => setPortfolioForm({ ...portfolioForm, description: e.target.value })}
+                      placeholder="Brief description of the project"
+                      className="bg-white/5 border-white/10"
+                    />
+                  </div>
+                  {portfolioForm.type === 'web' ? (
+                    <div className="space-y-2">
+                      <Label>Website URL</Label>
+                      <Input
+                        value={portfolioForm.url}
+                        onChange={e => setPortfolioForm({ ...portfolioForm, url: e.target.value })}
+                        placeholder="https://example.com"
+                        className="bg-white/5 border-white/10"
+                      />
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <Label>Video URL</Label>
+                      <Input
+                        value={portfolioForm.videoUrl}
+                        onChange={e => setPortfolioForm({ ...portfolioForm, videoUrl: e.target.value })}
+                        placeholder="https://... (video file URL)"
+                        className="bg-white/5 border-white/10"
+                      />
+                    </div>
+                  )}
+                  <div className="space-y-2">
+                    <Label>Image URL (optional)</Label>
+                    <Input
+                      value={portfolioForm.imageUrl}
+                      onChange={e => setPortfolioForm({ ...portfolioForm, imageUrl: e.target.value })}
+                      placeholder="https://... (thumbnail image)"
+                      className="bg-white/5 border-white/10"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Tags (comma separated)</Label>
+                    <Input
+                      value={portfolioForm.tags}
+                      onChange={e => setPortfolioForm({ ...portfolioForm, tags: e.target.value })}
+                      placeholder="React, Tailwind, AI"
+                      className="bg-white/5 border-white/10"
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    <Button onClick={handlePortfolioSubmit} disabled={createPortfolioMutation.isPending || updatePortfolioMutation.isPending}>
+                      {(createPortfolioMutation.isPending || updatePortfolioMutation.isPending) && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                      {editingPortfolioId ? 'Update Project' : 'Add Project'}
+                    </Button>
+                    <Button variant="outline" onClick={() => { setShowPortfolioForm(false); setEditingPortfolioId(null); }}>Cancel</Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            <Card className="bg-card border-white/10">
+              <CardHeader className="p-4 md:p-6">
+                <CardTitle>Your Projects ({portfolioItems.length})</CardTitle>
+              </CardHeader>
+              <CardContent className="p-4 md:p-6">
+                {portfolioLoading ? (
+                  <div className="flex items-center justify-center py-8">
+                    <Loader2 className="w-6 h-6 animate-spin text-primary" />
+                  </div>
+                ) : portfolioItems.length === 0 ? (
+                  <div className="text-center py-8 text-muted-foreground">
+                    <Image className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                    <p>No portfolio items yet. Add your first project!</p>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {portfolioItems.map(item => (
+                      <div key={item.id} className="flex items-center gap-4 p-4 rounded-lg bg-white/5 border border-white/5">
+                        <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                          {item.type === 'video' ? <Video className="w-6 h-6 text-primary" /> : <Globe className="w-6 h-6 text-primary" />}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-bold truncate">{item.title}</p>
+                          <p className="text-sm text-muted-foreground truncate">{item.description}</p>
+                          <div className="flex gap-2 mt-1">
+                            {item.tags?.map((tag, i) => (
+                              <span key={i} className="text-[10px] px-2 py-0.5 rounded bg-primary/10 text-primary">{tag}</span>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="flex gap-2 shrink-0">
+                          {(item.url || item.videoUrl) && (
+                            <Button variant="ghost" size="icon" asChild>
+                              <a href={item.url || item.videoUrl || ''} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="w-4 h-4" />
+                              </a>
+                            </Button>
+                          )}
+                          <Button variant="ghost" size="icon" onClick={() => handleEditPortfolio(item)}>
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                          <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            className="text-destructive hover:text-destructive"
+                            onClick={() => deletePortfolioMutation.mutate(item.id)}
+                            disabled={deletePortfolioMutation.isPending}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </div>
         );
       case "settings":
         return (

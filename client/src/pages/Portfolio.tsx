@@ -1,11 +1,30 @@
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import { Clock, Video, Globe, Bot, ExternalLink, Play } from "lucide-react";
+import { Clock, Video, Globe, Bot, ExternalLink, Play, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useQuery } from "@tanstack/react-query";
 import eliteStitchezImg from "@assets/image_1766814737091.png";
 import eliteStitchezVideo from "@assets/elite_stitchez_video_1_1766815865009.MP4";
 
+interface PortfolioItem {
+  id: number;
+  title: string;
+  description: string;
+  type: string;
+  url: string | null;
+  videoUrl: string | null;
+  imageUrl: string | null;
+  tags: string[] | null;
+  createdAt: string;
+}
+
 export default function Portfolio() {
+  const { data: dbPortfolioItems = [], isLoading } = useQuery<PortfolioItem[]>({
+    queryKey: ["/api/portfolio"],
+  });
+
+  const dbVideoProjects = dbPortfolioItems.filter(item => item.type === 'video');
+  const dbWebProjects = dbPortfolioItems.filter(item => item.type === 'web');
   const businessCategories = [
     { icon: <Video className="w-8 h-8" />, title: "Video Production", desc: "SaaS promos, product demos, and cinematic trailers" },
     { icon: <Globe className="w-8 h-8" />, title: "Web Development", desc: "Custom websites and web applications" },
@@ -75,7 +94,7 @@ export default function Portfolio() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             {videoProjects.map((project, i) => (
               <motion.div
-                key={i}
+                key={`static-video-${i}`}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-50px" }}
@@ -109,13 +128,57 @@ export default function Portfolio() {
                 </Card>
               </motion.div>
             ))}
+            {dbVideoProjects.map((project, i) => (
+              <motion.div
+                key={`db-video-${project.id}`}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ delay: 0.3 + (videoProjects.length + i) * 0.1, duration: 0.6 }}
+                className="group"
+                data-testid={`card-db-video-project-${project.id}`}
+              >
+                <Card className="h-full bg-card border-white/10 hover:border-primary/30 transition-all overflow-hidden">
+                  <div className="aspect-video overflow-hidden relative bg-black">
+                    {project.videoUrl ? (
+                      <video 
+                        src={project.videoUrl}
+                        className="w-full h-full object-contain"
+                        controls
+                        playsInline
+                        preload="auto"
+                        muted
+                      />
+                    ) : project.imageUrl ? (
+                      <img src={project.imageUrl} alt={project.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-primary/10">
+                        <Video className="w-12 h-12 text-primary/50" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="text-xl font-display font-bold group-hover:text-primary transition-colors">{project.title}</h3>
+                      <Play className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags?.map(tag => (
+                        <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
           </div>
 
           <h2 className="text-2xl font-display font-bold mb-6">Web Development</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             {businessProjects.map((project, i) => (
               <motion.a
-                key={i}
+                key={`static-web-${i}`}
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -143,6 +206,49 @@ export default function Portfolio() {
                     <p className="text-muted-foreground text-sm mb-4">{project.desc}</p>
                     <div className="flex flex-wrap gap-2">
                       {project.tags.map(tag => (
+                        <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              </motion.a>
+            ))}
+            {dbWebProjects.map((project, i) => (
+              <motion.a
+                key={`db-web-${project.id}`}
+                href={project.url || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ delay: 0.4 + (businessProjects.length + i) * 0.1, duration: 0.6 }}
+                className="block group"
+                data-testid={`card-db-web-project-${project.id}`}
+              >
+                <Card className="h-full bg-card border-white/10 hover:border-primary/30 transition-all overflow-hidden">
+                  <div className="h-48 overflow-hidden relative">
+                    {project.imageUrl ? (
+                      <img 
+                        src={project.imageUrl} 
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-primary/10">
+                        <Globe className="w-12 h-12 text-primary/50" />
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-start justify-between mb-2">
+                      <h3 className="text-xl font-display font-bold group-hover:text-primary transition-colors">{project.title}</h3>
+                      <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                    <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags?.map(tag => (
                         <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
                       ))}
                     </div>
