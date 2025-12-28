@@ -93,7 +93,7 @@ export default function Services() {
                       </li>
                     ))}
                   </ul>
-                  <Button variant="outline" className="w-full rounded-xl border-primary/30 hover:bg-primary/20 hover:border-primary hover:text-primary transition-all" asChild>
+                  <Button variant="outline" className="w-full rounded-xl border-primary/30 group-hover:bg-primary/20 group-hover:border-primary group-hover:text-primary transition-all" asChild>
                     <Link href="/quote">Learn More</Link>
                   </Button>
                 </div>
