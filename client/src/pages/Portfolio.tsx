@@ -91,8 +91,12 @@ export default function Portfolio() {
             })}
           </div>
 
-          <h2 className="text-2xl font-display font-bold mb-6">Video Production</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          <div className="flex items-center gap-4 mb-8">
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-fuchsia-500/50 to-transparent" />
+            <h2 className="text-3xl font-display font-bold text-fuchsia-400">Video Production</h2>
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-fuchsia-500/50 to-transparent" />
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {videoProjects.map((project, i) => (
               <motion.div
                 key={i}
@@ -103,7 +107,7 @@ export default function Portfolio() {
                 className="group"
                 data-testid={`card-video-project-${i}`}
               >
-                <Card className="h-full bg-card border-white/10 hover:border-secondary/50 transition-all overflow-hidden hover:shadow-[0_0_30px_rgba(255,0,255,0.1)]">
+                <Card className="h-full bg-card border-fuchsia-500/20 hover:border-fuchsia-400/60 transition-all overflow-hidden hover:shadow-[0_0_40px_rgba(255,0,255,0.2)]">
                   <div className="aspect-video overflow-hidden relative bg-black">
                     <video 
                       src={project.video}
@@ -116,8 +120,8 @@ export default function Portfolio() {
                   </div>
                   <div className="p-6">
                     <div className="flex items-start justify-between mb-2">
-                      <h3 className="text-xl font-display font-bold group-hover:text-secondary transition-colors">{project.title}</h3>
-                      <Play className="w-5 h-5 text-muted-foreground group-hover:text-secondary transition-colors" />
+                      <h3 className="text-xl font-display font-bold text-fuchsia-400">{project.title}</h3>
+                      <Play className="w-5 h-5 text-fuchsia-400" />
                     </div>
                     <p className="text-muted-foreground text-sm mb-4">{project.desc}</p>
                     <div className="flex flex-wrap gap-2">
@@ -131,8 +135,12 @@ export default function Portfolio() {
             ))}
           </div>
 
-          <h2 className="text-2xl font-display font-bold mb-6">Web Development</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          <div className="flex items-center gap-4 mb-8">
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
+            <h2 className="text-3xl font-display font-bold text-cyan-400">Web Development</h2>
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {businessProjects.map((project, i) => (
               <motion.a
                 key={i}
@@ -146,7 +154,7 @@ export default function Portfolio() {
                 className="block group"
                 data-testid={`card-business-project-${i}`}
               >
-                <Card className="h-full bg-card border-white/10 hover:border-primary/50 transition-all overflow-hidden hover:shadow-[0_0_30px_rgba(0,255,255,0.1)]">
+                <Card className="h-full bg-card border-cyan-500/20 hover:border-cyan-400/60 transition-all overflow-hidden hover:shadow-[0_0_40px_rgba(0,255,255,0.2)]">
                   <div className="h-48 overflow-hidden relative">
                     <img 
                       src={project.image} 
@@ -157,8 +165,8 @@ export default function Portfolio() {
                   </div>
                   <div className="p-6">
                     <div className="flex items-start justify-between mb-2">
-                      <h3 className="text-xl font-display font-bold group-hover:text-primary transition-colors">{project.title}</h3>
-                      <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                      <h3 className="text-xl font-display font-bold text-cyan-400">{project.title}</h3>
+                      <ExternalLink className="w-5 h-5 text-cyan-400" />
                     </div>
                     <p className="text-muted-foreground text-sm mb-4">{project.desc}</p>
                     <div className="flex flex-wrap gap-2">
@@ -172,12 +180,19 @@ export default function Portfolio() {
             ))}
           </div>
 
-          <div className="rounded-2xl border border-white/5 bg-card/30 p-12 text-center">
-            <Clock className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-2xl font-display font-bold mb-2">More Projects Coming Soon</h3>
-            <p className="text-muted-foreground max-w-md mx-auto mb-6">
-              We're currently curating more of our best work to showcase here.
-            </p>
+          <div className="rounded-3xl border border-lime-500/20 bg-gradient-to-br from-lime-500/5 to-cyan-500/5 p-12 text-center relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 via-fuchsia-500/5 to-lime-500/5" />
+            <div className="relative z-10">
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500/20 via-fuchsia-500/20 to-lime-500/20 flex items-center justify-center mx-auto mb-6">
+                <Clock className="w-10 h-10 text-lime-400" />
+              </div>
+              <h3 className="text-3xl font-display font-bold mb-3">
+                More <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-lime-400">Projects</span> Coming Soon
+              </h3>
+              <p className="text-muted-foreground max-w-md mx-auto mb-8">
+                We're currently curating more of our best work to showcase here.
+              </p>
+            </div>
             <a 
               href="https://www.instagram.com/yz_automation" 
               target="_blank" 
