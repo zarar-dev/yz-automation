@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Lock, Rocket, LayoutDashboard, Users, MessageSquare, Phone, Settings, LogOut, Menu, X, BarChart3, CreditCard, Eye, Globe, Send, DollarSign, FileText, Plus, Loader2 } from "lucide-react";
+import { Lock, Rocket, LayoutDashboard, Users, MessageSquare, Phone, Settings, LogOut, Menu, X, BarChart3, CreditCard, Eye, Globe, Send, DollarSign, FileText, Plus, Loader2, Image, Trash2, Edit, Video, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid, BarChart, Bar } from "recharts";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -19,6 +19,7 @@ function AdminLayout({ children, activeTab, setActiveTab }: { children: React.Re
     { id: "dashboard", label: "Dashboard", icon: <LayoutDashboard className="w-4 h-4" /> },
     { id: "analytics", label: "Live Analytics", icon: <Eye className="w-4 h-4" /> },
     { id: "invoicing", label: "Invoicing", icon: <CreditCard className="w-4 h-4" /> },
+    { id: "portfolio", label: "Portfolio", icon: <Image className="w-4 h-4" /> },
     { id: "leads", label: "Leads", icon: <Users className="w-4 h-4" /> },
     { id: "calls", label: "Call Logs", icon: <Phone className="w-4 h-4" /> },
     { id: "transcripts", label: "Transcripts", icon: <MessageSquare className="w-4 h-4" /> },

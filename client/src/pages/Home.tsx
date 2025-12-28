@@ -124,7 +124,7 @@ export default function Home() {
                 Your 24/7 <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent drop-shadow-[0_0_20px_rgba(0,255,255,0.3)]">AI Sales Team.</span>
               </h1>
-              <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-2xl leading-relaxed">
+              <p className="md:text-2xl text-muted-foreground mb-12 max-w-2xl text-[19px]">
                 Never miss a lead again. Our AI voice agents answer calls, qualify prospects, and book appointments while you focus on closing deals.
               </p>
               <div className="flex flex-col sm:flex-row gap-6">
@@ -220,7 +220,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Demo Video Section */}
       <section id="demo" className="py-24 border-t border-primary/10">
         <div className="container mx-auto px-4">
@@ -262,7 +261,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
       {/* Stats Section */}
       <section className="py-20 border-t border-primary/10">
         <div className="container mx-auto px-4">
@@ -296,7 +294,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
       {/* AI Demo Section */}
       <section className="py-24 bg-card/50 border-y border-primary/10">
         <div className="container mx-auto px-4">
@@ -359,7 +356,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Services Grid */}
       <section className="py-24 bg-background relative z-10">
         <div className="container mx-auto px-4">
@@ -435,7 +431,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* How It Works */}
       <section className="py-24 border-t border-primary/10">
         <div className="container mx-auto px-4">
@@ -474,7 +469,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* CTA Section */}
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-secondary/10 to-accent/10" />
