@@ -2,21 +2,38 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Instagram, Mail } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import logoImg from "@assets/image_1766816657278.png";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0 });
+  const navRef = useRef<HTMLDivElement>(null);
+  const linkRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const links = [
     { href: "/", label: "Home" },
     { href: "/services", label: "Services" },
-    { href: "/quote", label: "Get a Quote" },
+    { href: "/quote", label: "Quote" },
     { href: "/portfolio", label: "Portfolio" },
     { href: "/contact", label: "Contact" },
-    { href: "/admin", label: "Admin Panel" },
   ];
+
+  useEffect(() => {
+    const activeIndex = links.findIndex(link => link.href === location);
+    const activeLink = linkRefs.current[activeIndex];
+    const nav = navRef.current;
+    
+    if (activeLink && nav) {
+      const navRect = nav.getBoundingClientRect();
+      const linkRect = activeLink.getBoundingClientRect();
+      setPillStyle({
+        left: linkRect.left - navRect.left,
+        width: linkRect.width,
+      });
+    }
+  }, [location]);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
@@ -37,24 +54,40 @@ export function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href}>
-              <div
-                className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary cursor-pointer",
-                  location === link.href ? "text-primary" : "text-muted-foreground"
-                )}
-              >
-                {link.label}
-              </div>
-            </Link>
-          ))}
-          <Link href="/quote">
-            <Button variant="default" size="sm" className="font-display">
-              Get Started
-            </Button>
+        {/* Desktop Nav - Pill Style */}
+        <div className="hidden md:flex items-center gap-4">
+          <div 
+            ref={navRef}
+            className="relative flex items-center bg-white/5 rounded-full p-1 border border-white/10"
+          >
+            {/* Sliding pill indicator */}
+            <div
+              className="absolute h-[calc(100%-8px)] bg-primary/20 border border-primary/40 rounded-full transition-all duration-300 ease-out"
+              style={{
+                left: pillStyle.left,
+                width: pillStyle.width,
+              }}
+            />
+            
+            {links.map((link, i) => (
+              <Link key={link.href} href={link.href}>
+                <div
+                  ref={el => linkRefs.current[i] = el}
+                  className={cn(
+                    "relative z-10 px-4 py-2 text-sm font-medium transition-colors cursor-pointer rounded-full",
+                    location === link.href ? "text-primary" : "text-muted-foreground hover:text-white"
+                  )}
+                >
+                  {link.label}
+                </div>
+              </Link>
+            ))}
+          </div>
+          
+          <Link href="/admin">
+            <div className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer px-3">
+              Admin
+            </div>
           </Link>
         </div>
 
@@ -89,20 +122,22 @@ export function Navbar() {
 
       {/* Mobile Nav */}
       {isOpen && (
-        <div className="md:hidden absolute top-16 left-0 right-0 bg-background border-b border-white/5 p-4 flex flex-col gap-4 animate-in slide-in-from-top-2">
-          {links.map((link) => (
+        <div className="md:hidden absolute top-16 left-0 right-0 bg-background border-b border-white/5 p-4 flex flex-col gap-2 animate-in slide-in-from-top-2">
+          {[...links, { href: "/admin", label: "Admin" }].map((link) => (
             <Link key={link.href} href={link.href}>
               <div
-                className="block text-sm font-medium p-2 hover:bg-white/5 rounded-md cursor-pointer"
+                className={cn(
+                  "block text-sm font-medium p-3 rounded-lg cursor-pointer transition-colors",
+                  location === link.href 
+                    ? "bg-primary/20 text-primary border border-primary/30" 
+                    : "hover:bg-white/5"
+                )}
                 onClick={() => setIsOpen(false)}
               >
                 {link.label}
               </div>
             </Link>
           ))}
-          <Link href="/quote">
-            <Button className="w-full" onClick={() => setIsOpen(false)}>Get Started</Button>
-          </Link>
         </div>
       )}
     </nav>
