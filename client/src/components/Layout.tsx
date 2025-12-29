@@ -54,25 +54,9 @@ export function Navbar() {
     <>
       {/* Top Header - Desktop only */}
       <nav className="hidden md:block fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link href="/">
-            <div className="flex items-center gap-3 cursor-pointer group transition-all duration-300 hover:opacity-90">
-              <div className="relative">
-                <img 
-                  src={logoImg} 
-                  alt="YZ Automation" 
-                  className="h-11 w-auto drop-shadow-[0_0_8px_rgba(0,255,255,0.5)] group-hover:drop-shadow-[0_0_12px_rgba(0,255,255,0.7)] transition-all duration-300"
-                />
-              </div>
-              <span className="font-display font-bold text-xl tracking-wide uppercase">
-                <span className="text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.5)]">YZ</span>
-                <span className="text-white/90 ml-1">Automation</span>
-              </span>
-            </div>
-          </Link>
-
-          {/* Desktop Nav - Pill Style */}
-          <div className="hidden md:flex items-center gap-4">
+        <div className="container mx-auto px-4 h-16 flex items-center justify-center">
+          {/* Desktop Nav - Pill Style - Centered */}
+          <div className="flex items-center gap-4">
             <div 
               ref={navRef}
               className="relative flex items-center bg-white/5 rounded-full p-1 border border-white/10"
