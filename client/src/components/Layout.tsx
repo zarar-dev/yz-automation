@@ -72,11 +72,11 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Centered Nav - No background */}
+          {/* Centered Nav - Pill Style */}
           <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-4">
             <div 
               ref={navRef}
-              className="relative flex items-center"
+              className="relative flex items-center bg-white/5 rounded-full p-1 border border-white/10"
             >
               {/* Sliding pill indicator */}
               <div
