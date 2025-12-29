@@ -52,8 +52,8 @@ export function Navbar() {
 
   return (
     <>
-      {/* Top Header */}
-      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
+      {/* Top Header - Desktop only */}
+      <nav className="hidden md:block fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/">
             <div className="flex items-center gap-3 cursor-pointer group transition-all duration-300 hover:opacity-90">
