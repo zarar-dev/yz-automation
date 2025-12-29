@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot, Cpu, MessageSquare, Zap, Rocket, LayoutDashboard, Play } from "lucide-react";
 import { useRef, useEffect, useState, useContext } from "react";
 import { InstagramContext, ReduceMotionContext } from "@/App";
+import saasPromoVideo from "@assets/generated_videos/saas_ai_automation_promo_video.mp4";
 
 const noAnimation = {
   initial: { opacity: 1, y: 0, x: 0, scale: 1 },
@@ -248,15 +249,17 @@ export default function Home() {
             viewport={{ once: true }}
             className="max-w-4xl mx-auto"
           >
-            <div className="aspect-video rounded-2xl bg-card border border-primary/20 flex items-center justify-center relative overflow-hidden group cursor-pointer hover:border-primary/50 transition-all">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5" />
-              <div className="relative z-10 text-center">
-                <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/30 group-hover:scale-110 transition-all">
-                  <Play className="w-8 h-8 text-primary ml-1" />
-                </div>
-                <p className="text-muted-foreground">Click to play demo video</p>
-                <p className="text-xs text-muted-foreground/60 mt-2">Video coming soon</p>
-              </div>
+            <div className="aspect-video rounded-2xl bg-card border border-primary/20 relative overflow-hidden hover:border-primary/50 transition-all shadow-[0_0_50px_rgba(0,255,255,0.1)]">
+              <video 
+                src={saasPromoVideo}
+                controls
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover"
+                data-testid="video-demo"
+              />
             </div>
           </motion.div>
         </div>
