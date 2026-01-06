@@ -128,16 +128,20 @@ export default function Home() {
                 Never miss a lead again. Our AI voice agents answer calls, qualify prospects, and book appointments while you focus on closing deals.
               </p>
               <div className="flex flex-col sm:flex-row gap-6">
-                <Button size="lg" className="text-lg px-10 h-16 font-display rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_30px_rgba(0,255,255,0.3)]" asChild>
-                <a href="/services">
-                  Get Started <ArrowRight className="ml-2 w-5 h-5" />
-                </a>
-              </Button>
-                <Button size="lg" variant="outline" className="text-lg px-10 h-16 font-display rounded-full border-primary/30 hover:bg-primary/10 hover:border-primary" asChild>
-                  <a href="#demo">
-                    <Play className="mr-2 w-5 h-5" /> Watch Demo
-                  </a>
-                </Button>
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
+                  <Button size="lg" className="text-lg px-10 h-16 font-display rounded-full bg-primary text-primary-foreground shadow-[0_0_30px_rgba(0,255,255,0.3)] hover:shadow-[0_0_50px_rgba(0,255,255,0.5)] transition-shadow duration-300" asChild>
+                    <a href="/services">
+                      Get Started <ArrowRight className="ml-2 w-5 h-5" />
+                    </a>
+                  </Button>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
+                  <Button size="lg" variant="outline" className="text-lg px-10 h-16 font-display rounded-full border-primary/30 hover:bg-primary/10 hover:border-primary transition-all duration-300" asChild>
+                    <a href="#demo">
+                      <Play className="mr-2 w-5 h-5" /> Watch Demo
+                    </a>
+                  </Button>
+                </motion.div>
               </div>
             </motion.div>
 
@@ -447,9 +451,10 @@ export default function Home() {
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -8, scale: 1.02 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group p-8 rounded-2xl bg-card border border-primary/10 hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,255,255,0.1)] relative overflow-hidden"
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="group p-8 rounded-2xl bg-card border border-primary/10 hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,255,255,0.15)] relative overflow-hidden cursor-pointer"
               >
                 <div className="absolute -top-4 -left-2 text-8xl font-display font-bold text-primary/10 group-hover:text-primary/20 transition-colors">
                   {service.num}
@@ -476,9 +481,14 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mt-12"
           >
-            <a href="/services" className="text-primary hover:text-primary/80 font-medium inline-flex items-center gap-2 transition-colors">
+            <motion.a 
+              href="/services" 
+              className="text-primary hover:text-primary/80 font-medium inline-flex items-center gap-2 transition-colors"
+              whileHover={{ x: 5 }}
+              transition={{ type: "spring", stiffness: 400, damping: 17 }}
+            >
               View All Services <ArrowRight className="w-4 h-4" />
-            </a>
+            </motion.a>
           </motion.div>
         </div>
       </section>
@@ -562,16 +572,20 @@ export default function Home() {
               Stop missing leads. Start converting more customers with AI that works while you sleep.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="text-lg px-12 h-16 font-display rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_40px_rgba(0,255,255,0.4)]" asChild>
-                <a href="/services">
-                  Get Started Today <ArrowRight className="ml-2" />
-                </a>
-              </Button>
-              <Button size="lg" variant="outline" className="text-lg px-12 h-16 font-display rounded-full border-primary/30 hover:bg-primary/10" asChild>
-                <a href="/portfolio">
-                  View Our Work
-                </a>
-              </Button>
+              <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
+                <Button size="lg" className="text-lg px-12 h-16 font-display rounded-full bg-primary text-primary-foreground shadow-[0_0_40px_rgba(0,255,255,0.4)] hover:shadow-[0_0_60px_rgba(0,255,255,0.6)] transition-shadow duration-300" asChild>
+                  <a href="/services">
+                    Get Started Today <ArrowRight className="ml-2" />
+                  </a>
+                </Button>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
+                <Button size="lg" variant="outline" className="text-lg px-12 h-16 font-display rounded-full border-primary/30 hover:bg-primary/10 hover:border-primary transition-all duration-300" asChild>
+                  <a href="/portfolio">
+                    View Our Work
+                  </a>
+                </Button>
+              </motion.div>
             </div>
           </motion.div>
         </div>
