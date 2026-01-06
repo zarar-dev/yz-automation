@@ -294,6 +294,35 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      {/* Trusted By - Scrolling Logos */}
+      <section className="py-12 border-t border-primary/10 overflow-hidden">
+        <div className="container mx-auto px-4 mb-8">
+          <p className="text-center text-sm text-muted-foreground uppercase tracking-widest">Trusted by Growing Brands</p>
+        </div>
+        <div className="relative">
+          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
+          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
+          <motion.div 
+            className="flex gap-12 items-center"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          >
+            {[...Array(2)].map((_, setIndex) => (
+              <div key={setIndex} className="flex gap-12 items-center shrink-0">
+                {["Elite Stitchez", "TechFlow", "StartupX", "InnovateCo", "Digital First", "CloudNine", "ScaleUp", "FutureTech"].map((brand, i) => (
+                  <div 
+                    key={`${setIndex}-${i}`}
+                    className="text-xl md:text-2xl font-display font-bold text-muted-foreground/40 hover:text-primary/60 transition-colors whitespace-nowrap"
+                  >
+                    {brand}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
       {/* AI Demo Section */}
       <section className="py-24 bg-card/50 border-y border-primary/10">
         <div className="container mx-auto px-4">
