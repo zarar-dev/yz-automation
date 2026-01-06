@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import { ExternalLink, Instagram, Mail, Video, Globe, MapPin, Calendar, Phone } from "lucide-react";
+import { ExternalLink, Instagram, Mail, Video, Globe, MapPin, Calendar, Phone, Github, Linkedin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -18,7 +18,7 @@ interface PortfolioItem {
   tags: string[] | null;
 }
 
-const categories = ["All", "Web Design", "Applications", "Web Development"];
+const categories = ["All", "Web design", "Applications", "Web development"];
 
 export default function ZararPortfolio() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -36,11 +36,11 @@ export default function ZararPortfolio() {
       id: "static-1",
       title: "Elite Stitchez",
       url: "https://elitestitchez.ca",
-      desc: "Custom embroidery business website built from scratch",
-      tags: ["Web Design", "E-commerce"],
+      desc: "Custom embroidery business website",
+      tags: ["Web design"],
       image: eliteStitchezImg,
       type: "web",
-      category: "Web Design"
+      category: "Web design"
     }
   ];
 
@@ -49,7 +49,7 @@ export default function ZararPortfolio() {
     ...dbProjects.map(p => ({ 
       ...p, 
       isStatic: false, 
-      category: p.type === 'video' ? 'Applications' : 'Web Development',
+      category: p.type === 'video' ? 'Applications' : 'Web development',
       desc: p.description,
       image: p.imageUrl
     }))
@@ -60,214 +60,185 @@ export default function ZararPortfolio() {
     : allProjects.filter(p => p.category === activeCategory || p.tags?.includes(activeCategory));
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="flex flex-col lg:flex-row">
-        {/* Sidebar */}
-        <motion.aside 
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="lg:w-80 lg:min-h-screen lg:sticky lg:top-0 p-6 lg:p-8 border-b lg:border-b-0 lg:border-r border-primary/10 bg-card/30"
-        >
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-            {/* Avatar */}
-            <motion.div 
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.1 }}
-              className="w-24 h-24 mb-6 rounded-2xl bg-gradient-to-br from-primary via-secondary to-accent p-[2px] shadow-[0_0_30px_rgba(0,255,255,0.3)]"
-            >
-              <div className="w-full h-full rounded-2xl bg-card flex items-center justify-center">
-                <span className="text-3xl font-display font-bold bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent">Z</span>
-              </div>
-            </motion.div>
-
-            {/* Name */}
-            <motion.h1 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-2xl font-display font-bold mb-2"
-            >
-              Zarar
-            </motion.h1>
-
-            {/* Role Badge */}
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25 }}
-              className="mb-6"
-            >
-              <span className="inline-block px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-medium border border-primary/30">
-                Web Developer
-              </span>
-            </motion.div>
-
-            {/* Info List */}
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="w-full space-y-4 mb-8"
-            >
-              <div className="flex items-center gap-3 text-sm">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <Mail className="w-4 h-4 text-primary" />
-                </div>
-                <div>
-                  <p className="text-muted-foreground text-xs">Email</p>
-                  <p className="text-foreground">zarar@yzautomation.com</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-3 text-sm">
-                <div className="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center">
-                  <Instagram className="w-4 h-4 text-secondary" />
-                </div>
-                <div>
-                  <p className="text-muted-foreground text-xs">Instagram</p>
-                  <p className="text-foreground">@zm_.416</p>
+    <div className="min-h-screen pt-20 pb-32 md:pb-20 px-4 md:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-[280px,1fr] gap-8">
+          
+          {/* Sidebar Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="lg:sticky lg:top-24 lg:self-start"
+          >
+            <Card className="bg-[#1a1f2e] border-primary/20 p-6 rounded-2xl">
+              {/* Avatar */}
+              <div className="flex justify-center mb-6">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary via-secondary to-accent p-[2px] shadow-[0_0_20px_rgba(0,255,255,0.3)]">
+                  <div className="w-full h-full rounded-full bg-[#1a1f2e] flex items-center justify-center">
+                    <span className="text-2xl">👨‍💻</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 text-sm">
-                <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center">
-                  <MapPin className="w-4 h-4 text-accent" />
+              {/* Name */}
+              <h1 className="text-xl font-display font-bold text-center mb-2">
+                Zarar
+              </h1>
+
+              {/* Role Badge */}
+              <div className="flex justify-center mb-6">
+                <span className="px-4 py-1.5 rounded-md bg-primary/10 text-primary text-xs font-medium border border-primary/20">
+                  Web developer
+                </span>
+              </div>
+
+              <div className="border-t border-white/10 pt-6 space-y-4">
+                {/* Email */}
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-[#252b3b] flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-4 h-4 text-primary" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Email</p>
+                    <p className="text-sm text-foreground truncate">zarar@yzautomation.com</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-muted-foreground text-xs">Location</p>
-                  <p className="text-foreground">Toronto, Canada</p>
+
+                {/* Phone */}
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-[#252b3b] flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-4 h-4 text-secondary" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Phone</p>
+                    <p className="text-sm text-foreground">Available on request</p>
+                  </div>
+                </div>
+
+                {/* Birthday */}
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-[#252b3b] flex items-center justify-center flex-shrink-0">
+                    <Calendar className="w-4 h-4 text-accent" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Birthday</p>
+                    <p className="text-sm text-foreground">-</p>
+                  </div>
+                </div>
+
+                {/* Location */}
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-[#252b3b] flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-4 h-4 text-primary" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] text-muted-foreground uppercase tracking-wider">Location</p>
+                    <p className="text-sm text-foreground">Toronto, Canada</p>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 text-sm">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <Calendar className="w-4 h-4 text-primary" />
-                </div>
-                <div>
-                  <p className="text-muted-foreground text-xs">Availability</p>
-                  <p className="text-foreground">Open to projects</p>
-                </div>
+              {/* Social Icons */}
+              <div className="flex justify-center gap-3 mt-6 pt-6 border-t border-white/10">
+                <a
+                  href="https://www.instagram.com/zm_.416"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="button-zarar-instagram"
+                  className="w-9 h-9 rounded-lg bg-[#252b3b] flex items-center justify-center hover:bg-primary/20 transition-colors"
+                >
+                  <Instagram className="w-4 h-4 text-primary" />
+                </a>
+                <a
+                  href="mailto:zarar@yzautomation.com"
+                  data-testid="button-zarar-email"
+                  className="w-9 h-9 rounded-lg bg-[#252b3b] flex items-center justify-center hover:bg-secondary/20 transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-secondary" />
+                </a>
+                <a
+                  href="#"
+                  className="w-9 h-9 rounded-lg bg-[#252b3b] flex items-center justify-center hover:bg-accent/20 transition-colors"
+                >
+                  <Github className="w-4 h-4 text-accent" />
+                </a>
               </div>
-            </motion.div>
+            </Card>
+          </motion.div>
 
-            {/* Social Links */}
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex gap-3"
-            >
-              <a
-                href="https://www.instagram.com/zm_.416"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="button-zarar-instagram"
-                className="w-10 h-10 rounded-full bg-gradient-to-r from-primary/20 to-secondary/20 border border-primary/30 flex items-center justify-center hover:border-primary transition-colors"
-              >
-                <Instagram className="w-5 h-5 text-primary" />
-              </a>
-              <a
-                href="mailto:zarar@yzautomation.com"
-                data-testid="button-zarar-email"
-                className="w-10 h-10 rounded-full bg-gradient-to-r from-secondary/20 to-accent/20 border border-secondary/30 flex items-center justify-center hover:border-secondary transition-colors"
-              >
-                <Mail className="w-5 h-5 text-secondary" />
-              </a>
-            </motion.div>
-          </div>
-        </motion.aside>
-
-        {/* Main Content */}
-        <main className="flex-1 p-6 lg:p-8 lg:pt-16">
-          {/* Header */}
-          <motion.div 
+          {/* Main Content */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8"
+            transition={{ delay: 0.1 }}
           >
-            <h2 className="text-3xl font-display font-bold">Portfolio</h2>
-            
-            {/* Category Tabs */}
-            <div className="flex flex-wrap gap-2">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  data-testid={`tab-category-${cat.toLowerCase().replace(' ', '-')}`}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    activeCategory === cat
-                      ? "bg-primary text-primary-foreground shadow-[0_0_15px_rgba(0,255,255,0.3)]"
-                      : "bg-card border border-primary/20 text-muted-foreground hover:text-foreground hover:border-primary/40"
-                  }`}
+            {/* Header with Nav */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+              <h2 className="text-3xl font-display font-bold">Portfolio</h2>
+              
+              {/* Category Tabs */}
+              <nav className="flex flex-wrap gap-1 sm:gap-2">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    data-testid={`tab-category-${cat.toLowerCase().replace(' ', '-')}`}
+                    className={`px-3 py-1.5 text-sm font-medium transition-all rounded-lg ${
+                      activeCategory === cat
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </nav>
+            </div>
+
+            {/* Portfolio Grid */}
+            <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+              {filteredProjects.map((project, i) => (
+                <motion.a
+                  key={project.isStatic ? project.id : `db-${project.id}`}
+                  href={project.url || (project as any).videoUrl || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.05 * i }}
+                  className="block group"
+                  data-testid={`card-zarar-project-${i}`}
                 >
-                  {cat}
-                </button>
+                  <Card className="bg-[#1a1f2e] border-primary/10 hover:border-primary/30 transition-all overflow-hidden rounded-xl">
+                    <div className="aspect-[4/3] overflow-hidden relative">
+                      {project.image ? (
+                        <img 
+                          src={project.image} 
+                          alt={project.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5">
+                          <Globe className="w-10 h-10 text-primary/20" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="p-4">
+                      <p className="text-[10px] text-primary font-medium uppercase tracking-wider mb-1">{project.category}</p>
+                      <h3 className="text-base font-display font-semibold group-hover:text-primary transition-colors">{project.title}</h3>
+                    </div>
+                  </Card>
+                </motion.a>
               ))}
+              
+              {filteredProjects.length === 0 && (
+                <div className="col-span-full text-center py-12">
+                  <p className="text-muted-foreground">No projects in this category yet.</p>
+                </div>
+              )}
             </div>
           </motion.div>
-
-          {/* Portfolio Grid */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6"
-          >
-            {filteredProjects.map((project, i) => (
-              <motion.a
-                key={project.isStatic ? project.id : `db-${project.id}`}
-                href={project.url || (project as any).videoUrl || '#'}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 * i }}
-                className="block group"
-                data-testid={`card-zarar-project-${i}`}
-              >
-                <Card className="h-full bg-card/50 border-primary/10 hover:border-primary/40 transition-all overflow-hidden hover:shadow-[0_0_30px_rgba(0,255,255,0.1)] backdrop-blur-sm">
-                  <div className="aspect-[4/3] overflow-hidden relative">
-                    {project.image ? (
-                      <img 
-                        src={project.image} 
-                        alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10">
-                        <Globe className="w-12 h-12 text-primary/30" />
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent opacity-60" />
-                    
-                    {/* Hover overlay */}
-                    <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <div className="w-12 h-12 rounded-full bg-primary/90 flex items-center justify-center transform scale-0 group-hover:scale-100 transition-transform">
-                        <ExternalLink className="w-5 h-5 text-primary-foreground" />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="p-5">
-                    <div className="flex items-start justify-between mb-2">
-                      <div>
-                        <p className="text-xs text-primary font-medium mb-1">{project.category}</p>
-                        <h3 className="text-lg font-display font-bold group-hover:text-primary transition-colors">{project.title}</h3>
-                      </div>
-                    </div>
-                    <p className="text-muted-foreground text-sm line-clamp-2">{project.desc}</p>
-                  </div>
-                </Card>
-              </motion.a>
-            ))}
-            
-            {filteredProjects.length === 0 && (
-              <div className="col-span-full text-center py-16">
-                <p className="text-muted-foreground">No projects in this category yet.</p>
-              </div>
-            )}
-          </motion.div>
-        </main>
+        </div>
       </div>
     </div>
   );
