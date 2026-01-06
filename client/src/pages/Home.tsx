@@ -385,17 +385,25 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* Services Grid */}
+      {/* Services Grid - Numbered Cards */}
       <section className="py-24 bg-background relative z-10">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-sm text-primary uppercase tracking-widest mb-4"
+            >
+              What We Do
+            </motion.p>
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-3xl md:text-5xl font-display font-bold mb-4"
             >
-              What Your <span className="text-primary">AI Agent</span> Can Do
+              Services Built for <span className="text-primary">Growth</span>
             </motion.h2>
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
@@ -404,60 +412,74 @@ export default function Home() {
               transition={{ delay: 0.1 }}
               className="text-muted-foreground text-lg"
             >
-              Autonomous capabilities that capture every lead and never miss a customer
+              From AI automation to web development, we offer comprehensive digital solutions tailored to your business needs.
             </motion.p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8">
             {[
               {
-                icon: <Bot className="w-8 h-8" />,
+                num: "01",
                 title: "AI Voice Agents",
-                desc: "Natural conversations that handle objections, answer questions, and book appointments 24/7."
+                desc: "Natural conversations that handle objections, answer questions, and book appointments around the clock.",
+                features: ["24/7 Availability", "Lead Qualification", "Appointment Booking"]
               },
               {
-                icon: <Rocket className="w-8 h-8" />,
+                num: "02",
+                title: "Custom Web Development",
+                desc: "High-performance websites and web applications built with cutting-edge technologies. Fast, secure, and scalable.",
+                features: ["React & Next.js", "Responsive Design", "Performance Optimized"]
+              },
+              {
+                num: "03",
                 title: "SaaS Promo Videos",
-                desc: "Cinematic product trailers that make your software look like a billion-dollar company."
+                desc: "Cinematic product trailers and promotional content that make your software look like a billion-dollar company.",
+                features: ["Motion Graphics", "Brand Videos", "Social Media Ads"]
               },
               {
-                icon: <LayoutDashboard className="w-8 h-8" />,
-                title: "Custom Web Apps",
-                desc: "High-performance websites and platforms built for scale, speed, and conversion."
-              },
-              {
-                icon: <MessageSquare className="w-8 h-8" />,
-                title: "Multi-Channel SMS",
-                desc: "Automated text follow-ups that nurture leads until they're ready to buy."
-              },
-              {
-                icon: <Cpu className="w-8 h-8" />,
-                title: "CRM Integration",
-                desc: "Seamlessly syncs with HubSpot, Salesforce, GoHighLevel, and 5,000+ other apps."
-              },
-              {
-                icon: <Zap className="w-8 h-8" />,
+                num: "04",
                 title: "Workflow Automation",
-                desc: "Eliminate repetitive tasks with robust automated backend workflows."
+                desc: "Eliminate repetitive tasks with robust automated workflows. Seamlessly integrate with your existing tools.",
+                features: ["CRM Integration", "Email Automation", "Custom Workflows"]
               }
-            ].map((feature, i) => (
+            ].map((service, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                whileHover={{ y: -5, scale: 1.02 }}
-                className="group p-8 rounded-2xl bg-card border border-primary/10 hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,255,255,0.1)]"
+                className="group p-8 rounded-2xl bg-card border border-primary/10 hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,255,255,0.1)] relative overflow-hidden"
               >
-                <div className="mb-6 p-4 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 w-fit text-primary group-hover:from-primary/30 group-hover:to-secondary/30 transition-all">
-                  {feature.icon}
+                <div className="absolute -top-4 -left-2 text-8xl font-display font-bold text-primary/10 group-hover:text-primary/20 transition-colors">
+                  {service.num}
                 </div>
-                <h3 className="text-xl font-bold mb-3 font-display group-hover:text-primary transition-colors">{feature.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{feature.desc}</p>
+                <div className="relative z-10 pt-8">
+                  <h3 className="text-2xl font-bold mb-4 font-display group-hover:text-primary transition-colors">{service.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed mb-6">{service.desc}</p>
+                  <ul className="space-y-2">
+                    {service.features.map((feature, j) => (
+                      <li key={j} className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </motion.div>
             ))}
           </div>
+
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mt-12"
+          >
+            <a href="/services" className="text-primary hover:text-primary/80 font-medium inline-flex items-center gap-2 transition-colors">
+              View All Services <ArrowRight className="w-4 h-4" />
+            </a>
+          </motion.div>
         </div>
       </section>
       {/* How It Works */}
