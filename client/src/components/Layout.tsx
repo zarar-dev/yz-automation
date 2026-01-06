@@ -153,84 +153,53 @@ export function Navbar() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-background py-12 mt-20">
-      <div className="container mx-auto px-4 grid md:grid-cols-4 gap-8">
-        <div className="space-y-4">
+    <footer className="border-t border-white/5 bg-background py-8 mt-20">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Logo */}
           <a href="/" className="flex items-center gap-3">
             <img 
               src={logoImg} 
               alt="YZ Automation" 
-              className="h-10 w-10 object-contain drop-shadow-[0_0_8px_rgba(0,255,255,0.5)]"
+              className="h-8 w-8 object-contain drop-shadow-[0_0_8px_rgba(0,255,255,0.5)]"
             />
-            <span className="font-display font-bold text-lg tracking-wide uppercase whitespace-nowrap">
-              <span className="text-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.5)]">YZ</span>
+            <span className="font-display font-bold text-lg tracking-wide uppercase">
+              <span className="text-primary">YZ</span>
               <span className="text-white/90 ml-1">Automation</span>
             </span>
           </a>
-          <p className="text-sm text-muted-foreground">
-            Building the future of business with intelligent automation and AI agents.
-          </p>
-        </div>
-        
-        <div>
-          <h3 className="font-display font-bold mb-4">Services</h3>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a href="/services" className="hover:text-primary">AI Automation</a></li>
-            <li><a href="/services" className="hover:text-primary">Web Development</a></li>
-            <li><a href="/services" className="hover:text-primary">Video Production</a></li>
-            <li><a href="/quote" className="hover:text-primary">Get a Quote</a></li>
-          </ul>
-        </div>
 
-        <div>
-          <h3 className="font-display font-bold mb-4">Team</h3>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a href="/" className="hover:text-primary">Home</a></li>
-            <li><a href="/portfolio" className="hover:text-primary">Portfolio</a></li>
-            <li><a href="/zarar" className="hover:text-primary">Zarar</a></li>
-            <li><a href="/yusuf" className="hover:text-primary">Yusuf</a></li>
-            <li><a href="/contact" className="hover:text-primary">Contact</a></li>
-          </ul>
-        </div>
+          {/* Links */}
+          <nav className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
+            <a href="/services" className="hover:text-primary transition-colors">Services</a>
+            <a href="/portfolio" className="hover:text-primary transition-colors">Portfolio</a>
+            <a href="/quote" className="hover:text-primary transition-colors">Quote</a>
+            <a href="/contact" className="hover:text-primary transition-colors">Contact</a>
+          </nav>
 
-        <div>
-          <h3 className="font-display font-bold mb-4">Connect</h3>
-          <div className="space-y-4">
+          {/* Social */}
+          <div className="flex items-center gap-4">
             <a 
               href="https://www.instagram.com/yz_automation" 
               target="_blank" 
               rel="noopener noreferrer"
               data-testid="link-instagram"
-              className="flex items-center gap-3 group text-muted-foreground hover:text-primary transition-colors"
+              className="text-muted-foreground hover:text-primary transition-colors"
             >
-              <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                <Instagram className="w-5 h-5" />
-              </div>
-              <span className="text-sm font-medium">@yz_automation</span>
+              <Instagram className="w-5 h-5" />
             </a>
             <a 
-              href="mailto:zarar@yzautomation.com" 
-              className="flex items-center gap-3 group text-muted-foreground hover:text-primary transition-colors"
+              href="mailto:contact@yzautomation.com" 
+              className="text-muted-foreground hover:text-primary transition-colors"
             >
-              <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                <Mail className="w-5 h-5" />
-              </div>
-              <span className="text-sm font-medium">zarar@yzautomation.com</span>
-            </a>
-            <a 
-              href="mailto:yusuf@yzautomation.com" 
-              className="flex items-center gap-3 group text-muted-foreground hover:text-primary transition-colors"
-            >
-              <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                <Mail className="w-5 h-5" />
-              </div>
-              <span className="text-sm font-medium">yusuf@yzautomation.com</span>
+              <Mail className="w-5 h-5" />
             </a>
           </div>
         </div>
-      </div>
-      <div className="container mx-auto px-4 mt-8 pt-8 border-t border-white/5 text-center text-sm text-muted-foreground">
-        © 2025 YZ Automation. All rights reserved.
+
+        <div className="mt-8 pt-6 border-t border-white/5 text-center text-xs text-muted-foreground">
+          © 2025 YZ Automation. All rights reserved.
+        </div>
       </div>
     </footer>
   );
