@@ -482,39 +482,62 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-      {/* How It Works */}
+      {/* How It Works - Process Section */}
       <section className="py-24 border-t border-primary/10">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-sm text-primary uppercase tracking-widest mb-4"
+            >
+              How We Work
+            </motion.p>
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-3xl md:text-5xl font-display font-bold mb-4"
             >
-              Go Live in <span className="text-primary">3 Steps</span>
+              Our <span className="text-primary">Process</span>
             </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-muted-foreground text-lg"
+            >
+              From discovery to launch, we follow a proven process to deliver exceptional results.
+            </motion.p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-4 gap-6">
             {[
-              { step: "1", title: "Train Your AI", desc: "Upload your services, pricing, and FAQs. Your AI learns instantly—and never forgets." },
-              { step: "2", title: "Connect Your Phone", desc: "Forward calls to your AI agent. It handles calls, texts, and emails 24/7." },
-              { step: "3", title: "Watch It Work", desc: "Get qualified leads with transcripts and scores. Every opportunity captured." },
+              { step: "1", title: "Discover", desc: "We dive deep into your goals, audience, and challenges to shape the right strategy." },
+              { step: "2", title: "Design", desc: "We create stunning visuals and user experiences that align with your brand." },
+              { step: "3", title: "Develop", desc: "We build your solution using modern technologies for performance and scalability." },
+              { step: "4", title: "Launch", desc: "We deploy, test, and provide ongoing support to ensure your success." },
             ].map((item, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ delay: i * 0.15, duration: 0.6 }}
-                className="relative"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="relative group"
               >
-                <div className="text-8xl font-display font-bold text-primary/10 absolute -top-4 -left-4">{item.step}</div>
-                <div className="relative z-10 pt-12">
-                  <h3 className="text-2xl font-display font-bold mb-3">{item.title}</h3>
-                  <p className="text-muted-foreground">{item.desc}</p>
+                <div className="p-6 rounded-2xl bg-card border border-primary/10 hover:border-primary/30 transition-all h-full">
+                  <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-4 group-hover:bg-primary/30 transition-colors">
+                    <span className="text-xl font-display font-bold text-primary">{item.step}</span>
+                  </div>
+                  <h3 className="text-xl font-display font-bold mb-3 group-hover:text-primary transition-colors">{item.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
                 </div>
+                {i < 3 && (
+                  <div className="hidden md:block absolute top-1/2 -right-3 w-6 h-0.5 bg-primary/20" />
+                )}
               </motion.div>
             ))}
           </div>
