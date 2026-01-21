@@ -498,7 +498,6 @@ export default function Home() {
   return (
     <div className="min-h-screen relative">
       {!reduceMotion && <Particles />}
-      
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
@@ -538,7 +537,7 @@ export default function Home() {
                 </span>
               </h1>
               
-              <p className="md:text-2xl text-muted-foreground mb-12 max-w-xl text-[20px]">
+              <p className="md:text-2xl text-muted-foreground mb-12 max-w-xl text-[18px]">
                 Transform your business with AI automation, stunning websites, and scroll-stopping videos. We build the tech so you can focus on growth.
               </p>
               
@@ -709,7 +708,6 @@ export default function Home() {
         </div>
 
         </section>
-
       {/* Demo Video Section */}
       <section id="demo" className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
@@ -759,7 +757,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
       {/* Stats Section - Enhanced */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-secondary/5" />
@@ -798,7 +795,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
       {/* Trusted By - Enhanced Scrolling Logos */}
       <section className="py-16 overflow-hidden relative">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-card/30 to-transparent" />
@@ -828,7 +824,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
       {/* AI Demo Section - Enhanced */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-card/50 via-card/30 to-card/50" />
@@ -868,7 +863,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Services Grid - Enhanced with 3D cards */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,255,255,0.05),transparent_70%)]" />
@@ -957,7 +951,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-
       {/* How It Works - Enhanced Process Section */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
@@ -1021,7 +1014,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Testimonials Section */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-card/30 to-transparent" />
@@ -1110,7 +1102,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Case Studies Section */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(132,204,22,0.05),transparent_70%)]" />
@@ -1223,10 +1214,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Live Demo Section */}
       <LiveDemoSection />
-
       {/* About / Team Section */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-card/50 via-transparent to-card/50" />
@@ -1324,10 +1313,8 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* FAQ Section */}
       <FAQSection />
-
       {/* CTA Section - Enhanced */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0">
