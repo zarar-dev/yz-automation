@@ -539,7 +539,7 @@ export default function Home() {
               </h1>
               
               <p className="md:text-2xl text-muted-foreground mb-12 max-w-xl text-[20px]">
-                Never miss a lead again. Our AI voice agents answer calls, qualify prospects, and book appointments while you focus on closing deals.
+                Transform your business with AI automation, stunning websites, and scroll-stopping videos. We build the tech so you can focus on growth.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-6">
