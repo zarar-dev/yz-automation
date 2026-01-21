@@ -1,6 +1,6 @@
 import { motion, useInView, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Bot, MessageSquare, Zap, Rocket, Play, Sparkles, Shield, Clock, TrendingUp } from "lucide-react";
+import { ArrowRight, Bot, MessageSquare, Zap, Rocket, Play, Sparkles, Shield, Clock, TrendingUp, Quote, Star, Phone, CheckCircle, Users, ChevronDown, Instagram, Mail, Send } from "lucide-react";
 import { useRef, useEffect, useState, useContext } from "react";
 import { InstagramContext, ReduceMotionContext } from "@/App";
 import { Particles } from "@/components/Particles";
@@ -155,6 +155,325 @@ function GlowingBorder({ children, className = "" }: { children: React.ReactNode
   );
 }
 
+function LiveDemoSection() {
+  const [messages, setMessages] = useState<{role: string; text: string; typing?: boolean}[]>([
+    { role: "system", text: "AI Agent is ready..." }
+  ]);
+  const [inputValue, setInputValue] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+  const [demoStarted, setDemoStarted] = useState(false);
+  const [demoComplete, setDemoComplete] = useState(false);
+  const [isRunning, setIsRunning] = useState(false);
+  const timeoutsRef = useRef<NodeJS.Timeout[]>([]);
+
+  const demoConversation = [
+    { role: "user", text: "Hi, I'm interested in your AI voice agents" },
+    { role: "ai", text: "Hello! Thanks for reaching out. Our AI voice agents handle calls 24/7, qualify leads, and book appointments automatically. What type of business are you in?" },
+    { role: "user", text: "I run an auto rental company" },
+    { role: "ai", text: "Perfect! Auto rental is one of our specialties. We can help you capture after-hours calls, answer availability questions, and book reservations instantly. Would you like to schedule a demo to see it in action?" },
+    { role: "user", text: "Yes, that sounds great" },
+    { role: "ai", text: "Excellent! I've opened our calendar. You can pick any time that works for you. In the meantime, is there anything specific you'd like the AI to handle for your business?" }
+  ];
+
+  useEffect(() => {
+    return () => {
+      timeoutsRef.current.forEach(t => clearTimeout(t));
+    };
+  }, []);
+
+  const startDemo = () => {
+    if (isRunning) return;
+    
+    timeoutsRef.current.forEach(t => clearTimeout(t));
+    timeoutsRef.current = [];
+    
+    setDemoStarted(true);
+    setDemoComplete(false);
+    setIsRunning(true);
+    setMessages([{ role: "system", text: "Connected to AI Agent..." }]);
+    
+    let messageIndex = 0;
+    const addMessage = () => {
+      if (messageIndex < demoConversation.length) {
+        const msg = demoConversation[messageIndex];
+        if (msg.role === "ai") {
+          setIsTyping(true);
+          const t1 = setTimeout(() => {
+            setIsTyping(false);
+            setMessages(prev => [...prev, { role: msg.role, text: msg.text }]);
+            messageIndex++;
+            const t2 = setTimeout(addMessage, 1500);
+            timeoutsRef.current.push(t2);
+          }, 1500);
+          timeoutsRef.current.push(t1);
+        } else {
+          setMessages(prev => [...prev, { role: msg.role, text: msg.text }]);
+          messageIndex++;
+          const t = setTimeout(addMessage, 1000);
+          timeoutsRef.current.push(t);
+        }
+      } else {
+        setIsRunning(false);
+        setDemoComplete(true);
+      }
+    };
+    
+    const t = setTimeout(addMessage, 800);
+    timeoutsRef.current.push(t);
+  };
+
+  const restartDemo = () => {
+    timeoutsRef.current.forEach(t => clearTimeout(t));
+    timeoutsRef.current = [];
+    setIsRunning(false);
+    setDemoComplete(false);
+    setDemoStarted(false);
+    setIsTyping(false);
+    setMessages([{ role: "system", text: "AI Agent is ready..." }]);
+  };
+
+  return (
+    <section className="py-24 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-sm text-primary uppercase tracking-[0.3em] mb-4"
+          >
+            Interactive Demo
+          </motion.p>
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-3xl md:text-5xl font-display font-bold mb-4"
+          >
+            Experience <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-400">Live AI</span>
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-muted-foreground text-lg"
+          >
+            Watch a real conversation between a customer and our AI agent.
+          </motion.p>
+        </div>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="max-w-2xl mx-auto"
+        >
+          <div className="rounded-3xl bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border border-white/10 overflow-hidden shadow-2xl">
+            <div className="flex items-center gap-3 px-6 py-4 border-b border-white/10 bg-black/20">
+              <div className="flex gap-2">
+                <div className="w-3 h-3 rounded-full bg-red-500" />
+                <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                <div className="w-3 h-3 rounded-full bg-green-500" />
+              </div>
+              <div className="flex-1 text-center">
+                <span className="text-sm text-muted-foreground font-medium">YZ AI Agent</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                <span className="text-xs text-green-500">Online</span>
+              </div>
+            </div>
+
+            <div className="h-[400px] overflow-y-auto p-6 space-y-4">
+              {messages.map((msg, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+                >
+                  {msg.role === "system" ? (
+                    <div className="text-xs text-muted-foreground text-center w-full py-2">
+                      {msg.text}
+                    </div>
+                  ) : (
+                    <div className={`max-w-[80%] p-4 rounded-2xl ${
+                      msg.role === "user" 
+                        ? "bg-primary text-black rounded-br-md" 
+                        : "bg-white/10 rounded-bl-md"
+                    }`}>
+                      <p className="text-sm">{msg.text}</p>
+                    </div>
+                  )}
+                </motion.div>
+              ))}
+              
+              {isTyping && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="flex justify-start"
+                >
+                  <div className="bg-white/10 p-4 rounded-2xl rounded-bl-md">
+                    <div className="flex gap-1">
+                      <motion.div animate={{ y: [0, -5, 0] }} transition={{ duration: 0.5, repeat: Infinity, delay: 0 }} className="w-2 h-2 rounded-full bg-primary" />
+                      <motion.div animate={{ y: [0, -5, 0] }} transition={{ duration: 0.5, repeat: Infinity, delay: 0.1 }} className="w-2 h-2 rounded-full bg-primary" />
+                      <motion.div animate={{ y: [0, -5, 0] }} transition={{ duration: 0.5, repeat: Infinity, delay: 0.2 }} className="w-2 h-2 rounded-full bg-primary" />
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </div>
+
+            <div className="p-4 border-t border-white/10 bg-black/20">
+              {!demoStarted ? (
+                <Button 
+                  onClick={startDemo}
+                  data-testid="button-start-demo"
+                  className="w-full h-12 bg-gradient-to-r from-primary to-cyan-400 text-black font-bold rounded-xl hover:shadow-[0_0_30px_rgba(0,255,255,0.4)] transition-all"
+                >
+                  <Play className="w-5 h-5 mr-2" /> Start Live Demo
+                </Button>
+              ) : demoComplete ? (
+                <Button 
+                  onClick={restartDemo}
+                  data-testid="button-restart-demo"
+                  className="w-full h-12 bg-gradient-to-r from-secondary to-pink-400 text-black font-bold rounded-xl hover:shadow-[0_0_30px_rgba(255,0,255,0.4)] transition-all"
+                >
+                  <Play className="w-5 h-5 mr-2" /> Watch Again
+                </Button>
+              ) : (
+                <div className="flex gap-3">
+                  <input 
+                    type="text"
+                    value={inputValue}
+                    onChange={(e) => setInputValue(e.target.value)}
+                    placeholder="Demo in progress..."
+                    disabled
+                    data-testid="input-demo-message"
+                    className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 disabled:opacity-50"
+                  />
+                  <Button disabled className="px-4 rounded-xl bg-primary/50">
+                    <Send className="w-5 h-5" />
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function FAQSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const faqs = [
+    {
+      question: "How does the AI voice agent sound?",
+      answer: "Our AI voice agents use advanced natural language processing to sound incredibly human-like. Most callers can't tell they're speaking with AI. The voice is warm, professional, and can be customized to match your brand personality."
+    },
+    {
+      question: "Can the AI handle complex questions?",
+      answer: "Yes! Our AI is trained on your specific business information and can handle nuanced conversations, answer detailed questions, handle objections, and know when to escalate to a human team member."
+    },
+    {
+      question: "How long does setup take?",
+      answer: "Most businesses are up and running within 48-72 hours. We handle the technical setup, train the AI on your business, and test thoroughly before going live."
+    },
+    {
+      question: "What happens if the AI can't answer a question?",
+      answer: "The AI gracefully handles unknown situations by collecting the caller's information and scheduling a callback with your team. You never lose a lead."
+    },
+    {
+      question: "Is my data secure?",
+      answer: "Absolutely. We use enterprise-grade encryption, comply with data protection regulations, and never share your business or customer data with third parties."
+    },
+    {
+      question: "What's the pricing model?",
+      answer: "We offer flexible pricing based on call volume and features needed. Most businesses see ROI within the first month from captured leads that would have been missed."
+    }
+  ];
+
+  return (
+    <section className="py-24 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-card/30 via-transparent to-card/30" />
+      
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-sm text-primary uppercase tracking-[0.3em] mb-4"
+          >
+            Got Questions?
+          </motion.p>
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-3xl md:text-5xl font-display font-bold mb-4"
+          >
+            Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Questions</span>
+          </motion.h2>
+        </div>
+
+        <div className="max-w-3xl mx-auto space-y-4">
+          {faqs.map((faq, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.05 }}
+            >
+              <div 
+                className={`rounded-2xl bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border transition-all duration-300 overflow-hidden ${
+                  openIndex === i ? "border-primary/50" : "border-white/10 hover:border-white/20"
+                }`}
+              >
+                <button
+                  onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                  className="w-full flex items-center justify-between p-6 text-left"
+                >
+                  <span className="font-semibold pr-4">{faq.question}</span>
+                  <motion.div
+                    animate={{ rotate: openIndex === i ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="shrink-0"
+                  >
+                    <ChevronDown className="w-5 h-5 text-primary" />
+                  </motion.div>
+                </button>
+                
+                <motion.div
+                  initial={false}
+                  animate={{ 
+                    height: openIndex === i ? "auto" : 0,
+                    opacity: openIndex === i ? 1 : 0
+                  }}
+                  transition={{ duration: 0.3 }}
+                  className="overflow-hidden"
+                >
+                  <div className="px-6 pb-6 text-muted-foreground">
+                    {faq.answer}
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const isInstagram = useContext(InstagramContext);
   const reduceMotion = useContext(ReduceMotionContext);
@@ -219,7 +538,7 @@ export default function Home() {
                 </span>
               </h1>
               
-              <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-xl leading-relaxed">
+              <p className="md:text-2xl text-muted-foreground mb-12 max-w-xl text-[20px]">
                 Never miss a lead again. Our AI voice agents answer calls, qualify prospects, and book appointments while you focus on closing deals.
               </p>
               
@@ -716,6 +1035,312 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Testimonials Section */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-card/30 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/50 to-transparent" />
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-sm text-secondary uppercase tracking-[0.3em] mb-4"
+            >
+              Client Success Stories
+            </motion.p>
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-5xl font-display font-bold mb-4"
+            >
+              What Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-pink-400">Clients Say</span>
+            </motion.h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                quote: "Our missed calls dropped to zero. The AI books appointments while we sleep - it's like having a 24/7 receptionist that never takes a break.",
+                name: "Marcus Chen",
+                role: "Owner",
+                company: "Elite Auto Rentals",
+                rating: 5
+              },
+              {
+                quote: "We went from losing 40% of leads to capturing every single one. The ROI paid for itself in the first month.",
+                name: "Sarah Mitchell",
+                role: "Marketing Director",
+                company: "Luxe Properties",
+                rating: 5
+              },
+              {
+                quote: "The AI sounds so natural that customers don't even realize they're talking to a bot. Game changer for our customer service.",
+                name: "David Park",
+                role: "CEO",
+                company: "TechFlow Solutions",
+                rating: 5
+              }
+            ].map((testimonial, i) => (
+              <Tilt3DCard key={i}>
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="h-full p-8 rounded-3xl bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border border-white/10 hover:border-secondary/50 transition-all duration-500 relative group"
+                >
+                  <div className="absolute -top-4 -left-2 text-secondary/20">
+                    <Quote className="w-16 h-16" />
+                  </div>
+                  
+                  <div className="relative z-10">
+                    <div className="flex gap-1 mb-4">
+                      {[...Array(testimonial.rating)].map((_, j) => (
+                        <Star key={j} className="w-5 h-5 fill-secondary text-secondary" />
+                      ))}
+                    </div>
+                    
+                    <p className="text-foreground/90 leading-relaxed mb-6 italic">
+                      "{testimonial.quote}"
+                    </p>
+                    
+                    <div className="flex items-center gap-4 pt-4 border-t border-white/10">
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-secondary/30 to-secondary/10 flex items-center justify-center">
+                        <span className="text-lg font-bold text-secondary">{testimonial.name[0]}</span>
+                      </div>
+                      <div>
+                        <p className="font-semibold">{testimonial.name}</p>
+                        <p className="text-sm text-muted-foreground">{testimonial.role}, {testimonial.company}</p>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </Tilt3DCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Studies Section */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(132,204,22,0.05),transparent_70%)]" />
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-sm text-accent uppercase tracking-[0.3em] mb-4"
+            >
+              Real Results
+            </motion.p>
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-5xl font-display font-bold mb-4"
+            >
+              Case <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-lime-300">Studies</span>
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-muted-foreground text-lg"
+            >
+              See how businesses transformed their operations with our AI automation.
+            </motion.p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {[
+              {
+                client: "ASGTD Auto Rentals",
+                problem: "Missing 40% of after-hours calls, losing potential bookings",
+                solution: "24/7 AI voice agent handling inquiries and reservations",
+                results: [
+                  { metric: "0%", label: "Missed Calls" },
+                  { metric: "3x", label: "Bookings" },
+                  { metric: "< 2s", label: "Response Time" }
+                ],
+                industry: "Auto Rentals"
+              },
+              {
+                client: "Luxe Cart Connect",
+                problem: "Sales team overwhelmed with unqualified leads",
+                solution: "AI qualification and appointment booking system",
+                results: [
+                  { metric: "85%", label: "Lead Qualification" },
+                  { metric: "50%", label: "Time Saved" },
+                  { metric: "2x", label: "Conversions" }
+                ],
+                industry: "E-Commerce"
+              }
+            ].map((study, i) => (
+              <Tilt3DCard key={i}>
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.15 }}
+                  className="h-full p-8 rounded-3xl bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border border-white/10 hover:border-accent/50 transition-all duration-500 group"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="text-xs uppercase tracking-wider text-accent font-bold px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
+                      {study.industry}
+                    </span>
+                  </div>
+                  
+                  <h3 className="text-2xl font-display font-bold mb-6 group-hover:text-accent transition-colors">
+                    {study.client}
+                  </h3>
+                  
+                  <div className="space-y-4 mb-8">
+                    <div className="flex gap-3">
+                      <div className="w-6 h-6 rounded-full bg-destructive/20 flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="text-destructive text-xs">✕</span>
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-muted-foreground">The Problem</p>
+                        <p className="text-sm">{study.problem}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex gap-3">
+                      <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-0.5">
+                        <CheckCircle className="w-3 h-3 text-accent" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-muted-foreground">Our Solution</p>
+                        <p className="text-sm">{study.solution}</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10">
+                    {study.results.map((result, j) => (
+                      <div key={j} className="text-center">
+                        <p className="text-2xl font-display font-bold text-accent">{result.metric}</p>
+                        <p className="text-xs text-muted-foreground">{result.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              </Tilt3DCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Live Demo Section */}
+      <LiveDemoSection />
+
+      {/* About / Team Section */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-card/50 via-transparent to-card/50" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-sm text-primary uppercase tracking-[0.3em] mb-4"
+            >
+              Meet The Team
+            </motion.p>
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-5xl font-display font-bold mb-4"
+            >
+              The People Behind <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">YZ Automation</span>
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-muted-foreground text-lg"
+            >
+              We're on a mission to help businesses never miss an opportunity.
+            </motion.p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {[
+              {
+                name: "Zarar",
+                role: "Developer & Co-Founder",
+                bio: "Building the future of business automation with AI. Passionate about creating technology that works while you sleep.",
+                instagram: "zm_.416",
+                email: "zarar@yzautomation.com",
+                gradient: "from-primary to-cyan-400"
+              },
+              {
+                name: "Yusuf",
+                role: "Creative Director & Co-Founder",
+                bio: "Crafting visual experiences that make technology feel human. Every interaction should be memorable.",
+                instagram: "yusufs29_",
+                email: null,
+                gradient: "from-secondary to-pink-400"
+              }
+            ].map((member, i) => (
+              <Tilt3DCard key={i}>
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.15 }}
+                  className="h-full p-8 rounded-3xl bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border border-white/10 hover:border-primary/50 transition-all duration-500 group text-center"
+                >
+                  <div className={`w-24 h-24 rounded-full bg-gradient-to-br ${member.gradient} mx-auto mb-6 flex items-center justify-center text-4xl font-display font-bold text-black shadow-lg`}>
+                    {member.name[0]}
+                  </div>
+                  
+                  <h3 className="text-2xl font-display font-bold mb-1 group-hover:text-primary transition-colors">
+                    {member.name}
+                  </h3>
+                  <p className="text-sm text-primary mb-4">{member.role}</p>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                    {member.bio}
+                  </p>
+                  
+                  <div className="flex items-center justify-center gap-4">
+                    <a 
+                      href={`https://instagram.com/${member.instagram}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary/20 hover:border-primary/50 transition-all"
+                    >
+                      <Instagram className="w-5 h-5" />
+                    </a>
+                    {member.email && (
+                      <a 
+                        href={`mailto:${member.email}`}
+                        className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary/20 hover:border-primary/50 transition-all"
+                      >
+                        <Mail className="w-5 h-5" />
+                      </a>
+                    )}
+                  </div>
+                </motion.div>
+              </Tilt3DCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <FAQSection />
 
       {/* CTA Section - Enhanced */}
       <section className="py-32 relative overflow-hidden">
