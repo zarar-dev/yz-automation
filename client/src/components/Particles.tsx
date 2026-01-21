@@ -22,7 +22,7 @@ export function Particles({ className = "" }: { className?: string }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const colors = ["#00FFFF", "#FF00FF", "#84CC16", "#ffffff"];
+    const colors = ["#00FFFF", "#FF00FF", "#ffffff"];
     
     const handleResize = () => {
       canvas.width = window.innerWidth;
@@ -32,16 +32,16 @@ export function Particles({ className = "" }: { className?: string }) {
 
     const createParticles = () => {
       const particles: Particle[] = [];
-      const count = Math.floor((window.innerWidth * window.innerHeight) / 15000);
+      const count = Math.floor((window.innerWidth * window.innerHeight) / 35000);
       
       for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          size: Math.random() * 2 + 0.5,
-          speedX: (Math.random() - 0.5) * 0.3,
-          speedY: (Math.random() - 0.5) * 0.3,
-          opacity: Math.random() * 0.5 + 0.2,
+          size: Math.random() * 1.5 + 0.3,
+          speedX: (Math.random() - 0.5) * 0.15,
+          speedY: (Math.random() - 0.5) * 0.15,
+          opacity: Math.random() * 0.3 + 0.1,
           color: colors[Math.floor(Math.random() * colors.length)],
         });
       }
@@ -94,7 +94,6 @@ export function Particles({ className = "" }: { className?: string }) {
         drawParticle(p);
       });
 
-      connectParticles();
       animationRef.current = requestAnimationFrame(animate);
     };
 
@@ -115,7 +114,7 @@ export function Particles({ className = "" }: { className?: string }) {
     <canvas
       ref={canvasRef}
       className={`fixed inset-0 pointer-events-none z-0 ${className}`}
-      style={{ opacity: 0.6 }}
+      style={{ opacity: 0.4 }}
     />
   );
 }

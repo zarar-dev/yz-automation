@@ -87,23 +87,23 @@ function TypeWriter({ words, className }: { words: string[]; className?: string 
 }
 
 function FloatingOrb({ delay = 0, size = "lg", color = "primary" }: { delay?: number; size?: "sm" | "md" | "lg"; color?: string }) {
-  const sizes = { sm: "w-32 h-32", md: "w-64 h-64", lg: "w-96 h-96" };
+  const sizes = { sm: "w-24 h-24", md: "w-48 h-48", lg: "w-72 h-72" };
   const colors: Record<string, string> = {
-    primary: "bg-primary/20",
-    secondary: "bg-secondary/20",
-    accent: "bg-accent/20",
+    primary: "bg-primary/10",
+    secondary: "bg-secondary/10",
+    accent: "bg-accent/10",
   };
 
   return (
     <motion.div
       className={`absolute ${sizes[size]} ${colors[color]} rounded-full blur-3xl`}
       animate={{
-        x: [0, 100, -50, 0],
-        y: [0, -80, 40, 0],
-        scale: [1, 1.2, 0.9, 1],
+        x: [0, 50, -25, 0],
+        y: [0, -40, 20, 0],
+        scale: [1, 1.1, 0.95, 1],
       }}
       transition={{
-        duration: 20 + delay * 5,
+        duration: 30 + delay * 5,
         repeat: Infinity,
         ease: "easeInOut",
         delay,
@@ -233,7 +233,7 @@ function LiveDemoSection() {
   };
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section className="py-32 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
       
@@ -334,7 +334,7 @@ function LiveDemoSection() {
                 <Button 
                   onClick={startDemo}
                   data-testid="button-start-demo"
-                  className="w-full h-12 bg-gradient-to-r from-primary to-cyan-400 text-black font-bold rounded-xl hover:shadow-[0_0_30px_rgba(0,255,255,0.4)] transition-all"
+                  className="w-full h-12 bg-gradient-to-r from-primary to-cyan-400 text-black font-bold rounded-xl hover:shadow-[0_0_15px_rgba(0,255,255,0.2)] transition-all"
                 >
                   <Play className="w-5 h-5 mr-2" /> Start Live Demo
                 </Button>
@@ -342,7 +342,7 @@ function LiveDemoSection() {
                 <Button 
                   onClick={restartDemo}
                   data-testid="button-restart-demo"
-                  className="w-full h-12 bg-gradient-to-r from-secondary to-pink-400 text-black font-bold rounded-xl hover:shadow-[0_0_30px_rgba(255,0,255,0.4)] transition-all"
+                  className="w-full h-12 bg-gradient-to-r from-secondary to-pink-400 text-black font-bold rounded-xl hover:shadow-[0_0_15px_rgba(255,0,255,0.2)] transition-all"
                 >
                   <Play className="w-5 h-5 mr-2" /> Watch Again
                 </Button>
@@ -401,7 +401,7 @@ function FAQSection() {
   ];
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section className="py-32 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-card/30 via-transparent to-card/30" />
       
       <div className="container mx-auto px-4 relative z-10">
@@ -502,8 +502,8 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,255,255,0.1),transparent_50%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(255,0,255,0.08),transparent_50%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,255,255,0.05),transparent_50%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(255,0,255,0.04),transparent_50%)]" />
           {!reduceMotion && (
             <>
               <FloatingOrb delay={0} size="lg" color="primary" />
@@ -543,17 +543,17 @@ export default function Home() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-6">
-                <motion.div whileHover={{ scale: 1.05, y: -3 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
+                <motion.div whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 20 }}>
                   <GlowingBorder>
-                    <Button size="lg" className="text-lg px-10 h-16 font-display rounded-2xl bg-gradient-to-r from-primary to-cyan-400 text-black font-bold shadow-[0_0_40px_rgba(0,255,255,0.4)] hover:shadow-[0_0_60px_rgba(0,255,255,0.6)] transition-all duration-300" asChild>
+                    <Button size="lg" className="text-lg px-10 h-14 font-display rounded-xl bg-gradient-to-r from-primary to-cyan-400 text-black font-bold shadow-[0_0_15px_rgba(0,255,255,0.15)] hover:shadow-[0_0_20px_rgba(0,255,255,0.25)] transition-all duration-300" asChild>
                       <a href="/services">
                         Get Started <ArrowRight className="ml-2 w-5 h-5" />
                       </a>
                     </Button>
                   </GlowingBorder>
                 </motion.div>
-                <motion.div whileHover={{ scale: 1.05, y: -3 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
-                  <Button size="lg" variant="outline" className="text-lg px-10 h-16 font-display rounded-2xl border-white/20 bg-white/5 backdrop-blur-sm hover:bg-white/10 hover:border-primary/50 transition-all duration-300" asChild>
+                <motion.div whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 20 }}>
+                  <Button size="lg" variant="outline" className="text-lg px-10 h-14 font-display rounded-xl border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 hover:border-primary/30 transition-all duration-300" asChild>
                     <a href="#demo">
                       <Play className="mr-2 w-5 h-5" /> Watch Demo
                     </a>
@@ -632,7 +632,7 @@ export default function Home() {
                         animate={{ y: [0, -5, 0] }}
                         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                       >
-                        <Bot className="w-24 h-24 text-primary mx-auto mb-4 drop-shadow-[0_0_20px_rgba(0,255,255,0.5)]" />
+                        <Bot className="w-20 h-20 text-primary mx-auto mb-4 drop-shadow-[0_0_15px_rgba(0,255,255,0.3)]" />
                       </motion.div>
                       <p className="text-xl font-display font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">AI Agent</p>
                       <p className="text-sm text-muted-foreground">Always Online</p>
@@ -708,24 +708,10 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <motion.div 
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <div className="w-6 h-10 rounded-full border-2 border-white/20 flex items-start justify-center p-2">
-            <motion.div 
-              className="w-1.5 h-1.5 rounded-full bg-primary"
-              animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-            />
-          </div>
-        </motion.div>
-      </section>
+        </section>
 
       {/* Demo Video Section */}
-      <section id="demo" className="py-24 relative overflow-hidden">
+      <section id="demo" className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -755,15 +741,15 @@ export default function Home() {
           >
             <GlowingBorder>
               <div className="aspect-video rounded-2xl bg-gradient-to-br from-card to-card/50 backdrop-blur-xl border border-white/10 flex items-center justify-center relative overflow-hidden group cursor-pointer">
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,255,255,0.1),transparent_70%)]" />
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,255,255,0.05),transparent_70%)]" />
                 <div className="relative z-10 text-center">
                   <motion.div 
-                    className="w-24 h-24 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center mx-auto mb-4 border border-primary/30"
-                    whileHover={{ scale: 1.1 }}
-                    animate={{ boxShadow: ["0 0 20px rgba(0,255,255,0.3)", "0 0 40px rgba(0,255,255,0.5)", "0 0 20px rgba(0,255,255,0.3)"] }}
-                    transition={{ duration: 2, repeat: Infinity }}
+                    className="w-20 h-20 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mx-auto mb-4 border border-primary/20"
+                    whileHover={{ scale: 1.05 }}
+                    animate={{ boxShadow: ["0 0 15px rgba(0,255,255,0.15)", "0 0 25px rgba(0,255,255,0.25)", "0 0 15px rgba(0,255,255,0.15)"] }}
+                    transition={{ duration: 3, repeat: Infinity }}
                   >
-                    <Play className="w-10 h-10 text-primary ml-1" />
+                    <Play className="w-8 h-8 text-primary ml-1" />
                   </motion.div>
                   <p className="text-muted-foreground font-medium">Click to play demo video</p>
                   <p className="text-xs text-muted-foreground/60 mt-2">Video coming soon</p>
@@ -775,7 +761,7 @@ export default function Home() {
       </section>
 
       {/* Stats Section - Enhanced */}
-      <section className="py-24 relative overflow-hidden">
+      <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-secondary/5" />
         <div className="container mx-auto px-4 relative z-10">
           <motion.div 
@@ -844,7 +830,7 @@ export default function Home() {
       </section>
 
       {/* AI Demo Section - Enhanced */}
-      <section className="py-24 relative overflow-hidden">
+      <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-card/50 via-card/30 to-card/50" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
@@ -884,7 +870,7 @@ export default function Home() {
       </section>
 
       {/* Services Grid - Enhanced with 3D cards */}
-      <section className="py-24 relative overflow-hidden">
+      <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,255,255,0.05),transparent_70%)]" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
@@ -973,7 +959,7 @@ export default function Home() {
       </section>
 
       {/* How It Works - Enhanced Process Section */}
-      <section className="py-24 relative overflow-hidden">
+      <section className="py-32 relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
@@ -1037,7 +1023,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-24 relative overflow-hidden">
+      <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-card/30 to-transparent" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/50 to-transparent" />
         
@@ -1126,7 +1112,7 @@ export default function Home() {
       </section>
 
       {/* Case Studies Section */}
-      <section className="py-24 relative overflow-hidden">
+      <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(132,204,22,0.05),transparent_70%)]" />
         
         <div className="container mx-auto px-4 relative z-10">
@@ -1242,7 +1228,7 @@ export default function Home() {
       <LiveDemoSection />
 
       {/* About / Team Section */}
-      <section className="py-24 relative overflow-hidden">
+      <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-card/50 via-transparent to-card/50" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
         
@@ -1382,9 +1368,9 @@ export default function Home() {
               Stop missing leads. Start converting more customers with AI that works while you sleep.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <motion.div whileHover={{ scale: 1.05, y: -3 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 17 }}>
+              <motion.div whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }} transition={{ type: "spring", stiffness: 400, damping: 20 }}>
                 <GlowingBorder>
-                  <Button size="lg" className="text-lg px-12 h-16 font-display rounded-2xl bg-gradient-to-r from-primary to-cyan-400 text-black font-bold shadow-[0_0_50px_rgba(0,255,255,0.5)] hover:shadow-[0_0_80px_rgba(0,255,255,0.7)] transition-all duration-300" asChild>
+                  <Button size="lg" className="text-lg px-12 h-14 font-display rounded-xl bg-gradient-to-r from-primary to-cyan-400 text-black font-bold shadow-[0_0_15px_rgba(0,255,255,0.15)] hover:shadow-[0_0_20px_rgba(0,255,255,0.25)] transition-all duration-300" asChild>
                     <a href="/services">
                       Get Started Today <ArrowRight className="ml-2" />
                     </a>

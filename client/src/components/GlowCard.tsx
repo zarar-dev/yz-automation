@@ -19,14 +19,14 @@ export function GlowCard({ children, className = "", glowColor = "0, 255, 255" }
     mouseY.set(e.clientY - rect.top);
   };
 
-  const background = useMotionTemplate`radial-gradient(400px circle at ${mouseX}px ${mouseY}px, rgba(${glowColor}, 0.15), transparent 80%)`;
+  const background = useMotionTemplate`radial-gradient(300px circle at ${mouseX}px ${mouseY}px, rgba(${glowColor}, 0.08), transparent 70%)`;
 
   return (
     <motion.div
       ref={cardRef}
       onMouseMove={handleMouseMove}
       className={`relative overflow-hidden rounded-2xl border border-white/10 bg-card/50 backdrop-blur-xl ${className}`}
-      whileHover={{ scale: 1.02, y: -5 }}
+      whileHover={{ scale: 1.01, y: -2 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
     >
       <motion.div
@@ -53,8 +53,8 @@ export function Tilt3DCard({ children, className = "" }: { children: React.React
     const centerY = rect.top + rect.height / 2;
     const x = e.clientX - centerX;
     const y = e.clientY - centerY;
-    rotateY.set(x / 15);
-    rotateX.set(-y / 15);
+    rotateY.set(x / 25);
+    rotateX.set(-y / 25);
   };
 
   const handleMouseLeave = () => {
