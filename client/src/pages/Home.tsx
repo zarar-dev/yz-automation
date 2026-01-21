@@ -527,7 +527,7 @@ export default function Home() {
                 <span className="text-sm font-medium bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">AI-Powered Automation Agency</span>
               </motion.div>
 
-              <h1 className="text-5xl md:text-7xl font-display font-bold leading-[1.1] mb-8 tracking-tight">
+              <h1 className="text-4xl sm:text-5xl md:text-7xl font-display font-bold leading-[1.1] mb-6 md:mb-8 tracking-tight">
                 Your 24/7 <br />
                 <span className="relative">
                   <span className="absolute -inset-1 blur-2xl bg-gradient-to-r from-primary/50 via-secondary/50 to-accent/50 opacity-50" />
@@ -783,8 +783,8 @@ export default function Home() {
                 className="text-center group"
               >
                 <Tilt3DCard>
-                  <div className="p-6 rounded-2xl bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border border-white/10 group-hover:border-primary/30 transition-all duration-500">
-                    <div className={`text-5xl md:text-6xl font-display font-bold mb-2 bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent`}>
+                  <div className="p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border border-white/10 group-hover:border-primary/30 transition-all duration-500">
+                    <div className={`text-2xl sm:text-3xl md:text-5xl font-display font-bold mb-2 bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent`}>
                       <AnimatedCounter end={stat.value} suffix={stat.suffix} />
                     </div>
                     <p className="text-muted-foreground font-medium">{stat.label}</p>
@@ -851,7 +851,7 @@ export default function Home() {
             </motion.p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
             {[
               { intent: "Hi, I need pricing for your services...", action: "Qualified & Sent Quote", score: "Hot Lead → Sales Team", delay: 0 },
               { intent: "Can you compare your features to competitors?", action: "Sent Custom Comparison", score: "Meeting Booked", delay: 0.1 },
@@ -895,7 +895,7 @@ export default function Home() {
             </motion.p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {[
               { num: "01", title: "AI Voice Agents", desc: "Natural conversations that handle objections, answer questions, and book appointments around the clock.", features: ["24/7 Availability", "Lead Qualification", "Appointment Booking"], color: "primary" },
               { num: "02", title: "Custom Web Development", desc: "High-performance websites and web applications built with cutting-edge technologies. Fast, secure, and scalable.", features: ["React & Next.js", "Responsive Design", "Performance Optimized"], color: "secondary" },
@@ -983,7 +983,7 @@ export default function Home() {
             </motion.p>
           </div>
 
-          <div className="grid md:grid-cols-4 gap-6 relative">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 relative">
             {/* Connecting line */}
             <div className="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 -translate-y-1/2 z-0" />
             
@@ -1017,7 +1017,7 @@ export default function Home() {
       {/* Testimonials Section */}
       <section className="py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-card/30 to-transparent" />
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/50 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
@@ -1025,7 +1025,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-sm text-secondary uppercase tracking-[0.3em] mb-4"
+              className="text-sm text-primary uppercase tracking-[0.3em] mb-4"
             >
               Client Success Stories
             </motion.p>
@@ -1035,11 +1035,11 @@ export default function Home() {
               viewport={{ once: true }}
               className="text-3xl md:text-5xl font-display font-bold mb-4"
             >
-              What Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-pink-400">Clients Say</span>
+              What Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-300">Clients Say</span>
             </motion.h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
             {[
               {
                 quote: "Our missed calls dropped to zero. The AI books appointments while we sleep - it's like having a 24/7 receptionist that never takes a break.",
@@ -1057,9 +1057,9 @@ export default function Home() {
               },
               {
                 quote: "The AI sounds so natural that customers don't even realize they're talking to a bot. Game changer for our customer service.",
-                name: "David Park",
+                name: "Faiz Memon",
                 role: "CEO",
-                company: "TechFlow Solutions",
+                company: "Elite Stitchez",
                 rating: 5
               }
             ].map((testimonial, i) => (
@@ -1069,16 +1069,16 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="h-full p-8 rounded-3xl bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border border-white/10 hover:border-secondary/50 transition-all duration-500 relative group"
+                  className="h-full p-6 md:p-8 rounded-3xl bg-gradient-to-br from-card/80 to-card/40 backdrop-blur-xl border border-white/10 hover:border-primary/50 transition-all duration-500 relative group"
                 >
-                  <div className="absolute -top-4 -left-2 text-secondary/20">
+                  <div className="absolute -top-4 -left-2 text-primary/20">
                     <Quote className="w-16 h-16" />
                   </div>
                   
                   <div className="relative z-10">
                     <div className="flex gap-1 mb-4">
                       {[...Array(testimonial.rating)].map((_, j) => (
-                        <Star key={j} className="w-5 h-5 fill-secondary text-secondary" />
+                        <Star key={j} className="w-5 h-5 fill-primary text-primary" />
                       ))}
                     </div>
                     
@@ -1087,8 +1087,8 @@ export default function Home() {
                     </p>
                     
                     <div className="flex items-center gap-4 pt-4 border-t border-white/10">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-secondary/30 to-secondary/10 flex items-center justify-center">
-                        <span className="text-lg font-bold text-secondary">{testimonial.name[0]}</span>
+                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center">
+                        <span className="text-lg font-bold text-primary">{testimonial.name[0]}</span>
                       </div>
                       <div>
                         <p className="font-semibold">{testimonial.name}</p>
@@ -1135,7 +1135,7 @@ export default function Home() {
             </motion.p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {[
               {
                 client: "ASGTD Auto Rentals",
