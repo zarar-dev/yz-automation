@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Lock, Rocket, LayoutDashboard, Users, MessageSquare, Phone, Settings, LogOut, Menu, X, BarChart3, CreditCard, Eye, Globe, Send, DollarSign, FileText, Plus, Loader2, Image, Trash2, Edit, Video, ExternalLink } from "lucide-react";
+import { Lock, Rocket, LayoutDashboard, Users, MessageSquare, Phone, Settings, LogOut, Menu, X, BarChart3, Eye, Globe, Send, DollarSign, FileText, Plus, Loader2, Image, Trash2, Edit, Video, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid, BarChart, Bar } from "recharts";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -18,7 +18,6 @@ function AdminLayout({ children, activeTab, setActiveTab }: { children: React.Re
   const sidebarItems = [
     { id: "dashboard", label: "Dashboard", icon: <LayoutDashboard className="w-4 h-4" /> },
     { id: "analytics", label: "Live Analytics", icon: <Eye className="w-4 h-4" /> },
-    { id: "invoicing", label: "Invoicing", icon: <CreditCard className="w-4 h-4" /> },
     { id: "portfolio", label: "Portfolio", icon: <Image className="w-4 h-4" /> },
     { id: "leads", label: "Leads", icon: <Users className="w-4 h-4" /> },
     { id: "calls", label: "Call Logs", icon: <Phone className="w-4 h-4" /> },
@@ -125,17 +124,6 @@ interface VisitorStats {
   visitors: { id: string; page: string; country: string; city: string; connectedAt: string; lastActivity: string }[];
 }
 
-interface Invoice {
-  id: string;
-  customerEmail: string;
-  customerName: string;
-  amount: number;
-  status: string;
-  dueDate: string | null;
-  createdAt: string;
-  hostedUrl: string;
-  pdfUrl: string;
-}
 
 function useVisitorStats() {
   const [stats, setStats] = useState<VisitorStats | null>(null);
@@ -181,14 +169,6 @@ export default function Admin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   
-  const [invoiceForm, setInvoiceForm] = useState({
-    customerEmail: '',
-    customerName: '',
-    items: [{ description: '', amount: '' }],
-    dueDate: '',
-    memo: '',
-  });
-  const [showInvoiceForm, setShowInvoiceForm] = useState(false);
   
   const [showPortfolioForm, setShowPortfolioForm] = useState(false);
   const [portfolioForm, setPortfolioForm] = useState({
@@ -216,10 +196,6 @@ export default function Admin() {
     refetchInterval: 30000,
   });
 
-  const { data: invoices = [], isLoading: invoicesLoading } = useQuery<Invoice[]>({
-    queryKey: ["/api/stripe/invoices"],
-    refetchInterval: 60000,
-  });
 
   interface PortfolioItem {
     id: number;
@@ -285,22 +261,6 @@ export default function Admin() {
     },
   });
 
-  const createInvoiceMutation = useMutation({
-    mutationFn: async (data: any) => {
-      const res = await fetch('/api/stripe/create-invoice', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error((await res.json()).message);
-      return res.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/stripe/invoices"] });
-      setShowInvoiceForm(false);
-      setInvoiceForm({ customerEmail: '', customerName: '', items: [{ description: '', amount: '' }], dueDate: '', memo: '' });
-    },
-  });
 
   const dashboardStats = useMemo(() => {
     if (!transcripts || transcripts.length === 0) {
@@ -524,182 +484,6 @@ export default function Admin() {
                 </CardContent>
               </Card>
             </div>
-          </div>
-        );
-      case "invoicing":
-        const handleSubmitInvoice = () => {
-          const validItems = invoiceForm.items.filter(i => i.description && i.amount);
-          if (!invoiceForm.customerEmail || validItems.length === 0) return;
-          
-          createInvoiceMutation.mutate({
-            customerEmail: invoiceForm.customerEmail,
-            customerName: invoiceForm.customerName,
-            items: validItems.map(i => ({ description: i.description, amount: parseFloat(i.amount) })),
-            dueDate: invoiceForm.dueDate || undefined,
-            memo: invoiceForm.memo || undefined,
-          });
-        };
-
-        const addInvoiceItem = () => {
-          setInvoiceForm(f => ({ ...f, items: [...f.items, { description: '', amount: '' }] }));
-        };
-
-        const updateInvoiceItem = (index: number, field: 'description' | 'amount', value: string) => {
-          setInvoiceForm(f => ({
-            ...f,
-            items: f.items.map((item, i) => i === index ? { ...item, [field]: value } : item),
-          }));
-        };
-
-        return (
-          <div className="space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div>
-                <h1 className="text-2xl md:text-3xl font-display font-bold mb-2">Invoicing</h1>
-                <p className="text-sm md:text-base text-muted-foreground">Create and manage client invoices via Stripe.</p>
-              </div>
-              <Button onClick={() => setShowInvoiceForm(!showInvoiceForm)} className="gap-2">
-                <Plus className="w-4 h-4" />
-                New Invoice
-              </Button>
-            </div>
-
-            {showInvoiceForm && (
-              <Card className="bg-card border-white/10">
-                <CardHeader className="p-4 md:p-6">
-                  <CardTitle className="text-lg">Create Invoice</CardTitle>
-                </CardHeader>
-                <CardContent className="p-4 md:p-6 space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label>Customer Email *</Label>
-                      <Input
-                        type="email"
-                        placeholder="client@example.com"
-                        value={invoiceForm.customerEmail}
-                        onChange={(e) => setInvoiceForm(f => ({ ...f, customerEmail: e.target.value }))}
-                        className="bg-white/5 border-white/10"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Customer Name</Label>
-                      <Input
-                        placeholder="John Doe"
-                        value={invoiceForm.customerName}
-                        onChange={(e) => setInvoiceForm(f => ({ ...f, customerName: e.target.value }))}
-                        className="bg-white/5 border-white/10"
-                      />
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-3">
-                    <Label>Line Items *</Label>
-                    {invoiceForm.items.map((item, i) => (
-                      <div key={i} className="flex gap-3">
-                        <Input
-                          placeholder="Description"
-                          value={item.description}
-                          onChange={(e) => updateInvoiceItem(i, 'description', e.target.value)}
-                          className="flex-1 bg-white/5 border-white/10"
-                        />
-                        <Input
-                          type="number"
-                          placeholder="Amount"
-                          value={item.amount}
-                          onChange={(e) => updateInvoiceItem(i, 'amount', e.target.value)}
-                          className="w-28 bg-white/5 border-white/10"
-                        />
-                      </div>
-                    ))}
-                    <Button variant="outline" size="sm" onClick={addInvoiceItem} className="gap-1">
-                      <Plus className="w-3 h-3" /> Add Item
-                    </Button>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label>Due Date</Label>
-                      <Input
-                        type="date"
-                        value={invoiceForm.dueDate}
-                        onChange={(e) => setInvoiceForm(f => ({ ...f, dueDate: e.target.value }))}
-                        className="bg-white/5 border-white/10"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label>Memo</Label>
-                    <Textarea
-                      placeholder="Additional notes..."
-                      value={invoiceForm.memo}
-                      onChange={(e) => setInvoiceForm(f => ({ ...f, memo: e.target.value }))}
-                      className="bg-white/5 border-white/10"
-                    />
-                  </div>
-
-                  <div className="flex gap-3 pt-2">
-                    <Button onClick={handleSubmitInvoice} disabled={createInvoiceMutation.isPending} className="gap-2">
-                      {createInvoiceMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                      Send Invoice
-                    </Button>
-                    <Button variant="outline" onClick={() => setShowInvoiceForm(false)}>Cancel</Button>
-                  </div>
-                  {createInvoiceMutation.isError && (
-                    <p className="text-sm text-destructive">{(createInvoiceMutation.error as Error).message}</p>
-                  )}
-                </CardContent>
-              </Card>
-            )}
-
-            <Card className="bg-card border-white/10">
-              <CardHeader className="p-4 md:p-6">
-                <CardTitle className="text-xl md:text-2xl">Recent Invoices</CardTitle>
-                <CardDescription className="text-sm">View and manage sent invoices.</CardDescription>
-              </CardHeader>
-              <CardContent className="p-2 md:p-6">
-                <div className="space-y-3">
-                  {invoicesLoading ? (
-                    <div className="text-center py-12">
-                      <Loader2 className="w-8 h-8 mx-auto mb-4 animate-spin text-muted-foreground" />
-                      <p className="text-muted-foreground">Loading invoices...</p>
-                    </div>
-                  ) : invoices.length === 0 ? (
-                    <div className="text-center py-12 text-muted-foreground">
-                      <CreditCard className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                      <p>No invoices sent yet.</p>
-                    </div>
-                  ) : (
-                    invoices.map((invoice) => (
-                      <div key={invoice.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg bg-white/5 border border-white/5 gap-4">
-                        <div className="min-w-0">
-                          <p className="font-bold truncate">{invoice.customerName || invoice.customerEmail}</p>
-                          <p className="text-sm text-muted-foreground truncate">{invoice.customerEmail}</p>
-                          <p className="text-xs text-muted-foreground mt-1">{new Date(invoice.createdAt).toLocaleDateString()}</p>
-                        </div>
-                        <div className="flex items-center justify-between sm:justify-end gap-4">
-                          <div className="text-right">
-                            <p className="font-bold text-lg">${invoice.amount.toFixed(2)}</p>
-                            <span className={cn(
-                              "text-xs px-2 py-1 rounded whitespace-nowrap",
-                              invoice.status === "paid" ? "bg-green-500/10 text-green-500" : 
-                              invoice.status === "open" ? "bg-cyan-500/10 text-cyan-500" : "bg-yellow-500/10 text-yellow-500"
-                            )}>
-                              {invoice.status}
-                            </span>
-                          </div>
-                          {invoice.hostedUrl && (
-                            <a href={invoice.hostedUrl} target="_blank" rel="noopener noreferrer">
-                              <Button variant="outline" size="sm" className="h-8">View</Button>
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    ))
-                  )}
-                </div>
-              </CardContent>
-            </Card>
           </div>
         );
       case "leads":

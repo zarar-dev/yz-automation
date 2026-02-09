@@ -63,8 +63,9 @@ shared/           # Shared code between client/server
 - **PostgreSQL**: Primary database, connection via `DATABASE_URL` environment variable
 - **Drizzle ORM**: Type-safe database queries with automatic schema inference
 
-### Third-Party Services (Planned/Stubbed)
+### Third-Party Services
 - **Retell AI**: Voice AI platform for automated phone calls (requires `RETELL_API_KEY`)
+- **Resend**: Email delivery service for lead notifications
 
 ### Key NPM Packages
 - **@tanstack/react-query**: Async state management
